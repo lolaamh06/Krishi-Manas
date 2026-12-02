@@ -3,7 +3,35 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
     <title>KrishiManas</title>
+    <script>
+      // Sets theme, portal accent and language before first paint, so there is no flash.
+      // Keep in step with resolveTheme and portalFromPath in src/shared/lib/theme.jsx.
+      (function () {
+        try {
+          var root = document.documentElement;
+          var first = location.pathname.split('/')[1];
+          var portal = ['farmer', 'mitra', 'admin'].indexOf(first) > -1 ? first : 'landing';
+          var stored = localStorage.getItem('km-theme');
+          var dark = !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+          var theme =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : stored === 'system'
+                ? dark
+                  ? 'dark'
+                  : 'light'
+                : portal === 'admin' || dark
+                  ? 'dark'
+                  : 'light';
+          root.dataset.theme = theme;
+          root.dataset.portal = portal;
+          var lang = localStorage.getItem('km-lang');
+          if (lang === 'en' || lang === 'hi') root.lang = lang;
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

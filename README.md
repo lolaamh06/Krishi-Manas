@@ -6,7 +6,7 @@ KrishiManas is an early-warning system for farmer distress, piloted in Beed dist
 
 It is not a farming app, scheme portal or chatbot, and it is not counselling or a crisis service. It is a safety net with a technology layer: software finds the signal, a human delivers the help.
 
-**Status:** Phase 0 (foundation). The features above are not built yet.
+**Status:** Phase 1 (design system and app shell). The features above are not built yet. Portal pages show sample data only.
 
 > **Warning: nested repository.** This folder sits inside a Desktop folder that is an unrelated git repository. **Never run `git add -A` or `git add .` from the Desktop folder.** Before any git command here, check that `git rev-parse --show-toplevel` prints this project folder.
 
@@ -23,6 +23,8 @@ npm run dev
 - Web app: http://localhost:5173
 - API: http://localhost:4000 (health check: `/api/health`)
 
+In development, open http://localhost:5173/design for the design lab (tokens, type, every component and chart, motion replays) and use the "Dev only" button to jump between portals. Neither exists in production builds.
+
 Optional: copy `.env.example` to `.env` to change settings.
 
 | Command | Does |
@@ -33,6 +35,7 @@ Optional: copy `.env.example` to `.env` to change settings.
 | `npm run format` / `format:check` | Prettier |
 | `npm run test` | Vitest, both workspaces |
 | `npm run test:e2e` | Playwright |
+| `npm run check:contrast` | Colour contrast table for both themes |
 | `npm run seed` / `reset-db` | Not implemented until Phase 3b |
 
 ## Folder map

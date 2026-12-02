@@ -1,25 +1,72 @@
-:root {
-  --color-bg: #e9efe8;
-  --color-surface: #f4f8f2;
-  --color-ink: #10241b;
-  --color-muted: #4d6458;
-  --color-ok: #2f8f4e;
-  --color-warn: #d9961b;
-  --color-crit: #d1432f;
-  --color-info: #2a78c9;
-  --color-accent: #a85a0c;
+/* Colour tokens as RGB channels so Tailwind opacity modifiers work. Contrast is checked by scripts/check-contrast.mjs. */
+:root,
+[data-theme='light'] {
+  --color-bg: 233 239 232;
+  --color-surface: 244 248 242;
+  --color-ink: 16 36 27;
+  --color-muted: 77 100 88;
+  --color-line: 201 214 203;
+  --color-line-strong: 107 129 116;
+  --color-ok: 47 143 78;
+  --color-warn: 179 114 10;
+  --color-crit: 209 67 47;
+  --color-info: 42 120 201;
+  --color-warn-chip: 194 127 10;
+  --color-on-warn-chip: 16 36 27;
+  --color-ok-text: 31 107 58;
+  --color-warn-text: 133 86 10;
+  --color-crit-text: 165 47 28;
+  --color-info-text: 29 94 168;
+  --color-marigold-text: 138 74 8;
+  --color-blue-text: 26 95 180;
+  --color-teal-text: 10 107 89;
+  --color-on-fill: 255 255 255;
+  --color-shadow: 16 36 27;
   color-scheme: light;
 }
 
 [data-theme='dark'] {
-  --color-bg: #0a1411;
-  --color-surface: #0f1d18;
-  --color-ink: #e8f1ea;
-  --color-muted: #93a99c;
-  --color-ok: #3fcf72;
-  --color-warn: #f0b429;
-  --color-crit: #ff5a43;
-  --color-info: #4aa8ff;
-  --color-accent: #f2b544;
+  --color-bg: 10 20 17;
+  --color-surface: 15 29 24;
+  --color-ink: 232 241 234;
+  --color-muted: 147 169 156;
+  --color-line: 36 57 47;
+  --color-line-strong: 111 140 125;
+  --color-ok: 63 207 114;
+  --color-warn: 240 180 41;
+  --color-crit: 255 90 67;
+  --color-info: 74 168 255;
+  --color-warn-chip: 240 180 41;
+  --color-on-warn-chip: 10 20 17;
+  --color-ok-text: 63 207 114;
+  --color-warn-text: 240 180 41;
+  --color-crit-text: 255 90 67;
+  --color-info-text: 74 168 255;
+  --color-marigold-text: 242 181 68;
+  --color-blue-text: 74 168 255;
+  --color-teal-text: 79 209 184;
+  --color-on-fill: 10 20 17;
+  --color-shadow: 0 0 0;
   color-scheme: dark;
+}
+
+/* Portal accents: --accent fills and focus, --accent-text is text-safe, --on-accent sits on --accent. */
+:root,
+[data-portal='landing'],
+[data-portal='farmer'] {
+  --accent: var(--color-ok-text);
+  --accent-text: var(--color-ok-text);
+  --on-accent: var(--color-on-fill);
+}
+
+[data-portal='mitra'] {
+  --accent: var(--color-teal-text);
+  --accent-text: var(--color-teal-text);
+  --on-accent: var(--color-on-fill);
+}
+
+[data-portal='admin'] {
+  --accent: var(--color-blue-text);
+  --accent-text: var(--color-blue-text);
+  --on-accent: var(--color-on-fill);
 }

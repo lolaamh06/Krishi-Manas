@@ -15,7 +15,7 @@ export default [
   },
   js.configs.recommended,
   {
-    files: ['**/*.{js,jsx}'],
+    files: ['**/*.{js,jsx,mjs}'],
     languageOptions: { ecmaVersion: 'latest', sourceType: 'module' },
   },
   {
@@ -30,16 +30,17 @@ export default [
       ...react.configs.recommended.rules,
       ...react.configs['jsx-runtime'].rules,
       ...reactHooks.configs.recommended.rules,
+      // The project documents props with JSDoc, not PropTypes (docs/decisions.md).
+      'react/prop-types': 'off',
     },
   },
   {
-    files: [
-      '*.js',
-      'backend/**/*.js',
-      'scripts/**/*.js',
-      'frontend/*.js',
-      'frontend/tests/**/*.js',
-    ],
+    files: ['*.js', 'backend/**/*.js', 'scripts/**/*.{js,mjs}', 'frontend/*.js'],
     languageOptions: { globals: globals.node },
+  },
+  {
+    // Playwright specs run in Node and also pass callbacks into the browser page.
+    files: ['frontend/tests/**/*.js'],
+    languageOptions: { globals: { ...globals.node, ...globals.browser } },
   },
 ];

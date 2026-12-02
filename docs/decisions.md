@@ -75,3 +75,29 @@ Numbered, append-only. Where an entry differs from the master brief, the entry w
 56. ESLint stays on version 9 because `eslint-plugin-react` does not yet declare support for version 10. npm reports version 9 as deprecated.
 57. Tooling not named in the approved list: `globals` (ESLint environment definitions) and `@testing-library/dom` (required peer of `@testing-library/react`). Awaiting confirmation.
 58. `format` and `format:check` cover JS, JSX, JSON, CSS and HTML only, so the verbatim brief and other Markdown are never rewritten.
+
+## Phase 1 decisions
+
+59. `globals` and `@testing-library/dom` approved by the owner.
+60. `.gitattributes` added with exactly `* text=auto eol=lf`.
+61. Colour tokens are RGB channels (`--color-bg: 233 239 232`) and Tailwind uses `rgb(var(--color-x) / <alpha-value>)`, so opacity modifiers such as `bg-ok/15` work (verified in Playwright).
+62. Token set follows the Phase 1 prompt. `warn` is the watch mark `#b3720a`; the old `#d9961b` is removed. `warn-chip` `#c27f0a` carries ink text. Light-theme fills are never used as text; text uses the `*-text` tokens.
+63. Portal accent (`--accent`, `--accent-text`, `--on-accent`) is set by `data-portal` on the root: landing and farmer use the green `ok-text`, mitra teal, admin blue. The Phase 0 marigold accent is now only `marigold-text`.
+64. White on the light safe fill `#2f8f4e` is 4.07:1, so it is never used as a button or chip fill with white text. Safe chips use a tint with `ok-text`.
+65. Active navigation uses a 10% accent tint (15% failed 4.5:1 for teal on the page background). A contrast pair for it was added to the script.
+66. RESOLVED (owner chose option a): the warn chip fill `#c27f0a` is 2.84:1 against the page background, so the chip now has a 1px `warn-text` border. The border carries the 3:1 non-text requirement and the contrast script checks "warn-text border on bg" instead of the fill. Ink text on the chip fill stays checked at 4.5:1.
+67. Contrast script `scripts/check-contrast.mjs` holds the single list of pairs; the Vitest test imports it. `npm run check:contrast` prints the table.
+68. `react/prop-types` is off: props are documented with JSDoc, not PropTypes.
+69. Fonts: Bricolage Grotesque 600 and 700, Instrument Sans 400 to 600, JetBrains Mono 400 and 500, Noto Sans Devanagari 400 to 600, Latin and Devanagari subsets only.
+70. Type scale is CSS variables (`--fs-*`, `--lh-*`, `--ls-*`, `--fw-*`) exposed as Tailwind `text-*` classes. `:lang(hi)` raises line heights and removes negative tracking. Tabular numbers are on by default.
+71. Motion kit in `shared/motion`: tokens in milliseconds, `useReducedMotion` built on `matchMedia`. Reduced motion means opacity only at 90 ms, no slide, no draw-in, final numbers.
+72. Charts read colours through `useChartTheme` (CSS variables, re-read when `data-theme` or `data-portal` changes). The drawn graphic is `aria-hidden`; a visually hidden data summary is the text alternative. Tooltips are pointer only because focusable tooltip targets inside hidden graphics fail axe. Recharts `accessibilityLayer` is off for the same reason.
+73. The gauge draws zone bands at 35 and 65 for display only; the zone itself is passed in, never computed on the client.
+74. Radix is used for behaviour (dialog, drawer, tooltip, tabs, switch, dropdown, select, checkbox, radio). The toast system is our own because Radix Toast was not on the approved list.
+75. Portal bundles are lazy. Shared UI, charts and Recharts land in shared chunks that the portals import, so portal chunks themselves are small.
+76. `/design` and the dev role switcher exist only when `import.meta.env.DEV` is true; neither is in the production build (verified by grep and chunk list). TODO remove the role switcher in Phase 3a.
+77. Dev-only strings (`dev.*`, `design.*`) stay in the shared JSON files and therefore ship in production (about 2 kB). Acceptable for now.
+78. The farmer footer shows Tele-MANAS 14416 with a `tel:` link. TODO verify the number before launch; the Hindi text is PRIORITY review.
+79. Playwright screenshots use emulated reduced motion so full-page captures show final chart states (a viewport resize restarts chart animations). One separate capture shows draw-in mid-animation.
+80. Theme and language choices persist in `localStorage` (`km-theme`, `km-lang`). An inline script in `index.html` sets theme, portal and language before first paint.
+81. Marathi is in `languages.js` as disabled and shown as "coming soon".

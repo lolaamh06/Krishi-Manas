@@ -131,6 +131,18 @@ No other top-level folders. `backend/src/app.js` (`createApp()`) is the one adde
 
 Phase 1 role stub is dev-only (`import.meta.env.DEV`), removed in 3a. Phase 2 portal previews are labelled "illustrative preview".
 
+## Frontend conventions (Phase 1)
+
+- Colours: tokens only, never hex in components. Tokens are RGB channels; use Tailwind names (`bg-surface`, `text-ink`, `bg-ok/15`). Text uses the `*-text` tokens; fills are never text. `scripts/check-contrast.mjs` must pass.
+- Portal accent comes from `data-portal`; use `accent`, `accent-text`, `on-accent`.
+- Motion: use `shared/motion` only; honour reduced motion (opacity only, no slide or draw-in).
+- Charts: use `shared/charts` with `ChartFrame`; always title, subtitle, loading, empty, text alternative; never colour alone.
+- i18n: every string through `t()`; add to `en.json`, `hi.json` and `docs/hindi-review.md`; no em dashes.
+- Sample data: any placeholder region carries `SampleBadge` and uses obviously fake labels.
+- Dev-only code is guarded by `import.meta.env.DEV`.
+
+- Landing (Phase 2) must not load Recharts or the shared charts chunk. Check the built chunk graph.
+
 ## Protocol
 
 Read → plan (ask numbered questions if blocked) → build only this phase → verify (install, build, lint, tests, run; Playwright screenshots for UI, light/dark, EN/HI, phase widths) → design self-review → report → stop. Never claim what you did not observe. The owner makes design and product decisions.
