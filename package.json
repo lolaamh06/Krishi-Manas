@@ -1,0 +1,35 @@
+{
+  "name": "krishimanas",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "concurrently -n web,api \"npm:dev:frontend\" \"npm:dev:backend\"",
+    "dev:frontend": "npm run dev -w @krishimanas/frontend",
+    "dev:backend": "npm run dev -w @krishimanas/backend",
+    "build": "npm run build -w @krishimanas/frontend",
+    "lint": "eslint .",
+    "format": "prettier --write \"**/*.{js,jsx,json,css,html}\"",
+    "format:check": "prettier --check \"**/*.{js,jsx,json,css,html}\"",
+    "test": "npm run test --workspaces",
+    "test:e2e": "playwright test",
+    "seed": "node -e \"console.log('seed: not implemented until Phase 3b')\"",
+    "reset-db": "node -e \"console.log('reset-db: not implemented until Phase 3b')\""
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@playwright/test": "^1.65.1",
+    "concurrently": "^10.0.7",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.14.0",
+    "prettier": "^3.10.1"
+  }
+}

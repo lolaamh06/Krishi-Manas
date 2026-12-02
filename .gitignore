@@ -1,0 +1,21 @@
+node_modules/
+dist/
+build/
+.env
+.env.*
+!.env.example
+*.log
+playwright-report/
+test-results/
+coverage/
+.DS_Store
+Thumbs.db
+
+# Local data. The default DATA_DIR is outside the project; these cover overrides.
+/data/
+/uploads/
+/krishimanas-data/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
