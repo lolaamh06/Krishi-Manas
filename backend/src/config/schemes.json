@@ -1,0 +1,45 @@
+{
+  "note": "Sample scheme definitions for demonstration. Names are real programme types, but every rule and summary here is a simplified placeholder. Verify before real use.",
+  "schemes": [
+    {
+      "slug": "income-support",
+      "name_en": "Farmer income support (sample definition)",
+      "name_hi": "किसान आय सहायता (नमूना परिभाषा)",
+      "summary_en": "Direct income support for small landholders. Sample rule: land up to 5 acres. Verify before real use.",
+      "summary_hi": "छोटे भूमिधारकों के लिए सीधी आय सहायता। नमूना नियम: 5 एकड़ तक भूमि। असली उपयोग से पहले जाँचें।",
+      "rules": { "maxLandAcres": 5 }
+    },
+    {
+      "slug": "crop-insurance",
+      "name_en": "Crop insurance (sample definition)",
+      "name_hi": "फसल बीमा (नमूना परिभाषा)",
+      "summary_en": "Insurance against crop loss. Sample rule: open to every farmer. Verify before real use.",
+      "summary_hi": "फसल हानि के विरुद्ध बीमा। नमूना नियम: सभी किसानों के लिए। असली उपयोग से पहले जाँचें।",
+      "rules": {}
+    },
+    {
+      "slug": "loan-relief",
+      "name_en": "Loan relief (sample definition)",
+      "name_hi": "ऋण राहत (नमूना परिभाषा)",
+      "summary_en": "Relief for farmers with an overdue loan. Sample rule: loan overdue. Verify before real use.",
+      "summary_hi": "बकाया ऋण वाले किसानों के लिए राहत। नमूना नियम: ऋण बकाया। असली उपयोग से पहले जाँचें।",
+      "rules": { "loanStates": ["d1_30", "d31_90", "d90_plus"] }
+    },
+    {
+      "slug": "crop-damage-relief",
+      "name_en": "Crop damage relief (sample definition)",
+      "name_hi": "फसल क्षति राहत (नमूना परिभाषा)",
+      "summary_en": "Relief after a failed or partial harvest. Sample rule: harvest partial or failed. Verify before real use.",
+      "summary_hi": "फसल खराब या आंशिक होने पर राहत। नमूना नियम: फसल आंशिक या विफल। असली उपयोग से पहले जाँचें।",
+      "rules": { "harvests": ["partial", "failed"] }
+    },
+    {
+      "slug": "credit-access",
+      "name_en": "Low-cost farm credit (sample definition)",
+      "name_hi": "कम लागत वाला कृषि ऋण (नमूना परिभाषा)",
+      "summary_en": "Credit for farmers with no overdue loan. Sample rule: loan not overdue. Verify before real use.",
+      "summary_hi": "बिना बकाया ऋण वाले किसानों के लिए ऋण। नमूना नियम: ऋण बकाया नहीं। असली उपयोग से पहले जाँचें।",
+      "rules": { "loanStates": ["none"] }
+    }
+  ]
+}

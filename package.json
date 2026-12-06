@@ -19,10 +19,12 @@
     "format:check": "prettier --check \"**/*.{js,jsx,json,css,html}\"",
     "test": "npm run test --workspaces",
     "test:e2e": "playwright test",
-    "seed": "node -e \"console.log('seed: not implemented until Phase 3b')\"",
-    "reset-db": "node -e \"console.log('reset-db: not implemented until Phase 3b')\"",
+    "seed": "node scripts/db-cli.mjs seed",
+    "reset-db": "node scripts/db-cli.mjs reset-db",
     "check:contrast": "node scripts/check-contrast.mjs",
-    "test:e2e:prod": "npm run build && playwright test --config playwright.prod.config.js"
+    "test:e2e:prod": "npm run build && playwright test --config playwright.prod.config.js",
+    "migrate": "node scripts/db-cli.mjs migrate",
+    "create-admin": "node scripts/db-cli.mjs create-admin"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

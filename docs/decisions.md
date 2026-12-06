@@ -5,12 +5,14 @@ Numbered, append-only. Where an entry differs from the master brief, the entry w
 ## Part 1 amendments (30 Nov 2026)
 
 ### Folder, location, git
+
 1. **P1** The project folder `Krishi_Manas` is the repo root and stays inside OneDrive. The GitHub repository is `Krishi-Manas`. Node `>=22`. Pause OneDrive sync during installs and development.
 2. **P2** `git init -b Lolaa` is the single permitted write-type git command for the assistant, run only inside the project folder. The top-level check applies from then on.
 3. **P3** The assistant may not run `git ls-remote`; it lists it among the owner's commands.
 4. **P4** README and CLAUDE.md warn: never run `git add -A` or `git add .` from the Desktop folder.
 
 ### Accepted assumptions
+
 5. **C1** Folder name stays `Krishi_Manas`.
 6. **C2** W is the share of the four non-safety items. The safety item only triggers the override.
 7. **C3** A first score already Urgent opens a case. Mitra-fact recomputes open a case if they push the farmer into Urgent.
@@ -29,6 +31,7 @@ Numbered, append-only. Where an entry differs from the master brief, the entry w
 20. **Packages** Approved: `three`, `@vitejs/plugin-react`, `postcss`, `autoprefixer`, `dotenv`, `cookie-parser`, `helmet`, `express-rate-limit`, `concurrently`, `supertest`, ESLint plugins, `jsdom`, `@testing-library/react`. Anything else: ask.
 
 ### Blocking questions
+
 21. **D1** Phase 2 builds `backend/src/scoring/` with full tests and a public, rate-limited, write-nothing `POST /api/public/score-demo` that excludes wellbeing. The calculator says "partial estimate (wellbeing not included)". Phase 3a builds on the module without rewriting it.
 22. **D2** Advisory changes recompute after an admin confirmation showing how many farmers change zone and how many cases open; bulk fan-out is one grouped notification per recipient. Weight and threshold changes apply from each farmer's next score. Recomputes use source `recompute` and the same baseline.
 23. **D3** The first full check-in, with wellbeing, is a required last step of onboarding. Questions are skippable; a skip counts as "not yes" and is recorded as skipped. Show "based on partial answers" when a wellbeing item was skipped. The helpline is always visible during check-in.
@@ -38,6 +41,7 @@ Numbered, append-only. Where an entry differs from the master brief, the entry w
 27. **D7** Phase 2 uses designed mock-UI previews labelled "illustrative preview". Phase 8 swaps in real screenshots.
 
 ### Risk and gap decisions
+
 28. **R1** Revised phases: 0, 1, 2, 3a, 3b, 4a, 4b, 5, 6, 7a, 7b, 8, each with its own report, commit and push (see CLAUDE.md).
 29. **R2** If F = 1.0 and P = 1.0 then `final = max(final, 65)`, reason "Severe debt together with a failed harvest". Configurable. `loan_amount` is stored but not scored.
 30. **R3** Landing first-load JavaScript target is at most 300 kB gzipped, excluding lazy 3D, charts, maps and inactive language files. Report the actual number.
@@ -95,7 +99,7 @@ Numbered, append-only. Where an entry differs from the master brief, the entry w
 73. The gauge draws zone bands at 35 and 65 for display only; the zone itself is passed in, never computed on the client.
 74. Radix is used for behaviour (dialog, drawer, tooltip, tabs, switch, dropdown, select, checkbox, radio). The toast system is our own because Radix Toast was not on the approved list.
 75. Portal bundles are lazy. Shared UI, charts and Recharts land in shared chunks that the portals import, so portal chunks themselves are small.
-76. `/design` and the dev role switcher exist only when `import.meta.env.DEV` is true; neither is in the production build (verified by grep and chunk list). TODO remove the role switcher in Phase 3a.
+76. `/design` and the dev role switcher exist only when `import.meta.env.DEV` is true; neither is in the production build (verified by grep and chunk list). TODO remove the role switcher in Phase 4.
 77. Dev-only strings (`dev.*`, `design.*`) stay in the shared JSON files and therefore ship in production (about 2 kB). Acceptable for now.
 78. The farmer footer shows Tele-MANAS 14416 with a `tel:` link. TODO verify the number before launch; the Hindi text is PRIORITY review.
 79. Playwright screenshots use emulated reduced motion so full-page captures show final chart states (a viewport resize restarts chart animations). One separate capture shows draw-in mid-animation.
@@ -119,9 +123,25 @@ Numbered, append-only. Where an entry differs from the master brief, the entry w
 94. The pinned explainer is a horizontal slide driven by ScrollTrigger at 768 px and wider, 640 px tall and higher, without reduced motion. Otherwise, or if GSAP fails to load, the three steps are stacked and static. Lenis is off under reduced motion; anchor links work either way.
 95. Landing statistics: rows 1, 2, 3 and 8 of `docs/story.md` only. A test compares `figures.js` and the landing copy to VERIFIED rows. Source name and date appear on every figure; the Tele-MANAS 14416 number sits beside them.
 96. The footer credit is one constant in `frontend/src/portals/landing/credit.js`, keyed by language. Default text: "A student project. Team and institution credit to be added." TODO owner to supply the real team and institution credit; no names are invented. Helpline 14416 stays `TODO verify before launch`.
-97. The portal cards use disabled-looking buttons (`aria-disabled`) with a "Coming soon" tooltip and visible text, until auth arrives in Phase 3a.
+97. The portal cards use disabled-looking buttons (`aria-disabled`) with a "Coming soon" tooltip and visible text, until the portals are wired to auth in Phase 4.
 98. Landing Hindi strings are drafts listed in `docs/hindi-review.md`; the statistics labels, helpline lines, "What KrishiManas is not" and the calculator error messages are marked PRIORITY.
 99. `buttonClasses` is exported from `shared/ui/Button.jsx` so links can look like buttons. No behaviour change for `Button`.
-100. Landing SVG text renders at no less than 11 px at 360 px width. The series chart sizes its viewBox to its container (one unit is one pixel); the diagrams use a 320 unit viewBox with 12 unit minimum text. A Playwright test measures every visible SVG text element at 360 px.
-101. Landing performance is measured on the production build by `frontend/tests/prod/perf.spec.js` (LCP and CLS, mobile and desktop profiles, light and dark). It fails if CLS is above 0.1 or LCP above 2.5 s.
-102. The Phase 1 draw-in capture is no longer rewritten by the normal Playwright run; set `UPDATE_PHASE1_DRAWIN=1` to regenerate it.
+100.  Landing SVG text renders at no less than 11 px at 360 px width. The series chart sizes its viewBox to its container (one unit is one pixel); the diagrams use a 320 unit viewBox with 12 unit minimum text. A Playwright test measures every visible SVG text element at 360 px.
+101.  Landing performance is measured on the production build by `frontend/tests/prod/perf.spec.js` (LCP and CLS, mobile and desktop profiles, light and dark). It fails if CLS is above 0.1 or LCP above 2.5 s.
+102.  The Phase 1 draw-in capture is no longer rewritten by the normal Playwright run; set `UPDATE_PHASE1_DRAWIN=1` to regenerate it.
+103.  **Phase plan change.** The owner has little time, so all remaining work is three phases. Phase 3: the complete backend. Phase 4: Farmer and Mitra portals on the real API, plus the dev role switcher removal. Phase 5: Admin portal and delivery. Old labels map as: 3a, 3b, 4a, 4b become 3; 5 and 6 become 4; 7a, 7b and 8 become 5. Earlier entries that name old phases keep their text; read them through this mapping.
+104.  dpi-model assumptions 7 and 8 are CONFIRMED by owner.
+105.  The reduced-motion spec waits for the gauge arc and samples on every DOM mutation as well as every animation frame. The old fixed 2 s wait raced a cold dev-server compile, and a busy first frame could skip a 240 ms slide.
+106.  Backend uses `better-sqlite3`, plain SQL migrations and no ORM. The database and uploads live in `DATA_DIR`. `npm run reset-db -- --yes` refuses when `NODE_ENV=production`.
+107.  Session is an httpOnly SameSite=Lax JWT cookie (8 hours, renewed under 4 hours left). CSRF is a double-submit token in `x-csrf-token`. The role is read from the database on every request, never from the token.
+108.  A route registry drives mounting, documentation and the access-matrix test. 78 routes at the end of Phase 3.
+109.  Escalation and stalled checks run from `setInterval` every minute (unref'd). `node-cron` is not used. The `ESCALATION_*` environment variables in `config/env.js` are unused; the real windows come from the `settings` table. ASSUMPTION, confirm: remove them.
+110.  Taluk adjacency is written from general geography. ASSUMPTION, confirm: replace with an official source. It only orders the search for a Mitra.
+111.  Four taluk centroids (Parli, Patoda, Shirur-Kasar, Dharur) are null because no source could be fetched. QUESTION for the owner: supply sourced values.
+112.  A question a farmer has never answered counts as the benign default for scoring (`none`, `good`, `active`, wellbeing not yes) and is shown as "based on partial answers". ASSUMPTION, confirm.
+113.  The weather advisory is set per taluk (`taluks.weather`). Preview is a dry run; applying needs `confirm: true` and recomputes in one transaction with one grouped notification per recipient.
+114.  Case priority is included in the cases CSV; trigger, wellbeing and safety are not. ASSUMPTION, confirm.
+115.  Case messages default to visible to the farmer and the assigned Mitra and admins. ASSUMPTION, confirm.
+116.  Document uploads check magic bytes, size (5 MB) and count (20 per farmer). There is no antivirus scan, a stated limitation. A non-owner asking for a document gets 404, not 403, so existence is not revealed.
+117.  The seed replays 12 weeks on a manual clock through the real services, so scores, cases and notifications carry realistic timestamps. It is deterministic in data and idempotent through a `seed.version` setting. Demo credentials are public and fake; bcrypt cost is 4 in the seed. Never use the seed in production.
+118.  The seed's "stalled" and "escalated" cases come from the real escalation job, not hand-set flags. A few older seeded cases stay open for days because the seed does not progress every case; this is sample data, not a claim about real response times.

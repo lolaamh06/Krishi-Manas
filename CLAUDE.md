@@ -12,33 +12,33 @@ Early-warning system for farmer distress, piloted in Beed district, Maharashtra.
 
 ## Folder map
 
-| Path | Job |
-|---|---|
-| `frontend/public` | Static files |
-| `frontend/src/app` | Router, providers, layouts, route guards |
-| `frontend/src/portals/{landing,farmer,mitra,admin}` | One lazy bundle each: `pages/`, `components/`, `hooks/` |
-| `frontend/src/shared/ui` | Component library |
-| `frontend/src/shared/charts` | Chart theme and chart components |
-| `frontend/src/shared/maps` | Map components |
-| `frontend/src/shared/three` | Lazy 3D with 2D fallbacks |
-| `frontend/src/shared/motion` | Motion tokens and helpers |
-| `frontend/src/shared/hooks`, `lib` | Shared hooks and utilities |
-| `frontend/src/shared/api` | One client file per backend module |
-| `frontend/src/i18n` | `en.json`, `hi.json`, `index.js` |
-| `frontend/src/styles` | `tokens.css`, `base.css` |
-| `frontend/src/assets` | Images and icons |
-| `frontend/tests` | Playwright e2e |
-| `backend/src/config` | Env, constants, DPI, wellbeing and taluk config |
-| `backend/src/db` | `schema.sql`, `migrate.js`, `seed/` (the only seed implementation) |
-| `backend/src/scoring` | DPI engine with colocated tests |
-| `backend/src/middleware` | Auth, roles, CSRF, validation |
-| `backend/src/realtime` | Server-Sent Events |
-| `backend/src/jobs` | Escalation and stalled-case jobs |
-| `backend/src/lib` | Shared server helpers |
-| `backend/src/modules/*` | auth, farmers, checkins, cases, mitras, schemes, documents, messages, notifications, broadcasts, admin; each `routes.js service.js schema.js index.js` |
-| `backend/tests` | API integration tests only |
-| `docs` | Documentation and `screenshots/` |
-| `scripts` | Thin entry points (seed, reset-db, screenshots) |
+| Path                                                | Job                                                                                                                                                    |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `frontend/public`                                   | Static files                                                                                                                                           |
+| `frontend/src/app`                                  | Router, providers, layouts, route guards                                                                                                               |
+| `frontend/src/portals/{landing,farmer,mitra,admin}` | One lazy bundle each: `pages/`, `components/`, `hooks/`                                                                                                |
+| `frontend/src/shared/ui`                            | Component library                                                                                                                                      |
+| `frontend/src/shared/charts`                        | Chart theme and chart components                                                                                                                       |
+| `frontend/src/shared/maps`                          | Map components                                                                                                                                         |
+| `frontend/src/shared/three`                         | Lazy 3D with 2D fallbacks                                                                                                                              |
+| `frontend/src/shared/motion`                        | Motion tokens and helpers                                                                                                                              |
+| `frontend/src/shared/hooks`, `lib`                  | Shared hooks and utilities                                                                                                                             |
+| `frontend/src/shared/api`                           | One client file per backend module                                                                                                                     |
+| `frontend/src/i18n`                                 | `en.json`, `hi.json`, `index.js`                                                                                                                       |
+| `frontend/src/styles`                               | `tokens.css`, `base.css`                                                                                                                               |
+| `frontend/src/assets`                               | Images and icons                                                                                                                                       |
+| `frontend/tests`                                    | Playwright e2e                                                                                                                                         |
+| `backend/src/config`                                | Env, constants, DPI, wellbeing and taluk config                                                                                                        |
+| `backend/src/db`                                    | `schema.sql`, `migrate.js`, `seed/` (the only seed implementation)                                                                                     |
+| `backend/src/scoring`                               | DPI engine with colocated tests                                                                                                                        |
+| `backend/src/middleware`                            | Auth, roles, CSRF, validation                                                                                                                          |
+| `backend/src/realtime`                              | Server-Sent Events                                                                                                                                     |
+| `backend/src/jobs`                                  | Escalation and stalled-case jobs                                                                                                                       |
+| `backend/src/lib`                                   | Shared server helpers                                                                                                                                  |
+| `backend/src/modules/*`                             | auth, farmers, checkins, cases, mitras, schemes, documents, messages, notifications, broadcasts, admin; each `routes.js service.js schema.js index.js` |
+| `backend/tests`                                     | API integration tests only                                                                                                                             |
+| `docs`                                              | Documentation and `screenshots/`                                                                                                                       |
+| `scripts`                                           | Thin entry points (seed, reset-db, screenshots)                                                                                                        |
 
 No other top-level folders. `backend/src/app.js` (`createApp()`) is the one added file.
 
@@ -50,7 +50,7 @@ No other top-level folders. `backend/src/app.js` (`createApp()`) is the one adde
 
 ## Commands
 
-`npm install` · `npm run dev` (web 5173, API 4000) · `dev:frontend` · `dev:backend` · `build` · `lint` · `format` · `format:check` · `test` · `test:e2e` · `seed` and `reset-db` (not implemented until Phase 3b). Pause OneDrive sync during installs and development.
+`npm install` · `npm run dev` (web 5173, API 4000) · `dev:frontend` · `dev:backend` · `build` · `lint` · `format` · `format:check` · `test` · `test:e2e` · `seed` and `reset-db` (Phase 3). Pause OneDrive sync during installs and development.
 
 ## Core behaviour rules
 
@@ -127,9 +127,9 @@ No other top-level folders. `backend/src/app.js` (`createApp()`) is the one adde
 
 ## Phases
 
-0 Foundation · 1 Design system and shell · 2 Landing + scoring + public demo · 3a Backend: schema, auth, taluks, farmers, onboarding, assignment · 3b Check-ins, recompute, discrepancies, seed (no cases) · 4a Cases, SOS, fan-out, notifications, SSE, messages · 4b Escalation/stalled jobs, reassignment, Mitra approval, analytics, seed with cases · 5 Farmer portal (+schemes, documents) · 6 Mitra portal (+tasks, visits, checklist) · 7a Admin: command centre, farmers, Mitras, cases, analytics · 7b Broadcasts, reports, settings, scheme uptake, 3D toggle · 8 Hardening and delivery.
+0 Foundation · 1 Design system and shell · 2 Landing + scoring + public demo · 3 Complete backend (schema, auth, taluks, farmers, Mitras, assignment, check-ins, recompute, discrepancies, settings, cases engine, SOS, fan-out, SSE, messages, escalation and stalled jobs, reassignment, Mitra approval, analytics, schemes and documents, Mitra tasks and visits, broadcasts and reports, seed with cases) · 4 Farmer and Mitra portals on the real API (+ farmer home 3D plot, removes the dev role switcher) · 5 Admin portal and delivery (command centre, farmers, Mitras, cases, analytics, broadcasts, reports, settings, scheme uptake, 3D toggle, then hardening).
 
-Phase 1 role stub is dev-only (`import.meta.env.DEV`), removed in 3a. Phase 2 portal previews are labelled "illustrative preview".
+Phase 1 role stub is dev-only (`import.meta.env.DEV`), removed in Phase 4. Phase 2 portal previews are labelled "illustrative preview".
 
 ## Frontend conventions (Phase 1)
 
@@ -165,3 +165,11 @@ PHASE REPORT — Phase <N>: <name>
 10. Suggested next step
 11. GIT COMMANDS FOR ME (one commit, one push, PowerShell-safe)
 ```
+
+## Backend conventions (Phase 3)
+
+- Every route is a `route({...})` definition in a module's `routes.js`, collected by `backend/src/routes.js`. A new route needs `roles`, zod schemas and a row in the access-matrix coverage (automatic) plus tests.
+- Business rules in `service.js`; take `ctx` (`db`, `clock`, `config`, `bus`). Use `ctx.now()`, never `Date.now()`, so tests and the seed control time.
+- Wellbeing and safety answers live only in `checkin_answers`. Never log them, put them in audit metadata, farmer responses, errors, CSVs or analytics rows. Farmer-facing text and SMS go through `assertExternalSafe`.
+- Seed (`backend/src/db/seed`) uses the real services on a manual clock; synthetic names and 555 phones only. `reset-db` needs `--yes` and refuses in production. Admins come from `npm run create-admin`.
+- Tests: `backend/tests` is integration (supertest over `makeApp()`); unit tests sit beside code.

@@ -8,7 +8,7 @@ async function record(page) {
   await page.addInitScript(() => {
     const seen = { transforms: new Set(), dashes: new Set(), arcFound: false };
     window.__motion = seen;
-    const frame = () => {
+    const sample = () => {
       const main = document.querySelector('#main > div');
       const arc = document.querySelector('figure path[stroke-width="14"]:not([stroke*="/"])');
       if (main) seen.transforms.add(getComputedStyle(main).transform);
@@ -16,12 +16,23 @@ async function record(page) {
         seen.arcFound = true;
         seen.dashes.add(getComputedStyle(arc).strokeDasharray);
       }
+    };
+    const frame = () => {
+      sample();
       requestAnimationFrame(frame);
     };
     requestAnimationFrame(frame);
+    // A busy first frame can skip past a short animation, so also sample on every style write.
+    new MutationObserver(sample).observe(document, {
+      attributes: true,
+      subtree: true,
+      childList: true,
+    });
   });
   await page.goto('/farmer');
-  await page.waitForTimeout(2000);
+  // A cold dev server compiles the lazy portal on first request, so wait for the gauge instead of a fixed time.
+  await page.waitForFunction(() => window.__motion.arcFound, undefined, { timeout: 20000 });
+  await page.waitForTimeout(1500);
   return page.evaluate(() => ({
     transforms: [...window.__motion.transforms],
     dashes: [...window.__motion.dashes],

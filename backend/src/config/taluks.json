@@ -1,0 +1,93 @@
+{
+  "note": "Centroids are approximate points taken from Wikipedia infoboxes of the main town (see docs/data-sources.md); null means no coordinate was found. Adjacency is an ASSUMPTION from general geography, not a cited source; the owner should confirm it.",
+  "taluks": [
+    {
+      "slug": "beed",
+      "name": "Beed",
+      "lat": 18.99,
+      "lng": 75.76,
+      "source": "https://en.wikipedia.org/wiki/Beed",
+      "adjacent": ["ashti", "patoda", "shirur-kasar", "georai", "majalgaon", "wadwani", "kaij"]
+    },
+    {
+      "slug": "ashti",
+      "name": "Ashti",
+      "lat": 18.8054151,
+      "lng": 75.1727902,
+      "source": "https://en.wikipedia.org/wiki/Ashti,_Beed",
+      "adjacent": ["beed", "patoda", "kaij"]
+    },
+    {
+      "slug": "georai",
+      "name": "Georai (Gevrai)",
+      "lat": 19.16,
+      "lng": 75.45,
+      "source": "https://en.wikipedia.org/wiki/Gevrai",
+      "adjacent": ["beed", "shirur-kasar", "majalgaon"]
+    },
+    {
+      "slug": "ambajogai",
+      "name": "Ambajogai",
+      "lat": 18.73,
+      "lng": 76.38,
+      "source": "https://en.wikipedia.org/wiki/Ambajogai",
+      "adjacent": ["kaij", "parli"]
+    },
+    {
+      "slug": "kaij",
+      "name": "Kaij",
+      "lat": 18.7,
+      "lng": 76.08333333,
+      "source": "https://en.wikipedia.org/wiki/Kaij",
+      "adjacent": ["beed", "ashti", "wadwani", "dharur", "ambajogai", "parli"]
+    },
+    {
+      "slug": "parli",
+      "name": "Parli (Vaijnath)",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "adjacent": ["ambajogai", "dharur", "kaij"]
+    },
+    {
+      "slug": "majalgaon",
+      "name": "Majalgaon",
+      "lat": 19.15,
+      "lng": 76.2333,
+      "source": "https://en.wikipedia.org/wiki/Majalgaon",
+      "adjacent": ["georai", "beed", "wadwani", "dharur"]
+    },
+    {
+      "slug": "patoda",
+      "name": "Patoda",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "adjacent": ["ashti", "beed", "shirur-kasar"]
+    },
+    {
+      "slug": "shirur-kasar",
+      "name": "Shirur (Kasar)",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "adjacent": ["patoda", "beed", "georai"]
+    },
+    {
+      "slug": "wadwani",
+      "name": "Wadwani",
+      "lat": 18.98333333,
+      "lng": 76.05,
+      "source": "https://en.wikipedia.org/wiki/Wadwani",
+      "adjacent": ["beed", "majalgaon", "kaij", "dharur"]
+    },
+    {
+      "slug": "dharur",
+      "name": "Dharur",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "adjacent": ["kaij", "wadwani", "majalgaon", "parli"]
+    }
+  ]
+}

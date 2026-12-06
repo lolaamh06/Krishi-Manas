@@ -12,7 +12,7 @@ const LINKS = [
 
 /**
  * Development-only shortcut to open each portal without signing in.
- * TODO remove in Phase 3a (see docs/decisions.md). Rendered only when import.meta.env.DEV is true.
+ * TODO remove in Phase 4 (see docs/decisions.md). Rendered only when import.meta.env.DEV is true.
  */
 export default function DevRoleSwitcher() {
   const { t } = useTranslation();

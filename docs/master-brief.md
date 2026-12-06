@@ -7,11 +7,12 @@ Saved copy. The read-only instruction in section 0 applied to the briefing sessi
 This message is a **briefing session**. Your only job right now is to read, understand and respond.
 
 **Do NOT, in this session:**
+
 - write, create, edit, move or delete any file or folder,
 - install any package or run any build, test, dev-server or git-modifying command,
 - start implementing any phase.
 
-You may *read* the working folder (list files, open files). This is a **brand-new project built from scratch**. If any files exist, do not reuse or build on them; list them in your reply (section 17, B).
+You may _read_ the working folder (list files, open files). This is a **brand-new project built from scratch**. If any files exist, do not reuse or build on them; list them in your reply (section 17, B).
 
 After reading everything, reply in the **Briefing Reply Format** (section 17), then wait. I will send one prompt per phase. Throughout this project, **I (via my assistant) make the design and product decisions; you execute precisely and never guess.** If anything is unclear, ask a numbered question instead of inventing an answer.
 
@@ -21,8 +22,8 @@ After reading everything, reply in the **Briefing Reply Format** (section 17), t
 
 **KrishiManas** is an **early-warning system for farmer distress**, piloted in **Beed district, Maharashtra**. Every farmer gets a **Distress Performance Index (DPI)** from 0 to 100 built from finances, harvest, market access, weather and wellbeing answers. Every farmer has a named volunteer, a **Mitra**, **assigned at registration**. When a farmer turns Urgent, presses SOS, or answers the self-harm screening question positively, the **Mitra and district admin are alerted immediately**; unacknowledged alerts **escalate to admin**. Farmers are also matched to government schemes.
 
-Tagline: *Beyond growth. Survival first.*
-Mission: *Every agri-tech helps farmers grow more. KrishiManas helps them survive long enough to grow again.*
+Tagline: _Beyond growth. Survival first._
+Mission: _Every agri-tech helps farmers grow more. KrishiManas helps them survive long enough to grow again._
 
 It is **not** a farming app, scheme portal or chatbot. It is a **safety net with a technology layer**: software finds the signal, **a human delivers the help**.
 
@@ -37,7 +38,7 @@ Beed was chosen from published data. Sources are official Marathwada divisional-
 - Reported drivers: high farming costs, crop failure, unremunerative prices, debt, loan sharking, excess-rain damage.
 - Ex gratia for 193 families: scope unclear (Beed or region); **do not use until confirmed**.
 
-**Presentation rules:** say "reported" or "recorded", never "caused by". Do not mix sources. Aggregate statistics only, in respectful language, no graphic imagery. Story line: *"Can we notice earlier?"* (never "nobody saw it coming").
+**Presentation rules:** say "reported" or "recorded", never "caused by". Do not mix sources. Aggregate statistics only, in respectful language, no graphic imagery. Story line: _"Can we notice earlier?"_ (never "nobody saw it coming").
 
 ## 3. Users and roles
 
@@ -52,9 +53,9 @@ Roles are enforced **on the server**.
 ## 4. Core behaviours (binding rules)
 
 1. **Login.** Farmers: **phone number + 6-digit PIN**. Mitras and admins: **email + password**. `users.email` nullable-unique, `users.phone` unique, credential hashed in `password_hash`. Login rate limiting with temporary lockout; CSRF protection for cookie auth.
-2. **Mitra at registration.** Assigned **immediately**: approved, active, on-duty Mitras in the farmer's taluk, under capacity (default 25), lowest load (open cases, then farmer count). If none, nearest taluk by centroid distance (try taluks by distance until one has an eligible Mitra) and flag admin. If none anywhere: *unassigned*, notify admin. The farmer sees their Mitra's name and phone at once; the Mitra is notified.
+2. **Mitra at registration.** Assigned **immediately**: approved, active, on-duty Mitras in the farmer's taluk, under capacity (default 25), lowest load (open cases, then farmer count). If none, nearest taluk by centroid distance (try taluks by distance until one has an eligible Mitra) and flag admin. If none anywhere: _unassigned_, notify admin. The farmer sees their Mitra's name and phone at once; the Mitra is notified.
 3. **Check-in every 14 days.** Recomputes the DPI. SOS any time.
-4. **Case triggers.** Open a case when (a) zone *becomes* Urgent, (b) SOS, (c) positive safety answer. **At most one open case per farmer**; further triggers add events and raise priority. If a farmer is **still Urgent at their next check-in after a case was resolved, open a new case.**
+4. **Case triggers.** Open a case when (a) zone _becomes_ Urgent, (b) SOS, (c) positive safety answer. **At most one open case per farmer**; further triggers add events and raise priority. If a farmer is **still Urgent at their next check-in after a case was resolved, open a new case.**
 5. **Priority.** SOS or safety → `critical`; zone-Urgent → `high`; else `normal`. Repeat triggers raise priority, never lower it.
 6. **Fan-out.** New case or SOS: notify the assigned Mitra, **all admins** and the farmer, via in-app notification, live push over SSE, and an SMS **stub** (logged only). Real SMS is out of scope; docs and demo must say plainly that a Mitra whose app is closed is not reached.
 7. **Acknowledge and escalate.** Mitra must acknowledge within the escalation window (admin setting; default 15 minutes, SOS 10). If not: flag **escalated**, notify admins, admin can reassign. A job checks every minute. **SOS or safety on an already-acknowledged case:** set `needs_reack`, priority `critical`, notify again, start a fresh acknowledgement deadline.
@@ -62,8 +63,8 @@ Roles are enforced **on the server**.
 9. **No Mitra or off-duty Mitra.** Alert **all admins immediately**, top of admin queue, admin acknowledgement required, reminders every escalation window.
 10. **Case lifecycle.** `open → acknowledged → contacted → visited → resolved`; `escalated_at` is a flag. Every transition is a **case event** (who, when, note). Visit and resolve need notes. Admin may close from any state with a note.
 11. **Ground truth.** After a visit the Mitra can update verified facts (loan days overdue, harvest outcome, land, market activity); this recomputes the DPI using the **same baseline** (no drift) and records the reason. Mitra-verified values drive scoring until a newer Mitra update. A contradicting farmer answer is stored, flagged as a **discrepancy** on the Mitra's view, and does not change scoring.
-12. **Reassignment.** Admin can reassign. A farmer can *request* a change (`reassignment_requests`); admin approves or rejects; all parties notified.
-13. **Schemes.** Rule-based matching (zone, crop, land size, loan status) against scheme definitions stored as data. Seed realistic central and Maharashtra schemes (crop insurance, income support, loan relief, crop-damage relief), each marked *sample definition, verify before real use*. Document checklist and local uploads. No government API calls.
+12. **Reassignment.** Admin can reassign. A farmer can _request_ a change (`reassignment_requests`); admin approves or rejects; all parties notified.
+13. **Schemes.** Rule-based matching (zone, crop, land size, loan status) against scheme definitions stored as data. Seed realistic central and Maharashtra schemes (crop insurance, income support, loan relief, crop-damage relief), each marked _sample definition, verify before real use_. Document checklist and local uploads. No government API calls.
 14. **Weather.** No external API. Admin sets a per-taluk advisory (`normal`, `flood`, `drought`) that feeds the DPI.
 15. **Privacy.** Only the farmer, their Mitra and admins see detailed records; wellbeing answers: assigned Mitra and admins only; never written to logs. Explicit **consent screen** at registration. No full Aadhaar.
 16. **Score preview.** `/score/preview`: authenticated farmer during onboarding only, writes nothing, excludes wellbeing, labelled in UI as a **partial estimate**.
@@ -90,6 +91,7 @@ The product must look and feel like a **professionally designed, production SaaS
 **6.1 Data visualisation is a core feature, not decoration.** Every portal has rich, meaningful, correctly labelled charts, diagrams and visual summaries (inventory in section 7). Rules: every chart has a title, units, a legend where needed, accessible colours (zone colours plus a second cue such as pattern, label or icon), custom styled tooltips, an empty state, a loading skeleton of the same shape, and **animated draw-in on first view**. One shared chart theme in `frontend/src/shared/charts/` that reads CSS tokens, so light and dark both work. Charts never show invented data: all values come from the API or are clearly labelled sample data.
 
 **6.2 Motion system (exact; define once as tokens and a small helper module in `frontend/src/shared/motion/`).**
+
 - Durations: `instant 90ms`, `fast 140ms`, `base 240ms`, `slow 420ms`, `hero 800ms`.
 - Easings: `out = cubic-bezier(0.22, 1, 0.36, 1)`, `inOut = cubic-bezier(0.65, 0, 0.35, 1)`, `spring = {type:"spring", stiffness:320, damping:30}`.
 - **Page transitions:** 240ms fade plus 8 px upward slide; route changes never flash blank.
@@ -102,6 +104,7 @@ The product must look and feel like a **professionally designed, production SaaS
 - Motion libraries: Framer Motion for the product UI; GSAP + ScrollTrigger + Lenis **only** on the landing page. Never animate layout properties that cause jank; animate `transform` and `opacity`; keep 60 fps on a mid-range laptop.
 
 **6.3 Layout and composition (exact).**
+
 - **8 px spacing grid** (4 px for inner details). Spacing scale: 4, 8, 12, 16, 24, 32, 48, 64, 96.
 - Page max widths: Landing 1280, Farmer 480 (phone-first, centred on desktop), Mitra 1100 content, Admin full-width with a **12-column grid** and 24 px gutters.
 - **Card anatomy (one component):** header row (title, optional info tooltip, optional action), primary value or chart, footer row (caption, comparison, link). Same padding, radius (14 px cards, 10 px controls) and border everywhere.
@@ -112,26 +115,31 @@ The product must look and feel like a **professionally designed, production SaaS
 - Icons: lucide-react only, consistent 1.75 stroke, 20 px default.
 
 **6.4 3D is an accent, never the foundation.** Exactly four uses, each lazy-loaded with a plain 2D fallback (WebGL missing, reduced motion, or weak device):
+
 1. Landing hero: a slowly rotating block of low-poly farm plots coloured by zone, reacting gently to the pointer.
 2. Landing "how the score works": the same plots recolour live as the visitor moves the calculator sliders.
 3. Farmer home: one small plot showing the farmer's own status.
 4. Admin: an optional "3D district view" toggle beside the normal map (plots per taluk, towers for Mitras).
-No other 3D anywhere. 3D never loads on Mitra routes or on first paint of Farmer or Admin.
+   No other 3D anywhere. 3D never loads on Mitra routes or on first paint of Farmer or Admin.
 
 ## 7. Portals, pages and the visuals each must contain
 
 One app, one login, role-gated routes: `/` landing, `/login`, `/register`, `/farmer/*`, `/mitra/*`, `/admin/*`. Each portal is its own lazy-loaded route bundle.
 
 ### Landing (public, professional scroll story)
+
 Sections: hero (headline, subline, 3D plots, primary call to action); **the problem** (2025 statistics as animated big numbers plus a small bar chart of the five-year Marathwada series, flagged with source); **how it works** (animated **flow diagram**: Farmer check-in → DPI → Case → Mitra → Escalation → Admin; plus the interactive **score calculator** with 3D plots); **a Mitra from day one** (animated network diagram of villages and Mitras); **three portals** (device frames with real UI previews); **safety and privacy** (consent, roles, helpline); closing call to action; footer with helpline. Smooth scroll, pinned moments (maximum two), reveal-on-scroll, language and theme toggles.
 
 ### Farmer portal (phone-first, warm, simple)
+
 Onboarding (identity, taluk and village, land and crop, loan and market, **live partial-estimate gauge**). **Home:** animated radial DPI gauge with zone colour, trend arrow and chip; "Why this score" **horizontal pillar bars** with plain-language reasons; **12-week score area chart** with zone bands; Mitra card (photo-less avatar, call, message); SOS button with press-and-hold confirmation and state animation; next check-in **progress ring**; weather advisory card; small 3D plot. **Check-in:** one question per screen, progress bar, large targets, result screen with before/after gauge. **My progress:** score history line chart, check-in **streak strip** (calendar-style heat strip), activity timeline. **Schemes:** matched scheme cards with **match-strength rings**, document checklist **progress bars**, upload. **My land and crops:** editable profile. **Messages and notifications.** **Help:** helpline, read-aloud, how it works (small diagram), privacy.
 
 ### Mitra portal (practical field tool, blue accent)
+
 **Dashboard:** KPI tiles with sparklines (open alerts, avg acknowledgement time, farmers at Urgent, visits due); **caseload donut by zone**; **alert queue with countdown rings**; **response-time trend line** vs district average; today's task list; **workload gauge** (load vs capacity). **My farmers:** table with inline **risk sparklines**, urgency sort, filters, search, map toggle. **Field map:** markers by zone, visit-order suggestion. **Case page:** score breakdown **radar or bar chart**, trend chart, **case lifecycle stepper** (animated), timeline, checklist, notes, verified-facts form with before/after score preview, discrepancy flags, escalate, messaging. **Alerts:** live feed. **Schedule.** **My performance:** resolved-cases trend, acknowledgement-time histogram, load vs district bar.
 
 ### Admin portal (control room, dark-first, teal accent)
+
 **Command centre:** Beed district **map** (centroid markers and heat circles sized by Urgent count, no invented boundary polygons) with live alert feed; **KPI tiles with sparklines** (farmers, Urgent now, open cases, escalations, median acknowledgement time, unassigned); **average DPI over time** line; **zone distribution over time** stacked area; **taluk-by-week risk heatmap grid**; **case-state funnel**; **acknowledgement-time histogram**; escalations timeline; optional **3D district toggle**. **Farmers:** registry with search, filters, risk sparklines, side-drawer detail. **Mitras:** approvals, **workload bars vs capacity**, response-time ranking, reassign. **Cases and escalations:** kanban-style columns by state with overdue and escalated highlighting; detail drawer with timeline. **Analytics:** DPI distribution histogram, pillar contribution breakdown (stacked bars), taluk comparison radar, scheme uptake funnel, Mitra network diagram (Mitras and the farmers they cover). **Broadcasts.** **Reports:** CSV and printable view. **Settings:** thresholds and weights (validated), escalation windows, taluks and centroids, weather advisories.
 
 ## 8. Technology (fixed; ask before substituting)
@@ -143,6 +151,7 @@ Onboarding (identity, taluk and village, land and crop, loan and market, **live 
 **Languages:** **English and Hindi**, defined in one config so Marathi (Beed's main language) can be added or swapped without code changes; Hindi flagged for human review; never guess translations.
 
 ### Repository layout (fixed; no other top-level folders)
+
 ```
 Krishi-Manas/                  ← repo root = the working folder
   README.md  CLAUDE.md  package.json (npm workspaces: frontend, backend)
@@ -176,6 +185,7 @@ Krishi-Manas/                  ← repo root = the working folder
   docs/                        story.md architecture.md api.md dpi-model.md decisions.md demo-script.md screenshots/
   scripts/                     thin entry points (seed, reset-db, screenshots)
 ```
+
 Files and folders lowercase-kebab; React components PascalCase. Unit tests sit beside code; `backend/tests/` is integration only; the one seed implementation lives in `backend/src/db/seed/`.
 
 **Data model (SQLite, plain SQL migrations):** `users`(id, role, email, phone, password_hash, name, preferred_lang[en|hi], status, created_at) · `farmers`(user_id, taluk, village, lat, lng, land_acres, primary_crop, crop_outcome, loan_days_overdue, loan_amount, market_activity, assigned_mitra_id, consent_at, verified_at, verified_fields_json, current_score, current_zone, trend, last_checkin_at) · `mitras`(user_id, taluk, capacity_max, on_duty, status, approved_by, approved_at, lat, lng) · `checkins`(id, farmer_id, created_at, answers_json, raw_score, baseline_final, final_score, zone, reasons_json, forced_by_safety, source[checkin|recompute]) · `cases`(id, farmer_id, mitra_id, trigger, priority, state, opened_at, acknowledged_at, ack_deadline_at, contact_deadline_at, needs_reack, escalated_at, stalled_at, resolved_at) · `case_events` · `reassignment_requests`(id, farmer_id, from_mitra_id, requested_by, reason, status, decided_by, decided_at, created_at) · `messages` · `notifications` · `schemes`(code, name_en, name_hi, rules_json, benefit_en, benefit_hi, documents_json, deadline) · `farmer_schemes` · `documents` · `broadcasts` · `taluks`(name, lat, lng, weather_advisory) · `settings` · `audit_log`.
@@ -189,13 +199,14 @@ Files and folders lowercase-kebab; React components PascalCase. Unit tests sit b
 
 **Fonts (self-hosted via `@fontsource`):** Bricolage Grotesque (display), Instrument Sans (UI), JetBrains Mono (numbers), Noto Sans Devanagari (Hindi). Type scale (px, line-height): 12/16, 14/20, 16/24, 18/28, 22/30, 28/36, 36/44, 48/56, 64/68 (landing display). Numbers use tabular figures.
 **Colour tokens (CSS variables, light / dark):**
+
 - bg `#e9efe8 / #0a1411`, surface `#f4f8f2 / #0f1d18`, ink `#10241b / #e8f1ea`, muted `#4d6458 / #93a99c`.
 - Semantic: ok `#2f8f4e / #3fcf72`, warn `#d9961b / #f0b429`, crit `#d1432f / #ff5a43`, info `#2a78c9 / #4aa8ff`.
 - Accents: Landing and Farmer marigold `#a85a0c / #f2b544`; Mitra blue `#1f6fd1 / #4aa8ff`; Admin teal `#0b7d68 / #2dd4b0`.
 - **Contrast:** add darker light-theme text variants for accents and semantics; never use `warn` as text on light backgrounds; ship an **automated contrast check** (script plus test) for every token pair. WCAG AA.
-**Radii** 10 (controls), 14 (cards), 999 (pills). **Elevation:** three levels with soft, layered shadows in light and border-glow plus subtle shadows in dark.
-**Personalities:** Landing and Farmer warm, calm, large type, 48 px touch targets, light-first. Mitra practical, medium density, strong status chips. Admin control room, dark-first, dense, keyboard-friendly.
-**Themes:** every screen works in light and dark; persistent toggle; system default; check contrast in both; do not just invert.
+  **Radii** 10 (controls), 14 (cards), 999 (pills). **Elevation:** three levels with soft, layered shadows in light and border-glow plus subtle shadows in dark.
+  **Personalities:** Landing and Farmer warm, calm, large type, 48 px touch targets, light-first. Mitra practical, medium density, strong status chips. Admin control room, dark-first, dense, keyboard-friendly.
+  **Themes:** every screen works in light and dark; persistent toggle; system default; check contrast in both; do not just invert.
 
 ## 10. Engineering rules
 
@@ -287,12 +298,14 @@ Reminder: **do not create, edit, install or run anything.** Read, think, reply i
 ## PART 1 — DECISIONS AND AMENDMENTS (binding for all phases)
 
 ### Folder, location, git
+
 - **P1. Folder name and location.** The project folder is `C:\Users\Lolaa M H\OneDrive\Desktop\Krishi_Manas` (underscore). Keep that name; it is the repo root. The project **stays inside OneDrive** (I cannot move it). The remote GitHub repository is named `Krishi-Manas` (hyphen); the different local name is fine. Pin `"engines": { "node": ">=22" }`. The README must say: pause OneDrive sync during `npm install` and while developing.
 - **P2. Git init exception.** Confirmed: `git init -b Lolaa` is the single permitted write-type git command, run only inside the project folder; the "confirm top level first" rule applies from that point on.
 - **P3. Remote check.** You may **not** run `git ls-remote`. In your git commands for me, include `git ls-remote --heads origin` as a line for me to run and say what each output means.
 - **P4. Nested repo warning.** Put a prominent warning in README and CLAUDE.md: never run `git add -A` or `git add .` from the Desktop folder.
 
 ### Your assumptions C1–C15: all ACCEPTED, with these clarifications
+
 - C2: the safety item is separate from W (W is the share of the four other items); the safety item only triggers the override.
 - C3: a first score already in Urgent opens a case. Mitra-fact recomputes can open cases (if they push the farmer into Urgent).
 - C4: the baseline is the previous **check-in** final (source `checkin`); recomputes never move the baseline.
@@ -308,6 +321,7 @@ Reminder: **do not create, edit, install or run anything.** Read, think, reply i
 - C15: you may add tables or columns that the rules require (sessions or lockout, tasks, visits, checklist items, reminder timestamps); record each in `docs/decisions.md`. Village is free text. **Approved packages:** `three`, `@vitejs/plugin-react`, `postcss`, `autoprefixer`, `dotenv`, `cookie-parser`, `helmet`, `express-rate-limit`, `concurrently`, `supertest`, ESLint plugins, `jsdom`, `@testing-library/react`. Anything else: ask.
 
 ### Answers to blocking questions
+
 - **D1 Landing calculator and scoring.** Agreed. **Phase 2 builds the DPI scoring module** (`backend/src/scoring/`, full unit tests) **and a public, rate-limited, write-nothing demo endpoint** `POST /api/public/score-demo` that excludes wellbeing. The calculator labels its result **"partial estimate (wellbeing not included)"**. Phase 3a then builds on this module and does not rewrite it.
 - **D2 Settings and weather changes.** Recompute on advisory changes **after an admin confirmation dialog showing how many farmers would change zone and how many cases would open**; bulk case fan-out is batched into one grouped notification per recipient. Weight and threshold changes apply **only from each farmer's next score**. Recomputes use source `recompute` and the same baseline.
 - **D3 First score.** The first full check-in, including wellbeing, is a **required last step of onboarding**. Individual questions are skippable; a skip counts as "not yes" but is **recorded as skipped**, and the UI shows a small "based on partial answers" note when any wellbeing item was skipped. The helpline is always visible during check-in.
@@ -317,6 +331,7 @@ Reminder: **do not create, edit, install or run anything.** Read, think, reply i
 - **D7 Landing portal previews.** Phase 2 uses **designed mock-UI components** with sample data, labelled "illustrative preview", not grey placeholders. Phase 8 replaces them with real screenshots.
 
 ### Your risk and gap findings: decisions
+
 - **R1 Phase split (accepted).** The roadmap becomes the list below; **each lettered part is its own phase with its own report, commit and push.**
 - **R2 Scoring floor (accepted).** Add a configurable rule to the DPI: **if F = 1.0 and P = 1.0 (over 90 days overdue plus failed harvest) then final = max(final, 65)**, reason text "Severe debt together with a failed harvest". `loan_amount` stays stored but is **not scored**; document that in `docs/dpi-model.md`.
 - **R3 Performance budget.** Landing first-load JavaScript target is **≤ 300 kB gzipped**, excluding lazy 3D, charts, maps and non-active language files. Report the actual number and justify any overrun.
@@ -329,6 +344,11 @@ Reminder: **do not create, edit, install or run anything.** Read, think, reply i
 - **R10 Statistics.** Today is 30 November 2026. Look for newer 2026 figures; record them separately and never mix sources in one sentence.
 
 ### Revised phase list (replaces brief section 13)
-0 Foundation · 1 Design system and app shell · 2 Landing page + scoring engine + public demo endpoint · 3a Backend: schema, migrations, auth, taluks, farmers, onboarding, assignment · 3b Backend: check-ins and recompute, discrepancies, 12-week seed (no cases) · 4a Backend: cases, SOS, priority, fan-out, notifications, SSE, messages · 4b Backend: escalation and stalled jobs, reassignment and requests, Mitra approval, analytics aggregates, seed with cases · 5 Farmer portal (+ schemes and documents API) · 6 Mitra portal (+ tasks, visits, checklist) · 7a Admin portal: command centre, farmers, Mitras, cases, analytics · 7b Admin portal: broadcasts, reports, settings, scheme-uptake analytics, 3D toggle · 8 Hardening and delivery.
+
+0 Foundation · 1 Design system and shell · 2 Landing + scoring + public demo · 3 Complete backend (schema, auth, taluks, farmers, Mitras, assignment, check-ins, recompute, discrepancies, settings, cases engine, SOS, fan-out, SSE, messages, escalation and stalled jobs, reassignment, Mitra approval, analytics, schemes and documents, Mitra tasks and visits, broadcasts and reports, seed with cases) · 4 Farmer and Mitra portals on the real API (+ farmer home 3D plot, removes the dev role switcher) · 5 Admin portal and delivery (command centre, farmers, Mitras, cases, analytics, broadcasts, reports, settings, scheme uptake, 3D toggle, then hardening).
 
 **Record all of Part 1 as numbered entries in `docs/decisions.md`, and summarise the binding ones in `CLAUDE.md`.** Use the revised phase list in `CLAUDE.md` and `docs/master-brief.md` (append "Part 1 amendments" to the saved brief copy).
+
+### Phase plan change (supersedes the phase list above)
+
+All remaining work is merged into three phases: 3 (complete backend), 4 (Farmer and Mitra portals), 5 (Admin portal and delivery). Old labels map as: 3a, 3b, 4a, 4b to Phase 3; 5 and 6 to Phase 4; 7a, 7b and 8 to Phase 5. See decisions entry 103.

@@ -27,25 +27,28 @@ In development, open http://localhost:5173/design for the design lab (tokens, ty
 
 Optional: copy `.env.example` to `.env` to change settings.
 
-| Command | Does |
-|---|---|
-| `npm run dev` | Frontend and backend together |
-| `npm run build` | Production build of the frontend |
-| `npm run lint` | ESLint |
-| `npm run format` / `format:check` | Prettier |
-| `npm run test` | Vitest, both workspaces |
-| `npm run test:e2e` | Playwright |
-| `npm run check:contrast` | Colour contrast table for both themes |
-| `npm run seed` / `reset-db` | Not implemented until Phase 3b |
+| Command                           | Does                                                                        |
+| --------------------------------- | --------------------------------------------------------------------------- |
+| `npm run dev`                     | Frontend and backend together                                               |
+| `npm run build`                   | Production build of the frontend                                            |
+| `npm run lint`                    | ESLint                                                                      |
+| `npm run format` / `format:check` | Prettier                                                                    |
+| `npm run test`                    | Vitest, both workspaces                                                     |
+| `npm run test:e2e`                | Playwright                                                                  |
+| `npm run check:contrast`          | Colour contrast table for both themes                                       |
+| `npm run migrate`                 | Create or upgrade the database in `DATA_DIR`                                |
+| `npm run seed`                    | Load synthetic demo data once (idempotent); logins in `docs/demo-script.md` |
+| `npm run reset-db -- --yes`       | Delete and reseed the database (refuses in production)                      |
+| `npm run create-admin`            | Create an admin from flags or prompts                                       |
 
 ## Folder map
 
-| Folder | Holds |
-|---|---|
+| Folder      | Holds                                                           |
+| ----------- | --------------------------------------------------------------- |
 | `frontend/` | React app: landing page and the Farmer, Mitra and Admin portals |
-| `backend/` | Express API, database, scoring, jobs |
-| `docs/` | Brief, decisions, story, model, API, demo script, screenshots |
-| `scripts/` | Thin entry points |
+| `backend/`  | Express API, database, scoring, jobs                            |
+| `docs/`     | Brief, decisions, story, model, API, demo script, screenshots   |
+| `scripts/`  | Thin entry points                                               |
 
 Details are in `CLAUDE.md`.
 
