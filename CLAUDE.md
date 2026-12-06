@@ -141,7 +141,11 @@ Phase 1 role stub is dev-only (`import.meta.env.DEV`), removed in 3a. Phase 2 po
 - Sample data: any placeholder region carries `SampleBadge` and uses obviously fake labels.
 - Dev-only code is guarded by `import.meta.env.DEV`.
 
-- Landing (Phase 2) must not load Recharts or the shared charts chunk. Check the built chunk graph.
+- Landing must not load Recharts, the shared charts chunk or any portal chunk. Check the built chunk graph (`node scripts/chunk-report.mjs`) and `npm run test:e2e:prod`.
+- Landing diagrams and the calculator gauge are hand-built SVG in `portals/landing`; do not import `shared/charts` there.
+- Landing statistics come only from `portals/landing/data/figures.js`, which a test checks against VERIFIED rows of `docs/story.md`.
+- GSAP ScrollTrigger and Lenis load lazily, on the landing only, and are off under reduced motion. three and R3F load lazily from `shared/three`; every scene has a 2D fallback and the page works if the chunk fails.
+- Exactly two 3D accents on the landing: hero plots and calculator plots. The calculator never computes a score; it calls the API.
 
 ## Protocol
 

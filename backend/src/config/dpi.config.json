@@ -1,0 +1,17 @@
+{
+  "weights": { "F": 30, "P": 25, "M": 15, "W": 30 },
+  "loan": { "none": 0, "d1_30": 0.3, "d31_90": 0.65, "d90_plus": 1 },
+  "harvest": { "good": 0, "partial": 0.5, "failed": 1 },
+  "smallLand": { "belowAcres": 2, "multiplier": 1.2 },
+  "market": { "active": 0, "low": 0.5, "inactive": 1 },
+  "weather": { "none": 0, "flood": 0.8, "drought": 0.8 },
+  "marketShare": 0.6,
+  "weatherShare": 0.4,
+  "compound": { "fAtLeast": 0.65, "pAtLeast": 0.5, "multiplier": 1.15 },
+  "smoothing": { "newWeight": 0.7, "previousWeight": 0.3 },
+  "compoundFloor": { "f": 1, "p": 1, "minFinal": 65 },
+  "safetyFloor": 65,
+  "zones": { "safeBelow": 35, "urgentFrom": 65 },
+  "trendThreshold": 5,
+  "reasonCount": 3
+}

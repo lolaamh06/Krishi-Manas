@@ -6,7 +6,7 @@ KrishiManas is an early-warning system for farmer distress, piloted in Beed dist
 
 It is not a farming app, scheme portal or chatbot, and it is not counselling or a crisis service. It is a safety net with a technology layer: software finds the signal, a human delivers the help.
 
-**Status:** Phase 1 (design system and app shell). The features above are not built yet. Portal pages show sample data only.
+**Status:** Phase 2 (landing page, scoring engine and public score demo). The Farmer, Mitra and Admin portals still show sample data only. The score calculator on the landing page calls `POST /api/public/score-demo`; it stores nothing.
 
 > **Warning: nested repository.** This folder sits inside a Desktop folder that is an unrelated git repository. **Never run `git add -A` or `git add .` from the Desktop folder.** Before any git command here, check that `git rev-parse --show-toplevel` prints this project folder.
 

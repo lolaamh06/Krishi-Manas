@@ -1,4 +1,5 @@
 import express from 'express';
+import { createPublicRouter } from './modules/public/index.js';
 
 export function createApp() {
   const app = express();
@@ -8,6 +9,8 @@ export function createApp() {
   app.get('/api/health', (req, res) => {
     res.json({ status: 'ok', service: 'krishimanas-api' });
   });
+
+  app.use('/api/public', createPublicRouter());
 
   app.use((req, res) => {
     res.status(404).json({ error: { code: 'not_found', message: 'Resource not found' } });

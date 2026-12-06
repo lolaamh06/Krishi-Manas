@@ -101,3 +101,27 @@ Numbered, append-only. Where an entry differs from the master brief, the entry w
 79. Playwright screenshots use emulated reduced motion so full-page captures show final chart states (a viewport resize restarts chart animations). One separate capture shows draw-in mid-animation.
 80. Theme and language choices persist in `localStorage` (`km-theme`, `km-lang`). An inline script in `index.html` sets theme, portal and language before first paint.
 81. Marathi is in `languages.js` as disabled and shown as "coming soon".
+
+## Phase 2 decisions
+
+82. Scoring lives in `backend/src/scoring/dpi.js` as pure functions. Defaults are in `backend/src/config/dpi.config.json`; `computeDpi(input, config)` takes the previous score and answers as arguments and reads no clock. Phase 3a builds on it.
+83. CONFIRMED by owner: the engine takes the loan as one of four bands (`none`, `d1_30`, `d31_90`, `d90_plus`); `loanStateFromDays` converts days.
+84. CONFIRMED by owner: the safety answer is separate from the four wellbeing items, so it is not counted in W. A positive answer only forces the floor and `forced_by_safety`.
+85. CONFIRMED by owner: the market answer maps to 0, 0.5 and 1.0 (active, low, inactive) and the weather advisory `none` is the brief's `normal`.
+86. CONFIRMED by owner: reason contributions are weight x pillar part x the 1.15 multiplier when it applies; market and weather are separate reasons; the compound floor and safety override are reasons carrying the points they added. Reasons from W and from safety carry `internal: true`.
+87. CONFIRMED by owner: `partial` is true only when a wellbeing answer is skipped or missing. Trend is `steady` (not `stable`) inside plus or minus 5.
+88. The maximum score without wellbeing is 69 without the compound multiplier and 79 with it, computed by brute force in a test that also checks `docs/dpi-model.md`. The brief's "about 70" is the first figure.
+89. `POST /api/public/score-demo` uses zod `.strict()`, `express-rate-limit` (20 a minute per IP, JSON 429), `Cache-Control: no-store`, sets no cookies and logs no bodies. Invalid requests count toward the limit. Packages `zod` and `express-rate-limit` are in the brief stack and decision 20.
+90. Landing packages approved by the owner: `gsap`, `lenis`, `three`, `@react-three/fiber`. `@react-three/drei` was approved but is not used, so it was removed (no unused dependencies).
+91. Landing first load (gzipped): about 230 kB JS and 8 kB CSS, no Recharts, charts or portal chunk. GSAP, ScrollTrigger, Lenis and the 3D scene load after first paint. `scripts/chunk-report.mjs` reads the Vite manifest (`build.manifest` is on).
+92. Landing diagrams, the series chart and the gauge are hand-built SVG in `portals/landing` and do not import `shared/charts`, so the charts chunk stays out of first load. Colour comes from Tailwind `fill-*` and `stroke-*` classes on the tokens, so no new tokens were needed.
+93. 3D lives in `shared/three`: `Lazy3D` always draws the 2D `PlotGrid` first and fades the canvas in over it. The canvas is only mounted when WebGL exists, reduced motion is off, data saving is off, the page has loaded, and (for the calculator) the block is near the viewport. A chunk or WebGL error drops back to 2D through an error boundary.
+94. The pinned explainer is a horizontal slide driven by ScrollTrigger at 768 px and wider, 640 px tall and higher, without reduced motion. Otherwise, or if GSAP fails to load, the three steps are stacked and static. Lenis is off under reduced motion; anchor links work either way.
+95. Landing statistics: rows 1, 2, 3 and 8 of `docs/story.md` only. A test compares `figures.js` and the landing copy to VERIFIED rows. Source name and date appear on every figure; the Tele-MANAS 14416 number sits beside them.
+96. The footer credit is one constant in `frontend/src/portals/landing/credit.js`, keyed by language. Default text: "A student project. Team and institution credit to be added." TODO owner to supply the real team and institution credit; no names are invented. Helpline 14416 stays `TODO verify before launch`.
+97. The portal cards use disabled-looking buttons (`aria-disabled`) with a "Coming soon" tooltip and visible text, until auth arrives in Phase 3a.
+98. Landing Hindi strings are drafts listed in `docs/hindi-review.md`; the statistics labels, helpline lines, "What KrishiManas is not" and the calculator error messages are marked PRIORITY.
+99. `buttonClasses` is exported from `shared/ui/Button.jsx` so links can look like buttons. No behaviour change for `Button`.
+100. Landing SVG text renders at no less than 11 px at 360 px width. The series chart sizes its viewBox to its container (one unit is one pixel); the diagrams use a 320 unit viewBox with 12 unit minimum text. A Playwright test measures every visible SVG text element at 360 px.
+101. Landing performance is measured on the production build by `frontend/tests/prod/perf.spec.js` (LCP and CLS, mobile and desktop profiles, light and dark). It fails if CLS is above 0.1 or LCP above 2.5 s.
+102. The Phase 1 draw-in capture is no longer rewritten by the normal Playwright run; set `UPDATE_PHASE1_DRAWIN=1` to regenerate it.

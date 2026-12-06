@@ -1,6 +1,6 @@
 export { Avatar } from './Avatar.jsx';
 export { Badge } from './Badge.jsx';
-export { Button } from './Button.jsx';
+export { Button, buttonClasses } from './Button.jsx';
 export { Card } from './Card.jsx';
 export { Dialog, Drawer } from './Dialog.jsx';
 export { Checkbox, Field, RadioGroup, Select, Switch, TextArea, TextField } from './fields.jsx';

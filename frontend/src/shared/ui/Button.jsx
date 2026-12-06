@@ -16,6 +16,18 @@ const SIZES = {
   lg: 'min-h-12 px-6 text-body-lg',
 };
 
+/** Class names of a button, so a link can look like one. */
+export function buttonClasses({ variant = 'primary', size = 'md', className } = {}) {
+  return clsx(
+    'inline-flex select-none items-center justify-center gap-2 rounded-ctl font-medium',
+    'transition duration-fast ease-out active:scale-[0.98] motion-reduce:active:scale-100',
+    'disabled:cursor-not-allowed disabled:opacity-50',
+    VARIANTS[variant],
+    SIZES[size],
+    className,
+  );
+}
+
 /** Variants: primary, secondary, ghost, danger. Sizes: sm, md (44 px touch target), lg. */
 export const Button = forwardRef(function Button(
   {
@@ -37,14 +49,7 @@ export const Button = forwardRef(function Button(
       type={type}
       disabled={disabled || loading}
       aria-busy={loading || undefined}
-      className={clsx(
-        'inline-flex select-none items-center justify-center gap-2 rounded-ctl font-medium',
-        'transition duration-fast ease-out active:scale-[0.98] motion-reduce:active:scale-100',
-        'disabled:cursor-not-allowed disabled:opacity-50',
-        VARIANTS[variant],
-        SIZES[size],
-        className,
-      )}
+      className={buttonClasses({ variant, size, className })}
       {...props}
     >
       {loading ? (

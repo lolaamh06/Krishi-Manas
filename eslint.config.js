@@ -35,6 +35,11 @@ export default [
     },
   },
   {
+    // React Three Fiber writes three.js properties as JSX props (position, args, intensity), not DOM attributes.
+    files: ['frontend/src/shared/three/**/*.jsx'],
+    rules: { 'react/no-unknown-property': 'off' },
+  },
+  {
     files: ['*.js', 'backend/**/*.js', 'scripts/**/*.{js,mjs}', 'frontend/*.js'],
     languageOptions: { globals: globals.node },
   },

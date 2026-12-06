@@ -44,3 +44,7 @@ Helpline: Tele-MANAS 14416 (`TODO verify before launch`).
 **Do not imply a rising trend into 2026.** Beed Q1 2026 (59, unverified) is lower than Q1 2025 (71, row 3). Never present these two as a trend.
 
 No full-year or half-year 2026 figure was found in a search on 2026-11-30. Search again before Phase 2 and before any release.
+
+## Rows used by the landing page (Phase 2)
+
+The landing shows rows 1, 2, 3 and 8 only. Row 1 gives the 1,129 figure and the five-year chart, row 2 gives 256, row 3 gives 71 and 44, and row 8 gives the 11 talukas. Rows 4, 5 and 6 and the 2026 figure are not shown anywhere. Row 7 (national) is not shown. `frontend/src/portals/landing/data/figures.test.js` checks the landing figures against this table. Source dates shown: Siasat 14 Jan 2026, Scroll 22 Apr 2025.

@@ -14,6 +14,16 @@ Purpose: describe how the system is put together. Updated each phase.
 - **Charts:** `ChartFrame` gives title, subtitle, skeleton, empty state, legend and the text alternative; each chart reads colours from the live tokens.
 - **i18n:** `src/i18n` with `en.json`, draft `hi.json`, `languages.js`. A test checks key parity and that every key used in source exists. Hindi strings are tracked in `docs/hindi-review.md`.
 
+## Landing (Phase 2)
+
+- `portals/landing`: `components/` (ten sections), `diagrams/` (hand-built SVG), `data/` (verified figures, pillar weights read from `dpi.config.json`), `hooks/useSmoothScroll.js`.
+- First load is the app entry, the shared UI chunk and the landing chunk. Lenis, GSAP, ScrollTrigger and the 3D scene are dynamic imports started after the page has loaded.
+- `shared/three`: `Lazy3D` (gating, error boundary, fade-in), `PlotGrid` (2D fallback), `PlotsScene` (React Three Fiber, lazy), `zones.js` (colours read from the tokens).
+- `shared/api/publicScore.js` posts to the demo endpoint and maps failures to `offline`, `rate_limited`, `invalid` or `failed`.
+
 ## Backend
 
-Express API with a health route only (Phase 0). See `CLAUDE.md` for the planned modules.
+- `src/app.js` mounts `/api/health` and `/api/public` (see `docs/api.md`).
+- `src/scoring`: the DPI engine, pure functions, config in `src/config/dpi.config.json`, specified in `docs/dpi-model.md`. Nothing else in the backend reads the weights.
+- `src/modules/public`: `routes.js`, `service.js`, `schema.js`, `index.js`.
+- See `CLAUDE.md` for the planned modules.

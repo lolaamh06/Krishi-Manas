@@ -55,7 +55,7 @@ test.describe('draw-in', () => {
   test.use({ reducedMotion: 'no-preference' });
 
   // A controlled clock makes "120 ms into the animation" exact instead of racing the screenshot.
-  test('chart draw-in captured mid-animation', async ({ page }) => {
+  test('chart draw-in captured mid-animation', async ({ page }, testInfo) => {
     await prepare(page, { theme: 'light' });
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.clock.install();
@@ -68,7 +68,10 @@ test.describe('draw-in', () => {
     await page.getByRole('button', { name: 'Replay chart draw-in' }).click();
     await page.clock.runFor(120);
     await grid.screenshot({
-      path: `${shotsDir}chart-draw-in-mid-animation.png`,
+      // Only overwrites the committed Phase 1 image when asked: UPDATE_PHASE1_DRAWIN=1.
+      path: process.env.UPDATE_PHASE1_DRAWIN
+        ? `${shotsDir}chart-draw-in-mid-animation.png`
+        : testInfo.outputPath('chart-draw-in-mid-animation.png'),
       animations: 'allow',
     });
   });

@@ -1,5 +1,7 @@
 {
-  "brand": { "name": "KrishiManas" },
+  "brand": {
+    "name": "KrishiManas"
+  },
   "common": {
     "sampleData": "Sample data",
     "loading": "Loading",
@@ -14,7 +16,11 @@
     "points": "pts",
     "farmers": "farmers"
   },
-  "zone": { "safe": "Safe", "watch": "Watch", "urgent": "Urgent" },
+  "zone": {
+    "safe": "Safe",
+    "watch": "Watch",
+    "urgent": "Urgent"
+  },
   "state": {
     "emptyTitle": "Nothing here yet",
     "emptyBody": "When there is something to show, it will appear here.",
@@ -23,13 +29,34 @@
     "offlineTitle": "You are offline",
     "offlineBody": "Check your connection. Your changes will not be sent until you are back online."
   },
-  "offline": { "banner": "You are offline. Some things may not work until you reconnect." },
-  "pin": { "digit": "Digit {{n}} of {{total}}" },
-  "toast": { "region": "Notifications", "dismiss": "Dismiss notification" },
-  "table": { "sortBy": "Sort by {{column}}" },
-  "stepper": { "done": "completed", "current": "current step" },
-  "theme": { "label": "Theme", "light": "Light", "dark": "Dark", "system": "System" },
-  "language": { "current": "Language: {{name}}", "label": "Language", "soon": "coming soon" },
+  "offline": {
+    "banner": "You are offline. Some things may not work until you reconnect."
+  },
+  "pin": {
+    "digit": "Digit {{n}} of {{total}}"
+  },
+  "toast": {
+    "region": "Notifications",
+    "dismiss": "Dismiss notification"
+  },
+  "table": {
+    "sortBy": "Sort by {{column}}"
+  },
+  "stepper": {
+    "done": "completed",
+    "current": "current step"
+  },
+  "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "language": {
+    "current": "Language: {{name}}",
+    "label": "Language",
+    "soon": "coming soon"
+  },
   "chart": {
     "dataSummary": "Data: {{items}}.",
     "emptyTitle": "No data yet",
@@ -37,9 +64,16 @@
     "gaugeSummary": "Score {{value}} out of 100, {{zone}} zone",
     "progressSummary": "{{value}} percent complete",
     "countdownSummary": "{{time}} remaining",
-    "status": { "done": "Done", "missed": "Missed", "upcoming": "Upcoming" }
+    "status": {
+      "done": "Done",
+      "missed": "Missed",
+      "upcoming": "Upcoming"
+    }
   },
-  "boundary": { "title": "This page could not load", "body": "Reload to try again." },
+  "boundary": {
+    "title": "This page could not load",
+    "body": "Reload to try again."
+  },
   "notFound": {
     "title": "Page not found",
     "body": "The page you are looking for does not exist or has moved.",
@@ -69,8 +103,234 @@
     "person": "Sample person"
   },
   "landing": {
-    "placeholder": "The landing page is built in Phase 2. This is a placeholder.",
-    "api": { "checking": "API: checking", "ok": "API: ok", "unreachable": "API: unreachable" }
+    "nav": {
+      "label": "Main navigation",
+      "problem": "Why Beed",
+      "how": "How it works",
+      "score": "Try the score",
+      "portals": "Portals",
+      "pilot": "Pilot",
+      "menu": "Menu",
+      "seeHow": "See how it works"
+    },
+    "hero": {
+      "eyebrow": "A pilot in Beed district, Maharashtra",
+      "title": "Notice farmer distress earlier. Reach out sooner.",
+      "lead": "KrishiManas is an early-warning tool. It spots signs of strain early, and a named village volunteer, a Mitra, follows up in person.",
+      "seeHow": "See how it works",
+      "tryScore": "Try the score",
+      "art": "Illustration: farm plots coloured green, amber and red by zone. Not real data."
+    },
+    "problem": {
+      "eyebrow": "The problem",
+      "title": "Why Beed",
+      "lead": "These are reported figures. Each one names its source and date. They are counts of recorded cases, and they do not explain causes.",
+      "source": "Source: {{name}}, {{date}}",
+      "cites": "Cites the divisional commissioner's office.",
+      "stat1": {
+        "label": "farmers reported to have died by suicide in Marathwada in 2025, the highest in five years",
+        "source": "Siasat, reporting PTI"
+      },
+      "stat2": {
+        "label": "of those were recorded in Beed, the most of any Marathwada district in 2025",
+        "source": "Siasat, reporting PTI"
+      },
+      "stat3": {
+        "label": "recorded in Beed from January to March 2025, compared with {{before}} from January to March 2024",
+        "source": "Scroll, reporting PTI"
+      },
+      "chart": {
+        "title": "Marathwada, 2021 to 2025",
+        "subtitle": "Farmer suicides reported each year, eight districts",
+        "unit": "reported per year",
+        "source": "Siasat, reporting PTI",
+        "summary": "Reported each year: {{items}}."
+      },
+      "helpline": "If you or someone you know is struggling, you can call the Tele-MANAS helpline on 14416.",
+      "call": "Call 14416"
+    },
+    "explain": {
+      "eyebrow": "The question and the response",
+      "title": "Can we notice earlier?",
+      "lead": "KrishiManas tries to, in three steps. A person is part of every one.",
+      "stepOf": "Step {{n}} of {{total}}",
+      "steps": {
+        "one": {
+          "title": "A farmer answers a short check-in",
+          "body": "Every two weeks, a few quick questions about the loan, the harvest and the market. Any question can be skipped.",
+          "alt": "Diagram of a phone with three questions, each getting a tick, and one skipped question."
+        },
+        "two": {
+          "title": "A score and a zone appear",
+          "body": "The answers become a score from 0 to 100 and a zone: Safe, Watch or Urgent. The main reasons are shown in plain words.",
+          "alt": "Diagram of a gauge needle moving across three zones, with Safe, Watch and Urgent labels."
+        },
+        "three": {
+          "title": "A named Mitra is alerted and follows up",
+          "body": "When a farmer reaches Urgent, the assigned village volunteer and the district admin are alerted. If nobody responds in time, the alert escalates.",
+          "alt": "Diagram of an alert travelling from a farmer to a Mitra, with a dashed path on to the admin if there is no reply."
+        }
+      },
+      "farmer": "Farmer",
+      "mitra": "Mitra",
+      "admin": "Admin",
+      "notResponded": "No reply in time",
+      "footer": "Software finds the signal. A human delivers the help."
+    },
+    "score": {
+      "eyebrow": "How the score works",
+      "title": "Four parts, one number",
+      "lead": "The Distress Performance Index (DPI) runs from 0 to 100. A higher number means more signs of strain.",
+      "pointsMax": "up to {{n}} points",
+      "loan": {
+        "title": "Loan",
+        "short": "Loan",
+        "body": "How long a loan is overdue, from not overdue to more than 90 days."
+      },
+      "harvest": {
+        "title": "Harvest",
+        "short": "Harvest",
+        "body": "Good, partial or failed. Plots under 2 acres count a little more."
+      },
+      "market": {
+        "title": "Market and weather",
+        "short": "Market, weather",
+        "body": "Whether the farmer can sell at market, and the local flood or drought advisory."
+      },
+      "wellbeing": {
+        "title": "Wellbeing",
+        "short": "Wellbeing",
+        "body": "A few optional questions about how the farmer is coping. Any can be skipped."
+      },
+      "zones": {
+        "safe": "Below 35",
+        "watch": "35 to 64",
+        "urgent": "65 and above"
+      },
+      "floor": "Severe debt together with a failed harvest always counts as Urgent.",
+      "honest": "An unvalidated pilot heuristic, not a clinical tool.",
+      "honestBody": "It has not been tested against real outcomes. It helps decide whom a person should check on first, and it never replaces their judgement.",
+      "diagram": "Diagram: loan, harvest, market and weather, and wellbeing feed one score from 0 to 100, which falls in the Safe, Watch or Urgent zone.",
+      "diagramScore": "Score",
+      "diagramRange": "0 to 100"
+    },
+    "calculator": {
+      "eyebrow": "Try the score",
+      "title": "See how the score responds",
+      "lead": "Answer five questions. This is a partial estimate: the wellbeing questions are not part of it.",
+      "form": "Score calculator",
+      "loan": "Loan overdue",
+      "harvest": "Last harvest",
+      "land": "Land in acres",
+      "market": "Market access",
+      "weather": "Weather advisory",
+      "landHint": "Plots under 2 acres count harvest a little more.",
+      "landError": "Enter a number of acres from 0 to 1000.",
+      "opt": {
+        "loan": {
+          "none": "Not overdue",
+          "d1_30": "1 to 30 days",
+          "d31_90": "31 to 90 days",
+          "d90_plus": "Over 90 days"
+        },
+        "harvest": {
+          "good": "Good",
+          "partial": "Partial",
+          "failed": "Failed"
+        },
+        "market": {
+          "active": "Active",
+          "low": "Low",
+          "inactive": "Inactive"
+        },
+        "weather": {
+          "none": "None",
+          "flood": "Flood",
+          "drought": "Drought"
+        }
+      },
+      "submit": "Calculate",
+      "resultTitle": "Your estimate",
+      "idle": "Your estimate appears here after you press Calculate.",
+      "loading": "Calculating",
+      "partial": "partial estimate (wellbeing not included)",
+      "reasonsTitle": "What moved the score",
+      "noReasons": "Nothing in these answers raised the score.",
+      "pointsValue": "{{value}} points",
+      "resultAria": "Estimated score {{value}} out of 100, {{zone}} zone",
+      "noData": "Nothing you enter is saved or stored.",
+      "error": "We could not calculate this just now. Please try again.",
+      "rateLimited": "That is a lot of tries in a short time. Please wait a minute and try again.",
+      "art": "Illustration: plots take the colour of the zone result."
+    },
+    "portals": {
+      "eyebrow": "Three portals",
+      "title": "Each role sees what it needs",
+      "lead": "Drawings of the idea, not screenshots. No real data is shown.",
+      "illustration": "Illustration",
+      "soon": "Coming soon",
+      "open": "Open the {{role}} portal",
+      "farmer": {
+        "title": "Farmer",
+        "body": "Check in every two weeks, see the score and its reasons in plain words, call the Mitra, and see matched schemes.",
+        "alt": "Illustration of a phone screen with a gauge, a check-in button and a call button."
+      },
+      "mitra": {
+        "title": "Mitra",
+        "body": "A village volunteer. Sees assigned farmers, receives alerts, records visits and notes.",
+        "alt": "Illustration of a list of farmers with zone marks and an alert at the top."
+      },
+      "admin": {
+        "title": "Admin",
+        "body": "The district view. Watches alerts and escalations, approves Mitras and sees aggregate trends.",
+        "alt": "Illustration of a dashboard with tiles, a line chart and a map of dots."
+      }
+    },
+    "pilot": {
+      "eyebrow": "Where it is piloted",
+      "title": "Beed district, Maharashtra",
+      "lead": "Beed district has 11 talukas. The main language is Marathi. KrishiManas is available in English and Hindi for now.",
+      "list": "The 11 talukas of Beed district",
+      "note": "A list, not a map. No boundaries are drawn.",
+      "source": "Sources: Wikipedia and VillageInfo, accessed 30 Nov 2026.",
+      "talukas": {
+        "beed": "Beed",
+        "ashti": "Ashti",
+        "georai": "Georai (Gevrai)",
+        "ambajogai": "Ambajogai",
+        "kaij": "Kaij",
+        "parli": "Parli (Vaijnath)",
+        "majalgaon": "Majalgaon",
+        "patoda": "Patoda",
+        "shirur": "Shirur (Kasar)",
+        "wadwani": "Wadwani",
+        "dharur": "Dharur"
+      }
+    },
+    "not": {
+      "eyebrow": "Honest limits",
+      "title": "What KrishiManas is not",
+      "items": {
+        "counselling": {
+          "title": "Not counselling",
+          "body": "KrishiManas does not give counselling, therapy, or medical or psychological advice."
+        },
+        "crisis": {
+          "title": "Not a crisis service",
+          "body": "In an emergency, contact local emergency services or call the helpline."
+        },
+        "prediction": {
+          "title": "Not a prediction",
+          "body": "The score is a pilot heuristic. It can be wrong, and a person always decides what to do."
+        }
+      },
+      "closing": "Software finds the signal. A human delivers the help."
+    },
+    "footer": {
+      "helpline": "If you need to talk to someone now, call the Tele-MANAS helpline on 14416.",
+      "pilot": "Pilot, Beed district",
+      "synthetic": "Everything shown here is illustrative. No real farmer data is used."
+    }
   },
   "farmer": {
     "nav": {
@@ -125,7 +385,11 @@
     }
   },
   "mitra": {
-    "nav": { "label": "Mitra navigation", "dashboard": "Dashboard", "cases": "Cases" },
+    "nav": {
+      "label": "Mitra navigation",
+      "dashboard": "Dashboard",
+      "cases": "Cases"
+    },
     "dashboard": {
       "title": "Dashboard",
       "tile": {
@@ -164,9 +428,19 @@
     }
   },
   "admin": {
-    "nav": { "label": "Admin navigation", "command": "Command centre", "analytics": "Analytics" },
-    "sidebar": { "expand": "Expand sidebar", "collapse": "Collapse sidebar" },
-    "search": { "label": "Search", "placeholder": "Search (not available yet)" },
+    "nav": {
+      "label": "Admin navigation",
+      "command": "Command centre",
+      "analytics": "Analytics"
+    },
+    "sidebar": {
+      "expand": "Expand sidebar",
+      "collapse": "Collapse sidebar"
+    },
+    "search": {
+      "label": "Search",
+      "placeholder": "Search (not available yet)"
+    },
     "bell": "Notifications (not available yet)",
     "command": {
       "title": "Command centre",
@@ -176,7 +450,11 @@
         "open": "Open cases",
         "overdue": "Unacknowledged cases"
       },
-      "delta": { "up": "Up on last week", "down": "Down on last week", "flat": "No change" },
+      "delta": {
+        "up": "Up on last week",
+        "down": "Down on last week",
+        "flat": "No change"
+      },
       "zonesTitle": "Zones over time",
       "zonesSubtitle": "Farmers per zone, weekly",
       "shareTitle": "Zone share",
@@ -211,8 +489,14 @@
       "charts": "Charts",
       "motion": "Motion"
     },
-    "tokens": { "light": "Light theme", "dark": "Dark theme" },
-    "col": { "name": "Name", "score": "Score" },
+    "tokens": {
+      "light": "Light theme",
+      "dark": "Dark theme"
+    },
+    "col": {
+      "name": "Name",
+      "score": "Score"
+    },
     "c": {
       "buttons": "Buttons",
       "primary": "Primary",
@@ -303,5 +587,17 @@
       "item": "Item {{n}}",
       "count": "Count up"
     }
+  },
+  "reason": {
+    "loan_overdue_minor": "Loan overdue by up to 30 days",
+    "loan_overdue_moderate": "Loan overdue by 31 to 90 days",
+    "loan_overdue_severe": "Loan overdue by more than 90 days",
+    "harvest_partial": "Partial harvest",
+    "harvest_failed": "Failed harvest",
+    "market_low": "Low market activity",
+    "market_inactive": "No market activity",
+    "weather_flood": "Flood advisory in the area",
+    "weather_drought": "Drought advisory in the area",
+    "severe_debt_failed_harvest": "Severe debt together with a failed harvest"
   }
 }

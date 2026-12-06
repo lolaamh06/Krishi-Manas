@@ -13,11 +13,19 @@ describe('App', () => {
     window.history.pushState({}, '', '/');
   });
 
-  it('renders the landing placeholder and reports an unreachable API', async () => {
-    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')));
+  it('renders the landing page with its ten sections', async () => {
     render(<App />);
-    expect(await screen.findByRole('heading', { name: 'KrishiManas' }, SLOW)).toBeTruthy();
-    expect(await screen.findByText('API: unreachable', {}, SLOW)).toBeTruthy();
+    expect(
+      await screen.findByRole(
+        'heading',
+        { level: 1, name: /Notice farmer distress earlier/ },
+        SLOW,
+      ),
+    ).toBeTruthy();
+    for (const id of ['problem', 'how', 'explain-score', 'score', 'portals', 'pilot', 'limits']) {
+      expect(document.getElementById(id)).not.toBeNull();
+    }
+    expect(screen.getByRole('contentinfo')).toBeTruthy();
   });
 
   it('shows the 404 page for an unknown path', async () => {
