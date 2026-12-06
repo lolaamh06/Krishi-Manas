@@ -8,9 +8,10 @@ export default defineConfig({
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: [
     {
-      command: 'npm run dev:backend',
+      // A throwaway seeded database. Stop any dev server on port 4000 first.
+      command: 'node scripts/e2e-backend.mjs',
       url: 'http://localhost:4000/api/health',
-      reuseExistingServer: !process.env.CI,
+      reuseExistingServer: false,
     },
     {
       command: 'npm run dev:frontend',

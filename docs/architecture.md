@@ -98,3 +98,12 @@ erDiagram
 ### Access matrix
 
 Farmers reach only their own records. A Mitra reaches farmers and cases currently assigned to them and loses access on reassignment. Admins reach everything except that wellbeing detail is a separate admin-only route. Public routes are health, taluks, the demo score and auth. `backend/tests/access-matrix.test.js` checks 401 and 403 on every route in the registry.
+
+## Frontend data flow (Phase 4)
+
+- `shared/api/client.js` is the only place that calls `fetch`. It adds credentials, the CSRF header, a timeout and GET-only retry, and throws `ApiError` with the server's `{ error: { code, message } }`.
+- `shared/api/auth.jsx` holds the session (`AuthProvider`), `RequireRole` guards and the login redirect. The cookie decides who is signed in. The check runs only on portal routes.
+- `shared/api/hooks.js` wraps every endpoint in a TanStack Query hook; keys are in `keys.js`. Writes invalidate the affected keys. A write that fails shows an error with Retry.
+- `shared/api/live.js` opens `/api/events` (SSE). On a `notification` event it refreshes the notification, case and score queries. On failure it backs off, then polls every 30 s. It closes on sign-out.
+- Farmers pass through two gates in `FarmerLayout`: a forced PIN change, then the required first check-in.
+- The client never computes a score or zone. It shows what the server returns.

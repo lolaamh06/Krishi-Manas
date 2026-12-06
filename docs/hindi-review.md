@@ -443,3 +443,374 @@ Status: **DRAFT**. Every Hindi string was written by the assistant and has not b
 ## Footer credit (outside the table)
 
 The footer credit lives in `frontend/src/portals/landing/credit.js`, not in `hi.json`. Hindi text to review: "एक छात्र प्रोजेक्ट। टीम और संस्था का श्रेय जोड़ा जाना बाकी है।"
+
+## Phase 4 strings (Farmer and Mitra portals)
+
+All DRAFT. 62 rows are marked PRIORITY because they touch safety, the helpline, SOS, consent, PIN, error or offline text. A person must review those before real use.
+
+| Key | English | Hindi (draft) | Review |
+| --- | --- | --- | --- |
+| `farmer.nav.schemes` | Schemes | योजनाएँ | DRAFT |
+| `farmer.nav.documents` | Documents | दस्तावेज़ | DRAFT |
+| `farmer.home.noScoreTitle` | No result yet | अभी कोई नतीजा नहीं | DRAFT |
+| `farmer.home.noScoreBody` | Your result appears after your first check-in. | पहले चेक-इन के बाद आपका नतीजा दिखेगा। | DRAFT |
+| `farmer.home.because` | This is mainly because of: {{reasons}}. | इसका मुख्य कारण: {{reasons}}। | DRAFT |
+| `farmer.home.noReasons` | Nothing stands out in your answers right now. | अभी आपके उत्तरों में कुछ खास नहीं दिखता। | DRAFT |
+| `farmer.home.sparkTitle` | Your results over time | समय के साथ आपके नतीजे | DRAFT |
+| `farmer.home.plotTitle` | Your plots | आपके खेत के टुकड़े | DRAFT |
+| `farmer.home.plotSubtitle` | One plot for each of your recent check-ins | हर हाल के चेक-इन के लिए एक टुकड़ा | DRAFT |
+| `farmer.home.plotCaption` | Each plot is coloured by that check-in's result. Grey means no check-in yet. | हर टुकड़ा उस चेक-इन के नतीजे के रंग में है। धूसर का मतलब अभी चेक-इन नहीं। | DRAFT |
+| `farmer.home.dueTitle` | Time for your check-in | आपके चेक-इन का समय | DRAFT |
+| `farmer.home.dueBody` | A few short questions help your Mitra support you. | कुछ छोटे सवाल आपके मित्र को आपकी मदद करने में सहायक होते हैं। | DRAFT |
+| `farmer.home.dueCta` | Start check-in | चेक-इन शुरू करें | DRAFT |
+| `farmer.home.mitraTitle` | Your Mitra | आपके मित्र | DRAFT |
+| `farmer.home.mitraSubtitle` | A village volunteer who can help | गाँव के स्वयंसेवक जो मदद कर सकते हैं | DRAFT |
+| `farmer.home.callMitra` | Call | कॉल करें | DRAFT |
+| `farmer.home.messageMitra` | Messages | संदेश | DRAFT |
+| `farmer.home.noMitraTitle` | No Mitra yet | अभी कोई मित्र नहीं | DRAFT |
+| `farmer.home.noMitraBody` | We are finding a Mitra for your area. You will be told when one is assigned. | हम आपके क्षेत्र के लिए मित्र ढूँढ रहे हैं। नियुक्ति होते ही आपको बताया जाएगा। | DRAFT |
+| `farmer.home.daysLeft` | {{count}} days to go | {{count}} दिन बाकी | DRAFT |
+| `farmer.home.nextCaptionDays` | of 14 days | 14 दिनों में से | DRAFT |
+| `farmer.history.emptyTitle` | No check-ins yet | अभी कोई चेक-इन नहीं | DRAFT |
+| `farmer.history.emptyBody` | Your history appears after your first check-in. | पहले चेक-इन के बाद आपका इतिहास दिखेगा। | DRAFT |
+| `farmer.history.streakTitle` | Check-ins | चेक-इन | DRAFT |
+| `farmer.history.streakSubtitle` | Your last check-ins, oldest first | आपके पिछले चेक-इन, सबसे पुराना पहले | DRAFT |
+| `farmer.history.pillarTitle` | What shaped your latest result | आपके ताज़ा नतीजे को किसने बनाया | DRAFT |
+| `farmer.history.pillarSubtitle` | Higher means more pressure, out of 100 | ज़्यादा का मतलब ज़्यादा दबाव, 100 में से | DRAFT |
+| `farmer.history.listTitle` | Past check-ins | पिछले चेक-इन | DRAFT |
+| `farmer.profile.preferences` | Language and theme | भाषा और थीम | DRAFT |
+| `farmer.profile.changePin` | Change PIN | पिन बदलें | PRIORITY, DRAFT |
+| `farmer.profile.currentPin` | Current PIN | मौजूदा पिन | PRIORITY, DRAFT |
+| `farmer.profile.pinChanged` | Your PIN was changed. | आपका पिन बदल गया। | PRIORITY, DRAFT |
+| `farmer.profile.mustChange` | Please set a new PIN before you continue. | आगे बढ़ने से पहले कृपया नया पिन बनाएँ। | PRIORITY, DRAFT |
+| `farmer.profile.locationApprox` | Location is approximate and optional. | स्थान अनुमानित और वैकल्पिक है। | DRAFT |
+| `farmer.profile.consentTitle` | What you agreed to | आपने किसके लिए सहमति दी | PRIORITY, DRAFT |
+| `farmer.profile.consentSummary` | You agreed that KrishiManas may store your answers and that your Mitra may contact you and see your details. | आपने सहमति दी कि कृषिमनस आपके उत्तर सहेज सकता है और आपके मित्र आपसे संपर्क कर सकते हैं और आपकी जानकारी देख सकते हैं। | PRIORITY, DRAFT |
+| `farmer.profile.about` | About this app | इस ऐप के बारे में | DRAFT |
+| `farmer.profile.aboutBody` | KrishiManas is a pilot. It is not a counselling or crisis service, and it gives no medical advice. If you need to talk to someone right now, call Tele-MANAS on 14416. | कृषिमनस एक पायलट है। यह परामर्श या संकट सेवा नहीं है और कोई चिकित्सा सलाह नहीं देता। अगर आपको अभी किसी से बात करनी है, तो Tele-MANAS को 14416 पर कॉल करें। | PRIORITY, DRAFT |
+| `farmer.login.title` | Welcome back | वापस स्वागत है | DRAFT |
+| `farmer.login.subtitle` | Sign in with your phone number and PIN. | अपने फ़ोन नंबर और पिन से साइन इन करें। | PRIORITY, DRAFT |
+| `farmer.login.forgot` | Forgot your PIN? Ask your Mitra or the KrishiManas team to reset it for you. | पिन भूल गए? अपने मित्र या कृषिमनस टीम से इसे रीसेट करने को कहें। | PRIORITY, DRAFT |
+| `farmer.login.noAccount` | New here? | यहाँ नए हैं? | DRAFT |
+| `farmer.login.register` | Create an account | खाता बनाएँ | DRAFT |
+| `farmer.register.title` | Create your account | अपना खाता बनाएँ | DRAFT |
+| `farmer.register.subtitle` | It takes about two minutes. | इसमें लगभग दो मिनट लगते हैं। | DRAFT |
+| `farmer.register.progress` | Registration progress | पंजीकरण की प्रगति | DRAFT |
+| `farmer.register.step.details` | You | आप | DRAFT |
+| `farmer.register.step.place` | Your farm | आपका खेत | DRAFT |
+| `farmer.register.step.consent` | Consent | सहमति | PRIORITY, DRAFT |
+| `farmer.register.step.review` | Review | जाँच | DRAFT |
+| `farmer.register.phoneHint` | 10 digits. This is how you sign in. | 10 अंक। इसी से आप साइन इन करेंगे। | DRAFT |
+| `farmer.register.choosePin` | Choose a 6-digit PIN | 6 अंकों का पिन चुनें | PRIORITY, DRAFT |
+| `farmer.register.pinHint` | Do not share your PIN. Pick numbers that are hard to guess. | अपना पिन किसी को न बताएँ। ऐसे अंक चुनें जिनका अंदाज़ा लगाना मुश्किल हो। | PRIORITY, DRAFT |
+| `farmer.register.taluk` | Taluk | तालुका | DRAFT |
+| `farmer.register.talukPlaceholder` | Choose your taluk | अपना तालुका चुनें | DRAFT |
+| `farmer.register.village` | Village | गाँव | DRAFT |
+| `farmer.register.land` | Land in acres | ज़मीन (एकड़ में) | DRAFT |
+| `farmer.register.landHint` | A rough number is fine. | मोटा अंदाज़ा भी चलेगा। | DRAFT |
+| `farmer.register.locationHint` | Optional. We keep only an approximate location, rounded to about one kilometre, and never your exact spot. | वैकल्पिक। हम केवल अनुमानित स्थान रखते हैं, लगभग एक किलोमीटर तक गोल किया हुआ, आपकी सटीक जगह कभी नहीं। | DRAFT |
+| `farmer.register.locationUse` | Use my approximate location | मेरा अनुमानित स्थान उपयोग करें | DRAFT |
+| `farmer.register.locationSet` | Approximate location saved: {{lat}}, {{lng}}. | अनुमानित स्थान सहेजा गया: {{lat}}, {{lng}}। | DRAFT |
+| `farmer.register.locationClear` | Remove | हटाएँ | DRAFT |
+| `farmer.register.consentIntro` | Please read and agree to continue. | आगे बढ़ने के लिए कृपया पढ़कर सहमति दें। | PRIORITY, DRAFT |
+| `farmer.register.consentData` | I agree that KrishiManas may store the answers I give to understand how my farm is doing. | मैं सहमत हूँ कि कृषिमनस मेरे दिए उत्तर यह समझने के लिए सहेज सकता है कि मेरी खेती कैसी चल रही है। | PRIORITY, DRAFT |
+| `farmer.register.consentMitra` | I agree that my Mitra, a village volunteer, may contact me and see my details. | मैं सहमत हूँ कि मेरे मित्र, गाँव के स्वयंसेवक, मुझसे संपर्क कर सकते हैं और मेरी जानकारी देख सकते हैं। | PRIORITY, DRAFT |
+| `farmer.register.consentNote` | KrishiManas is a pilot. It is not a counselling or crisis service. | कृषिमनस एक पायलट है। यह परामर्श या संकट सेवा नहीं है। | PRIORITY, DRAFT |
+| `farmer.register.submit` | Create account | खाता बनाएँ | DRAFT |
+| `farmer.register.haveAccount` | I already have an account | मेरा खाता पहले से है | DRAFT |
+| `farmer.case.waiting.title` | We are getting in touch | हम संपर्क कर रहे हैं | DRAFT |
+| `farmer.case.waiting.body` | Your Mitra has been asked to contact you soon. | आपके मित्र से जल्द संपर्क करने को कहा गया है। | DRAFT |
+| `farmer.case.in_contact.title` | Your Mitra is in touch | आपके मित्र संपर्क में हैं | DRAFT |
+| `farmer.case.in_contact.body` | Your Mitra is following up with you. | आपके मित्र आपसे बात कर रहे हैं। | DRAFT |
+| `farmer.case.visited.title` | Your Mitra has visited | आपके मित्र मिलने आए | DRAFT |
+| `farmer.case.visited.body` | Your Mitra is following up after the visit. | मुलाक़ात के बाद आपके मित्र आगे का काम देख रहे हैं। | DRAFT |
+| `farmer.case.closed.title` | Follow-up completed | फ़ॉलो-अप पूरा हुआ | DRAFT |
+| `farmer.case.closed.body` | Your Mitra has finished following up. You can still message or call anytime. | आपके मित्र ने फ़ॉलो-अप पूरा कर लिया है। आप कभी भी संदेश या कॉल कर सकते हैं। | DRAFT |
+| `farmer.schemes.title` | Schemes | योजनाएँ | DRAFT |
+| `farmer.schemes.subtitle` | Support you might be able to ask about | सहायता जिसके बारे में आप पूछ सकते हैं | DRAFT |
+| `farmer.schemes.eligible` | May suit you | आपके लिए उपयुक्त हो सकती है | DRAFT |
+| `farmer.schemes.notEligible` | May not suit you | शायद उपयुक्त न हो | DRAFT |
+| `farmer.schemes.interested` | I am interested | मुझे रुचि है | DRAFT |
+| `farmer.schemes.applied` | I have applied | मैंने आवेदन किया है | DRAFT |
+| `farmer.schemes.emptyTitle` | No schemes to show | दिखाने के लिए कोई योजना नहीं | DRAFT |
+| `farmer.schemes.emptyBody` | Check again later. | बाद में फिर देखें। | DRAFT |
+| `farmer.documents.title` | Documents | दस्तावेज़ | DRAFT |
+| `farmer.documents.subtitle` | Keep your papers in one place. Your Mitra can see them. | अपने कागज़ात एक जगह रखें। आपके मित्र इन्हें देख सकते हैं। | DRAFT |
+| `farmer.documents.rules` | PDF, PNG or JPEG, up to 5 MB each. Up to 20 files. | PDF, PNG या JPEG, हर एक अधिकतम 5 MB। अधिकतम 20 फ़ाइलें। | DRAFT |
+| `farmer.documents.type` | Type of document | दस्तावेज़ का प्रकार | DRAFT |
+| `farmer.documents.choose` | Choose a file | फ़ाइल चुनें | DRAFT |
+| `farmer.documents.uploading` | Uploading | अपलोड हो रहा है | DRAFT |
+| `farmer.documents.delete` | Delete | हटाएँ | DRAFT |
+| `farmer.documents.emptyTitle` | No documents yet | अभी कोई दस्तावेज़ नहीं | DRAFT |
+| `farmer.documents.emptyBody` | Upload land records or loan papers if you want your Mitra to see them. | अगर आप चाहते हैं कि मित्र देखें, तो ज़मीन के कागज़ या कर्ज़ के कागज़ अपलोड करें। | DRAFT |
+| `farmer.documents.types.land_record` | Land record | ज़मीन का रिकॉर्ड | DRAFT |
+| `farmer.documents.types.loan_document` | Loan paper | कर्ज़ का कागज़ | DRAFT |
+| `farmer.documents.types.crop_insurance` | Crop insurance | फ़सल बीमा | DRAFT |
+| `farmer.documents.types.other` | Other | अन्य | DRAFT |
+| `farmer.messages.title` | Messages | संदेश | DRAFT |
+| `farmer.messages.subtitle` | Talk with your Mitra here. | यहाँ अपने मित्र से बात करें। | DRAFT |
+| `farmer.messages.noCaseTitle` | No conversation yet | अभी कोई बातचीत नहीं | DRAFT |
+| `farmer.messages.noCaseBody` | When your Mitra follows up with you, messages appear here. | जब आपके मित्र आपसे संपर्क करेंगे, संदेश यहाँ दिखेंगे। | DRAFT |
+| `mitra.nav.farmers` | Farmers | किसान | DRAFT |
+| `mitra.nav.tasks` | Tasks and visits | कार्य और भेंट | DRAFT |
+| `mitra.nav.analytics` | Analytics | विश्लेषण | DRAFT |
+| `mitra.nav.profile` | Profile | प्रोफ़ाइल | DRAFT |
+| `mitra.dashboard.subtitle` | Who needs you first, and how your farmers are doing. | पहले किसे आपकी ज़रूरत है और आपके किसान कैसे हैं। | DRAFT |
+| `mitra.dashboard.onDuty` | On duty | ड्यूटी पर | DRAFT |
+| `mitra.dashboard.myFarmers` | My farmers | मेरे किसान | DRAFT |
+| `mitra.dashboard.openCases` | Open cases | खुले मामले | DRAFT |
+| `mitra.dashboard.overdueCheckins` | Check-ins overdue | चेक-इन बकाया | DRAFT |
+| `mitra.dashboard.ackTime` | Typical time to acknowledge | स्वीकार करने का सामान्य समय | DRAFT |
+| `mitra.dashboard.minutes` | {{count}} min | {{count}} मिनट | DRAFT |
+| `mitra.dashboard.none` | No data yet | अभी डेटा नहीं | DRAFT |
+| `mitra.dashboard.zoneTitle` | Farmers by zone | ज़ोन के अनुसार किसान | DRAFT |
+| `mitra.dashboard.zoneSubtitle` | Latest result for each of your farmers | आपके हर किसान का ताज़ा नतीजा | DRAFT |
+| `mitra.dashboard.trendTitle` | Zones over the last weeks | पिछले हफ़्तों में ज़ोन | DRAFT |
+| `mitra.dashboard.trendSubtitle` | Number of farmers in each zone, by week | हर हफ़्ते हर ज़ोन में किसानों की संख्या | DRAFT |
+| `mitra.dashboard.queueTitle` | Your queue | आपकी कतार | DRAFT |
+| `mitra.dashboard.queueSubtitle` | Critical first, then by how long they have waited | पहले अत्यंत ज़रूरी, फिर प्रतीक्षा के समय अनुसार | DRAFT |
+| `mitra.dashboard.queueEmptyTitle` | No open cases | कोई खुला मामला नहीं | DRAFT |
+| `mitra.dashboard.queueEmptyBody` | When a farmer needs follow-up, it appears here straight away. | जब किसी किसान को फ़ॉलो-अप चाहिए होगा, वह यहाँ तुरंत दिखेगा। | DRAFT |
+| `mitra.cases.state` | State | स्थिति | DRAFT |
+| `mitra.cases.subtitle` | Every case for your farmers. | आपके किसानों के सभी मामले। | DRAFT |
+| `mitra.cases.priority` | Priority | प्राथमिकता | DRAFT |
+| `mitra.cases.search` | Search by name | नाम से खोजें | DRAFT |
+| `mitra.cases.any` | Any | कोई भी | DRAFT |
+| `mitra.cases.emptyTitle` | No cases match | कोई मामला नहीं मिला | DRAFT |
+| `mitra.cases.emptyBody` | Try a different filter. | दूसरा फ़िल्टर आज़माएँ। | DRAFT |
+| `mitra.internalLabel` | Visible to you and admins only | केवल आपको और एडमिन को दिखता है | DRAFT |
+| `mitra.login.title` | Mitra sign in | मित्र साइन इन | DRAFT |
+| `mitra.login.subtitle` | Use your email and password. | अपना ईमेल और पासवर्ड उपयोग करें। | DRAFT |
+| `mitra.login.noAccount` | Want to volunteer? | स्वयंसेवक बनना चाहते हैं? | DRAFT |
+| `mitra.login.apply` | Apply to be a Mitra | मित्र बनने के लिए आवेदन करें | DRAFT |
+| `mitra.pending.title` | Waiting for approval | मंज़ूरी की प्रतीक्षा | DRAFT |
+| `mitra.pending.body` | Thank you. An admin will review your application. You can sign in once it is approved. | धन्यवाद। एक एडमिन आपके आवेदन की समीक्षा करेंगे। मंज़ूरी के बाद आप साइन इन कर सकेंगे। | DRAFT |
+| `mitra.register.title` | Apply to be a Mitra | मित्र बनने के लिए आवेदन | DRAFT |
+| `mitra.register.subtitle` | A Mitra is a village volunteer who supports farmers in their taluk. | मित्र गाँव का स्वयंसेवक है जो अपने तालुका के किसानों की मदद करता है। | DRAFT |
+| `mitra.register.passwordHint` | At least 10 characters. | कम से कम 10 अक्षर। | DRAFT |
+| `mitra.register.phone` | Phone number (optional) | फ़ोन नंबर (वैकल्पिक) | DRAFT |
+| `mitra.register.submit` | Send application | आवेदन भेजें | DRAFT |
+| `mitra.register.toLogin` | Back to sign in | साइन इन पर वापस | DRAFT |
+| `mitra.priority.critical` | Critical | अत्यंत ज़रूरी | DRAFT |
+| `mitra.priority.high` | High | उच्च | DRAFT |
+| `mitra.priority.normal` | Normal | सामान्य | DRAFT |
+| `mitra.status.open` | Open | खुला | DRAFT |
+| `mitra.status.acknowledged` | Acknowledged | स्वीकार किया | DRAFT |
+| `mitra.status.contacted` | Contacted | संपर्क हुआ | DRAFT |
+| `mitra.status.visited` | Visited | भेंट हुई | DRAFT |
+| `mitra.status.resolved` | Resolved | सुलझा | DRAFT |
+| `mitra.case.back` | All cases | सभी मामले | DRAFT |
+| `mitra.case.overdue` | Overdue | समय निकल गया | DRAFT |
+| `mitra.case.dueIn` | Acknowledge within {{minutes}} min | {{minutes}} मिनट में स्वीकार करें | DRAFT |
+| `mitra.case.escalated` | Escalated | आगे बढ़ाया गया | DRAFT |
+| `mitra.case.stalled` | Stalled | रुका हुआ | DRAFT |
+| `mitra.case.needsReack` | Needs acknowledging again | फिर से स्वीकार करना होगा | DRAFT |
+| `mitra.case.actionsTitle` | Next step | अगला कदम | DRAFT |
+| `mitra.case.actionsSubtitle` | Steps go forward only. Skipping a step needs a note. | कदम केवल आगे बढ़ते हैं। कोई कदम छोड़ने पर टिप्पणी ज़रूरी है। | PRIORITY, DRAFT |
+| `mitra.case.action.acknowledged` | Acknowledge | स्वीकार करें | DRAFT |
+| `mitra.case.action.contacted` | Mark contacted | संपर्क हुआ | DRAFT |
+| `mitra.case.action.visited` | Mark visited | भेंट हुई | DRAFT |
+| `mitra.case.action.resolved` | Resolve | सुलझाएँ | DRAFT |
+| `mitra.case.skipNote` | You are skipping a step. Please say why in the note. | आप एक कदम छोड़ रहे हैं। कृपया टिप्पणी में कारण लिखें। | PRIORITY, DRAFT |
+| `mitra.case.noteRequired` | Note (required) | टिप्पणी (ज़रूरी) | DRAFT |
+| `mitra.case.noteOptional` | Note (optional) | टिप्पणी (वैकल्पिक) | DRAFT |
+| `mitra.case.closed` | This case is closed. | यह मामला बंद है। | DRAFT |
+| `mitra.case.openFarmer` | Open farmer record | किसान का रिकॉर्ड खोलें | DRAFT |
+| `mitra.case.callFarmer` | Call the farmer | किसान को कॉल करें | DRAFT |
+| `mitra.case.timeline` | Timeline | समयरेखा | DRAFT |
+| `mitra.case.internalTitle` | Score and answers | स्कोर और उत्तर | DRAFT |
+| `mitra.case.discrepancies` | Differences to check | जाँचने योग्य अंतर | DRAFT |
+| `mitra.case.discrepancyLine` | {{field}}: farmer said {{farmer}}, verified {{verified}} | {{field}}: किसान ने {{farmer}} बताया, सत्यापित {{verified}} | DRAFT |
+| `mitra.case.answersTitle` | Latest answers | ताज़ा उत्तर | DRAFT |
+| `mitra.case.noAnswers` | No answers yet. | अभी कोई उत्तर नहीं। | DRAFT |
+| `mitra.case.messages` | Messages | संदेश | DRAFT |
+| `mitra.case.messagesHint` | The farmer sees these unless you mark them internal. | किसान इन्हें देखते हैं, जब तक आप इन्हें आंतरिक न चिह्नित करें। | DRAFT |
+| `mitra.event.opened` | Case opened | मामला खुला | DRAFT |
+| `mitra.event.raised` | Priority raised | प्राथमिकता बढ़ी | DRAFT |
+| `mitra.event.sos` | SOS pressed | एसओएस दबाया गया | PRIORITY, DRAFT |
+| `mitra.event.acknowledged` | Acknowledged | स्वीकार किया | DRAFT |
+| `mitra.event.contacted` | Contacted | संपर्क हुआ | DRAFT |
+| `mitra.event.visited` | Visited | भेंट हुई | DRAFT |
+| `mitra.event.resolved` | Resolved | सुलझा | DRAFT |
+| `mitra.event.skipped_ahead` | Skipped ahead | कदम छोड़ा गया | DRAFT |
+| `mitra.event.escalated` | Escalated to admins | एडमिन को बढ़ाया गया | DRAFT |
+| `mitra.event.reminder` | Reminder sent | अनुस्मारक भेजा | DRAFT |
+| `mitra.event.stalled` | Marked stalled | रुका हुआ चिह्नित | DRAFT |
+| `mitra.event.closed_by_admin` | Closed by an admin | एडमिन ने बंद किया | DRAFT |
+| `mitra.event.reassigned` | Reassigned | दोबारा सौंपा गया | DRAFT |
+| `mitra.event.reacknowledged` | Acknowledged again | फिर स्वीकार किया | DRAFT |
+| `mitra.event.mitra_unavailable` | Mitra unavailable | मित्र उपलब्ध नहीं | PRIORITY, DRAFT |
+| `mitra.farmers.title` | My farmers | मेरे किसान | DRAFT |
+| `mitra.farmers.subtitle` | Farmers assigned to you. | आपको सौंपे गए किसान। | DRAFT |
+| `mitra.farmers.zone` | Zone | ज़ोन | DRAFT |
+| `mitra.farmers.lastCheckin` | last check-in {{date}} | पिछला चेक-इन {{date}} | DRAFT |
+| `mitra.farmers.dueSoon` | Check-in due soon | चेक-इन जल्द देय | DRAFT |
+| `mitra.farmers.openCase` | Open case | खुला मामला | DRAFT |
+| `mitra.farmers.noScore` | No result yet | अभी नतीजा नहीं | DRAFT |
+| `mitra.farmers.emptyTitle` | No farmers found | कोई किसान नहीं मिला | DRAFT |
+| `mitra.farmers.emptyBody` | Farmers appear here once they register in your taluk. | आपके तालुका में पंजीकरण के बाद किसान यहाँ दिखेंगे। | DRAFT |
+| `mitra.farmer.back` | All farmers | सभी किसान | DRAFT |
+| `mitra.farmer.acres` | acres | एकड़ | DRAFT |
+| `mitra.farmer.historyTitle` | Result history | नतीजों का इतिहास | DRAFT |
+| `mitra.farmer.historySubtitle` | Score at each check-in | हर चेक-इन पर स्कोर | DRAFT |
+| `mitra.farmer.pillarTitle` | Pillars of the latest score | ताज़ा स्कोर के स्तंभ | DRAFT |
+| `mitra.farmer.latest` | Latest score and reasons | ताज़ा स्कोर और कारण | DRAFT |
+| `mitra.farmer.noScore` | No score yet. | अभी कोई स्कोर नहीं। | DRAFT |
+| `mitra.farmer.discrepancyCount` | {{count}} difference(s) between what the farmer said and what you verified. | किसान के बताए और आपके सत्यापित के बीच {{count}} अंतर। | DRAFT |
+| `mitra.farmer.verifyTitle` | Verify a fact | तथ्य सत्यापित करें | DRAFT |
+| `mitra.farmer.verifySubtitle` | Your verified fact is used for scoring until a newer one replaces it. | आपका सत्यापित तथ्य तब तक स्कोर में उपयोग होता है जब तक नया उसकी जगह न ले। | DRAFT |
+| `mitra.farmer.verifyField` | What did you check? | आपने क्या जाँचा? | DRAFT |
+| `mitra.farmer.verifyValue` | Verified value | सत्यापित मान | DRAFT |
+| `mitra.farmer.verifyNote` | Note (how you checked) | टिप्पणी (कैसे जाँचा) | DRAFT |
+| `mitra.farmer.verify` | Save and recompute | सहेजें और दोबारा गणना करें | DRAFT |
+| `mitra.farmer.recomputed` | Saved. The score is now {{score}}. | सहेजा गया। स्कोर अब {{score}} है। | DRAFT |
+| `mitra.farmer.saved` | Saved. | सहेजा गया। | DRAFT |
+| `mitra.tasks.title` | Tasks and visits | कार्य और भेंट | DRAFT |
+| `mitra.tasks.subtitle` | Plan your week and record your visits. | अपना हफ़्ता योजनाबद्ध करें और भेंट दर्ज करें। | DRAFT |
+| `mitra.tasks.week` | Tasks due this week | इस हफ़्ते देय कार्य | DRAFT |
+| `mitra.tasks.listTitle` | Tasks | कार्य | DRAFT |
+| `mitra.tasks.newTask` | New task | नया कार्य | DRAFT |
+| `mitra.tasks.add` | Add | जोड़ें | DRAFT |
+| `mitra.tasks.done` | Done | हो गया | DRAFT |
+| `mitra.tasks.emptyTitle` | No tasks | कोई कार्य नहीं | DRAFT |
+| `mitra.tasks.emptyBody` | Add a task to remember a follow-up. | फ़ॉलो-अप याद रखने के लिए कार्य जोड़ें। | DRAFT |
+| `mitra.tasks.visitTitle` | Log a visit | भेंट दर्ज करें | DRAFT |
+| `mitra.tasks.visitSubtitle` | Tick what you covered and add a note. | जो किया उसे टिक करें और टिप्पणी जोड़ें। | DRAFT |
+| `mitra.tasks.farmer` | Farmer | किसान | DRAFT |
+| `mitra.tasks.outcome` | Outcome | नतीजा | DRAFT |
+| `mitra.tasks.checklist` | Checklist | चेकलिस्ट | DRAFT |
+| `mitra.tasks.notes` | Notes | टिप्पणियाँ | DRAFT |
+| `mitra.tasks.log` | Save visit | भेंट सहेजें | DRAFT |
+| `mitra.tasks.recentVisits` | Recent visits | हाल की भेंट | DRAFT |
+| `mitra.tasks.noVisitsTitle` | No visits yet | अभी कोई भेंट नहीं | DRAFT |
+| `mitra.tasks.noVisitsBody` | Visits you save appear here. | आपकी सहेजी भेंट यहाँ दिखेंगी। | DRAFT |
+| `mitra.tasks.outcomes.met` | Met the farmer | किसान से मिले | DRAFT |
+| `mitra.tasks.outcomes.not_available` | Farmer not available | किसान उपलब्ध नहीं | DRAFT |
+| `mitra.tasks.outcomes.follow_up_needed` | Follow-up needed | फ़ॉलो-अप चाहिए | DRAFT |
+| `mitra.tasks.outcomes.resolved_on_site` | Sorted out on site | मौके पर सुलझा | DRAFT |
+| `mitra.analytics.title` | Analytics | विश्लेषण | DRAFT |
+| `mitra.analytics.subtitle` | Numbers for your farmers only. | केवल आपके किसानों के आँकड़े। | DRAFT |
+| `mitra.analytics.casesTitle` | Cases by state | स्थिति अनुसार मामले | DRAFT |
+| `mitra.analytics.casesSubtitle` | How many cases are at each step | हर कदम पर कितने मामले | DRAFT |
+| `mitra.analytics.funnelTitle` | From sign-up to check-ins | पंजीकरण से चेक-इन तक | DRAFT |
+| `mitra.analytics.funnelSubtitle` | How many farmers reach each step | कितने किसान हर कदम तक पहुँचे | DRAFT |
+| `mitra.analytics.funnel.registered` | Registered | पंजीकृत | DRAFT |
+| `mitra.analytics.funnel.assigned` | Has a Mitra | मित्र मिला | DRAFT |
+| `mitra.analytics.funnel.first_checkin` | First check-in | पहला चेक-इन | DRAFT |
+| `mitra.analytics.funnel.second_checkin` | Second check-in | दूसरा चेक-इन | DRAFT |
+| `mitra.analytics.histTitle` | Scores across your farmers | आपके किसानों के स्कोर | DRAFT |
+| `mitra.analytics.histSubtitle` | Number of farmers in each score band | हर स्कोर समूह में किसानों की संख्या | DRAFT |
+| `mitra.analytics.responseTitle` | Response times | प्रतिक्रिया समय | DRAFT |
+| `mitra.analytics.responseSubtitle` | Typical time from a case opening | मामला खुलने से सामान्य समय | DRAFT |
+| `mitra.analytics.minutes` | minutes | मिनट | DRAFT |
+| `mitra.analytics.ackMedian` | To acknowledge | स्वीकार करने तक | DRAFT |
+| `mitra.analytics.contactMedian` | To contact | संपर्क तक | DRAFT |
+| `mitra.profile.title` | Profile | प्रोफ़ाइल | DRAFT |
+| `mitra.profile.capacity` | {{farmers}} of {{capacity}} farmers assigned | {{capacity}} में से {{farmers}} किसान सौंपे गए | DRAFT |
+| `mitra.profile.preferences` | Language and theme | भाषा और थीम | DRAFT |
+| `mitra.profile.changePassword` | Change password | पासवर्ड बदलें | DRAFT |
+| `mitra.profile.currentPassword` | Current password | मौजूदा पासवर्ड | DRAFT |
+| `mitra.profile.newPassword` | New password | नया पासवर्ड | DRAFT |
+| `mitra.profile.changed` | Your password was changed. | आपका पासवर्ड बदल गया। | DRAFT |
+| `reason.wellbeing_concerns` | Several wellbeing answers were yes | कई कुशलता के उत्तर हाँ थे | PRIORITY, DRAFT |
+| `reason.safety_override` | Safety answer was yes | सुरक्षा का उत्तर हाँ था | PRIORITY, DRAFT |
+| `auth.email` | Email | ईमेल | DRAFT |
+| `auth.name` | Full name | पूरा नाम | DRAFT |
+| `auth.password` | Password | पासवर्ड | DRAFT |
+| `auth.phone` | Phone number | फ़ोन नंबर | DRAFT |
+| `auth.pin` | 6-digit PIN | 6 अंकों का पिन | PRIORITY, DRAFT |
+| `auth.sessionExpired` | Your session ended. Please sign in again. | आपका सत्र समाप्त हो गया। कृपया फिर से साइन इन करें। | PRIORITY, DRAFT |
+| `auth.signIn` | Sign in | साइन इन करें | DRAFT |
+| `auth.signOut` | Sign out | साइन आउट करें | DRAFT |
+| `error.network` | We could not reach the server. Check your connection and try again. | सर्वर तक नहीं पहुँच सके। अपना कनेक्शन जाँचें और फिर कोशिश करें। | PRIORITY, DRAFT |
+| `error.timeout` | This is taking too long. Please try again. | इसमें बहुत समय लग रहा है। कृपया फिर कोशिश करें। | PRIORITY, DRAFT |
+| `error.invalid_credentials` | The details do not match. Please check and try again. | जानकारी मेल नहीं खाती। कृपया जाँचकर फिर कोशिश करें। | PRIORITY, DRAFT |
+| `error.too_many_attempts` | Too many tries. Please wait a few minutes and try again. | बहुत ज़्यादा कोशिशें हुईं। कृपया कुछ मिनट रुककर फिर कोशिश करें। | PRIORITY, DRAFT |
+| `error.rate_limited` | Too many requests. Please wait a minute. | बहुत ज़्यादा अनुरोध हुए। कृपया एक मिनट रुकें। | PRIORITY, DRAFT |
+| `error.account_pending` | Your application is waiting for approval. | आपका आवेदन मंज़ूरी की प्रतीक्षा में है। | PRIORITY, DRAFT |
+| `error.account_unavailable` | This account cannot sign in. | यह खाता साइन इन नहीं कर सकता। | PRIORITY, DRAFT |
+| `error.phone_taken` | This phone number is already registered. | यह फ़ोन नंबर पहले से पंजीकृत है। | PRIORITY, DRAFT |
+| `error.email_taken` | This email is already registered. | यह ईमेल पहले से पंजीकृत है। | PRIORITY, DRAFT |
+| `error.validation_error` | Please check what you entered. | कृपया जो भरा है उसे जाँचें। | PRIORITY, DRAFT |
+| `error.forbidden` | You do not have access to this. | आपको इसकी अनुमति नहीं है। | PRIORITY, DRAFT |
+| `error.not_found` | We could not find that. | वह नहीं मिला। | PRIORITY, DRAFT |
+| `error.case_resolved` | This case is already closed. | यह मामला पहले ही बंद हो चुका है। | PRIORITY, DRAFT |
+| `error.already_acknowledged` | This case is already acknowledged. | यह मामला पहले ही स्वीकार किया जा चुका है। | PRIORITY, DRAFT |
+| `error.file_too_large` | The file is larger than 5 MB. | फ़ाइल 5 MB से बड़ी है। | PRIORITY, DRAFT |
+| `error.generic` | Something went wrong. Please try again. | कुछ गड़बड़ हो गई। कृपया फिर कोशिश करें। | PRIORITY, DRAFT |
+| `trend.improving` | Improving since your last check-in | पिछले चेक-इन से बेहतर | DRAFT |
+| `trend.worsening` | Higher than your last check-in | पिछले चेक-इन से ज़्यादा | DRAFT |
+| `trend.steady` | About the same as your last check-in | पिछले चेक-इन जैसा ही | DRAFT |
+| `pillar.F` | Loans | कर्ज़ | DRAFT |
+| `pillar.P` | Harvest | फ़सल | DRAFT |
+| `pillar.M` | Market and weather | बाज़ार और मौसम | DRAFT |
+| `pillar.W` | Wellbeing answers | कुशलता के उत्तर | PRIORITY, DRAFT |
+| `live.live` | Live | लाइव | DRAFT |
+| `live.reconnecting` | Reconnecting | फिर जुड़ रहे हैं | DRAFT |
+| `notifications.title` | Notifications | सूचनाएँ | DRAFT |
+| `notifications.bell` | Notifications, {{count}} unread | सूचनाएँ, {{count}} अपठित | DRAFT |
+| `notifications.unread` | {{count}} unread | {{count}} अपठित | DRAFT |
+| `notifications.markAll` | Mark all read | सभी पढ़ी हुई करें | DRAFT |
+| `notifications.markRead` | Mark read | पढ़ी हुई करें | DRAFT |
+| `notifications.open` | Open | खोलें | DRAFT |
+| `notifications.emptyTitle` | No notifications yet | अभी कोई सूचना नहीं | DRAFT |
+| `notifications.emptyBody` | New messages and updates will appear here. | नए संदेश और अपडेट यहाँ दिखेंगे। | DRAFT |
+| `thread.write` | Write a message | संदेश लिखें | DRAFT |
+| `thread.send` | Send | भेजें | DRAFT |
+| `thread.emptyTitle` | No messages yet | अभी कोई संदेश नहीं | DRAFT |
+| `thread.emptyBody` | Messages about this case will appear here. | इस मामले के संदेश यहाँ दिखेंगे। | DRAFT |
+| `thread.internalOnly` | Internal note: the farmer will not see this | आंतरिक टिप्पणी: किसान इसे नहीं देखेंगे | DRAFT |
+| `thread.internalLabel` | Internal | आंतरिक | DRAFT |
+| `sos.title` | Need help now? | अभी मदद चाहिए? | PRIORITY, DRAFT |
+| `sos.hint` | Press and hold the button for about a second and a half. Your Mitra and the team are told straight away. | बटन को करीब डेढ़ सेकंड दबाकर रखें। आपके मित्र और टीम को तुरंत बताया जाएगा। | PRIORITY, DRAFT |
+| `sos.keyboardHint` | With a keyboard or screen reader, press Enter or Space to open a confirmation. | कीबोर्ड या स्क्रीन रीडर से, पुष्टि खोलने के लिए Enter या Space दबाएँ। | PRIORITY, DRAFT |
+| `sos.buttonLabel` | SOS. Press and hold to ask for help | एसओएस। मदद माँगने के लिए दबाकर रखें | PRIORITY, DRAFT |
+| `sos.sending` | Sending your request | आपका अनुरोध भेजा जा रहा है | PRIORITY, DRAFT |
+| `sos.sentTitle` | Your request was sent | आपका अनुरोध भेज दिया गया | PRIORITY, DRAFT |
+| `sos.sentBody` | Your Mitra and the team have been told. Someone will contact you. You can also call the helpline below. | आपके मित्र और टीम को बता दिया गया है। कोई आपसे संपर्क करेगा। आप नीचे दी हेल्पलाइन पर भी कॉल कर सकते हैं। | PRIORITY, DRAFT |
+| `sos.failed` | Your request was not sent. | आपका अनुरोध नहीं भेजा जा सका। | PRIORITY, DRAFT |
+| `sos.callMitra` | Call my Mitra | अपने मित्र को कॉल करें | PRIORITY, DRAFT |
+| `sos.confirmTitle` | Ask for help now? | अभी मदद माँगें? | PRIORITY, DRAFT |
+| `sos.confirmBody` | This tells your Mitra and the team that you need help. | इससे आपके मित्र और टीम को पता चलेगा कि आपको मदद चाहिए। | PRIORITY, DRAFT |
+| `sos.confirmNote` | If it is an emergency, call the helpline as well. | अगर यह आपातकाल है, तो हेल्पलाइन पर भी कॉल करें। | PRIORITY, DRAFT |
+| `sos.confirmSend` | Send request | अनुरोध भेजें | PRIORITY, DRAFT |
+| `checkin.title` | Check-in | चेक-इन | DRAFT |
+| `checkin.subtitle` | A few short questions. You can skip any of them. | कुछ छोटे सवाल। आप किसी को भी छोड़ सकते हैं। | DRAFT |
+| `checkin.progress` | Check-in progress | चेक-इन की प्रगति | DRAFT |
+| `checkin.questionOf` | Question {{n}} of {{total}} | सवाल {{n}} / {{total}} | DRAFT |
+| `checkin.questionN` | Question {{n}} | सवाल {{n}} | DRAFT |
+| `checkin.numberLabel` | Acres | एकड़ | DRAFT |
+| `checkin.yes` | Yes | हाँ | DRAFT |
+| `checkin.no` | No | नहीं | DRAFT |
+| `checkin.skip` | Skip | छोड़ें | DRAFT |
+| `checkin.skipped` | Skipped | छोड़ा गया | DRAFT |
+| `checkin.submit` | Submit check-in | चेक-इन जमा करें | DRAFT |
+| `checkin.reviewTitle` | Check your answers | अपने उत्तर देखें | DRAFT |
+| `checkin.partialNote` | Based on partial answers. | आंशिक उत्तरों पर आधारित। | DRAFT |
+| `checkin.readAloud` | Read aloud | पढ़कर सुनाएँ | DRAFT |
+| `checkin.readAloudUnsupported` | This phone cannot read aloud. Please read the question on screen. | यह फ़ोन पढ़कर नहीं सुना सकता। कृपया स्क्रीन पर सवाल पढ़ें। | DRAFT |
+| `checkin.safetyHint` | Take your time. You can skip this question. | आराम से जवाब दें। आप यह सवाल छोड़ सकते हैं। | PRIORITY, DRAFT |
+| `checkin.resultTitle` | Your result | आपका नतीजा | DRAFT |
+| `checkin.resultSubtitle` | From your answers today | आज के आपके उत्तरों से | DRAFT |
+| `checkin.safetyFollowUp` | Thank you for answering. Your Mitra will be in touch with you soon. If you want to talk to someone right now, you can call Tele-MANAS on 14416. | उत्तर देने के लिए धन्यवाद। आपके मित्र जल्द आपसे संपर्क करेंगे। अगर आप अभी किसी से बात करना चाहते हैं, तो Tele-MANAS को 14416 पर कॉल कर सकते हैं। | PRIORITY, DRAFT |
+| `checkin.urgentFollowUp` | Your Mitra has been asked to get in touch with you soon. | आपके मित्र से जल्द संपर्क करने को कहा गया है। | DRAFT |
+| `checkin.backHome` | Back to home | होम पर वापस | DRAFT |
+| `checkin.q.loanOverdue` | How long has your loan payment been overdue? | आपकी कर्ज़ की किस्त कितने समय से बकाया है? | DRAFT |
+| `checkin.q.harvest` | How was your last harvest? | आपकी पिछली फ़सल कैसी रही? | DRAFT |
+| `checkin.q.landAcres` | How many acres of land do you farm? | आप कितने एकड़ ज़मीन पर खेती करते हैं? | DRAFT |
+| `checkin.q.market` | Can you sell your crop in the market? | क्या आप अपनी फ़सल बाज़ार में बेच पा रहे हैं? | DRAFT |
+| `checkin.q.wellbeing1` | Over the past two weeks, have you often felt very worried? | पिछले दो हफ़्तों में, क्या आप अक्सर बहुत चिंतित रहे हैं? | PRIORITY, DRAFT |
+| `checkin.q.wellbeing2` | Have you had trouble sleeping? | क्या आपको नींद में परेशानी हुई है? | PRIORITY, DRAFT |
+| `checkin.q.wellbeing3` | Have you felt little interest in things you usually enjoy? | क्या जिन चीज़ों में आपको आम तौर पर मज़ा आता है, उनमें रुचि कम रही है? | PRIORITY, DRAFT |
+| `checkin.q.wellbeing4` | Have you felt alone or unsupported? | क्या आपने अकेला या बिना सहारे का महसूस किया है? | PRIORITY, DRAFT |
+| `checkin.q.safety` | Have you had thoughts of harming yourself? | क्या आपके मन में खुद को नुकसान पहुँचाने के विचार आए हैं? | PRIORITY, DRAFT |
+| `checkin.o.none` | Not overdue | बकाया नहीं | DRAFT |
+| `checkin.o.d1_30` | 1 to 30 days | 1 से 30 दिन | DRAFT |
+| `checkin.o.d31_90` | 31 to 90 days | 31 से 90 दिन | DRAFT |
+| `checkin.o.d90_plus` | More than 90 days | 90 दिन से ज़्यादा | DRAFT |
+| `checkin.o.good` | Good | अच्छी | DRAFT |
+| `checkin.o.partial` | Partly damaged | आंशिक नुकसान | DRAFT |
+| `checkin.o.failed` | Failed | फ़सल खराब | PRIORITY, DRAFT |
+| `checkin.o.active` | Yes, easily | हाँ, आसानी से | DRAFT |
+| `checkin.o.low` | With difficulty | मुश्किल से | DRAFT |
+| `checkin.o.inactive` | No | नहीं | DRAFT |

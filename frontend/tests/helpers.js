@@ -1,7 +1,14 @@
+import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 
-export const shotsDir = fileURLToPath(new URL('../../docs/screenshots/phase-1/', import.meta.url));
-export const phase2Dir = fileURLToPath(new URL('../../docs/screenshots/phase-2/', import.meta.url));
+const committed = (name) =>
+  fileURLToPath(new URL(`../../docs/screenshots/${name}/`, import.meta.url));
+// Committed screenshots are only rewritten on request: UPDATE_SCREENSHOTS=1. Normal runs write to a temp folder.
+const target = (name) =>
+  process.env.UPDATE_SCREENSHOTS ? committed(name) : `${os.tmpdir()}/km-shots/${name}/`;
+export const shotsDir = target('phase-1');
+export const phase2Dir = target('phase-2');
+export const phase4Dir = target('phase-4');
 
 /** Start a page with a stored theme and language, before any script runs. */
 export async function prepare(page, { theme, lang = 'en' }) {
@@ -18,12 +25,20 @@ export async function prepare(page, { theme, lang = 'en' }) {
   );
 }
 
-/** Hide the development-only role switcher so screenshots show the real layout. */
-export async function hideDevTools(page) {
-  await page.addStyleTag({
-    content:
-      'nav[data-dev-tools], nav[aria-label="Dev only"], nav[aria-label="केवल डेवलपर"] { display: none !important; }',
+export const DEMO = {
+  farmer: { identifier: '5550000001', secret: '123456' },
+  mitra: { identifier: 'mitra01@example.test', secret: 'demo-password-1' },
+};
+
+/** Signs in through the real API. The browser context keeps the cookies, so the next page load is signed in. */
+export async function signIn(page, role = 'farmer', credentials = DEMO[role]) {
+  const csrf = await page.request.get('/api/auth/csrf');
+  const { csrfToken } = await csrf.json();
+  const response = await page.request.post('/api/auth/login', {
+    headers: { 'x-csrf-token': csrfToken },
+    data: credentials,
   });
+  if (!response.ok()) throw new Error('Sign in failed for ' + role + ': ' + response.status());
 }
 
 /** Wait for fonts, entrance animations and chart draw-in to finish. */

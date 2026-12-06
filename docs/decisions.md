@@ -135,13 +135,25 @@ Numbered, append-only. Where an entry differs from the master brief, the entry w
 106.  Backend uses `better-sqlite3`, plain SQL migrations and no ORM. The database and uploads live in `DATA_DIR`. `npm run reset-db -- --yes` refuses when `NODE_ENV=production`.
 107.  Session is an httpOnly SameSite=Lax JWT cookie (8 hours, renewed under 4 hours left). CSRF is a double-submit token in `x-csrf-token`. The role is read from the database on every request, never from the token.
 108.  A route registry drives mounting, documentation and the access-matrix test. 78 routes at the end of Phase 3.
-109.  Escalation and stalled checks run from `setInterval` every minute (unref'd). `node-cron` is not used. The `ESCALATION_*` environment variables in `config/env.js` are unused; the real windows come from the `settings` table. ASSUMPTION, confirm: remove them.
+109.  Escalation and stalled checks run from `setInterval` every minute (unref'd). `node-cron` is not used. The unused `ESCALATION_*` environment variables were removed in Phase 4; the windows come from the `settings` table.
 110.  Taluk adjacency is written from general geography. ASSUMPTION, confirm: replace with an official source. It only orders the search for a Mitra.
 111.  Four taluk centroids (Parli, Patoda, Shirur-Kasar, Dharur) are null because no source could be fetched. QUESTION for the owner: supply sourced values.
-112.  A question a farmer has never answered counts as the benign default for scoring (`none`, `good`, `active`, wellbeing not yes) and is shown as "based on partial answers". ASSUMPTION, confirm.
+112.  A question a farmer has never answered counts as the benign default for scoring (`none`, `good`, `active`, wellbeing not yes) and is shown as "based on partial answers". CONFIRMED by owner.
 113.  The weather advisory is set per taluk (`taluks.weather`). Preview is a dry run; applying needs `confirm: true` and recomputes in one transaction with one grouped notification per recipient.
-114.  Case priority is included in the cases CSV; trigger, wellbeing and safety are not. ASSUMPTION, confirm.
-115.  Case messages default to visible to the farmer and the assigned Mitra and admins. ASSUMPTION, confirm.
+114.  Case priority is included in the cases CSV; trigger, wellbeing and safety are not. CONFIRMED by owner.
+115.  Case messages default to visible to the farmer and the assigned Mitra and admins. CONFIRMED by owner.
 116.  Document uploads check magic bytes, size (5 MB) and count (20 per farmer). There is no antivirus scan, a stated limitation. A non-owner asking for a document gets 404, not 403, so existence is not revealed.
 117.  The seed replays 12 weeks on a manual clock through the real services, so scores, cases and notifications carry realistic timestamps. It is deterministic in data and idempotent through a `seed.version` setting. Demo credentials are public and fake; bcrypt cost is 4 in the seed. Never use the seed in production.
 118.  The seed's "stalled" and "escalated" cases come from the real escalation job, not hand-set flags. A few older seeded cases stay open for days because the seed does not progress every case; this is sample data, not a claim about real response times.
+
+119.  The browser talks to the API through one client (`shared/api/client.js`): cookies included, CSRF token header on writes with one refetch on `csrf_invalid`, a 15 s timeout, retry on GET only, a typed `ApiError`, and a single 401 handler that ends the session and shows "your session ended". Query keys live in `shared/api/keys.js`.
+120.  The session check (`GET /api/auth/me`) runs only on `/farmer` and `/mitra` routes. The landing page makes no API call at load, which keeps its first load unchanged. The server stays the only source of truth for the role; the client only chooses which screens to show.
+121.  Live updates use Server-Sent Events with a 30 s polling fallback, backoff reconnects and `Last-Event-ID`. The stream closes on sign-out. A "Live" indicator shows the connection state. Browser storage holds only theme and language.
+122.  Farmer score views drop internal reasons and the wellbeing pillar. The farmer sees a zone, a trend, a plain-language top reason and a "based on partial answers" note. Mitra-only panels carry the label "Visible to you and admins only". A test checks that internal Mitra notes never reach the farmer's messages.
+123.  The farmer home plot (the one lazy 3D accent in the Farmer portal) is drawn from the last 9 check-in zones. No data is invented; grey plots mean no check-in yet. It falls back to a 2D grid without WebGL, with reduced motion, or when the chunk fails. ASSUMPTION, confirm: nine plots is the wanted count.
+124.  The next-check-in ring shows days left in the 14-day window, not a minutes countdown, because a countdown that reads thousands of minutes is not useful to a farmer.
+125.  Document upload shows an "uploading" state only. `fetch` has no upload progress and no package was added for it. ASSUMPTION, confirm: acceptable for a 5 MB limit.
+126.  The Mitra cannot request a reassignment from a case. The backend only has the farmer-side request. QUESTION for the owner: add a Mitra-side route in Phase 5 or leave it to admins.
+127.  `LOGIN_RATE_LIMIT` (default 10) sets the per-identifier login limit so the end-to-end tests do not trip it. The default behaviour is unchanged.
+128.  Playwright writes phase screenshots to a temp folder. Set `UPDATE_SCREENSHOTS=1` to write them to `docs/screenshots/phase-4/`. End-to-end runs start a throwaway seeded backend through `scripts/e2e-backend.mjs`.
+129.  The landing mobile LCP on the throttled profile measured 2.43 to 2.87 s across runs in Phase 4, so it sits at the 2.5 s budget and fails intermittently. First-load JS is 243.3 kB gzipped (243.2 kB in Phase 2), so the change is not the bundle. Not resolved; see the report.

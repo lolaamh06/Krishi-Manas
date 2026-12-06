@@ -149,3 +149,7 @@ Body shapes are defined by the zod schema in each module's `schema.js` and exerc
 ## Analytics
 
 `GET /api/admin/analytics` and `GET /api/mitras/me/analytics` return aggregates only. Sections: `zoneDistribution`, `zoneTrend`, `casesByState`, `casesByPriority`, `responseTimes`, `escalations`, `checkinCompliance`, `talukBreakdown`, `funnel`, `scoreHistogram`. Admins also get `mitraLoad` and `schemeUptake`. `scope` says whose data it covers.
+
+## Phase 4 notes
+
+No routes were added in Phase 4. The portals use existing routes. `LOGIN_RATE_LIMIT` (default 10) sets the per-identifier login limit. Shapes the portals rely on: `GET /api/cases/:id` returns `{ case }`; `GET /api/cases` returns `{ total, page, limit, items }`; `GET /api/farmers/me/case` returns `{ hasCase, caseId, status, open, helpline }`; `POST /api/farmers/me/checkins` takes `{ answers }` (null is a skipped question) and returns `{ checkinId, score }`.

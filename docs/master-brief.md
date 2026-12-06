@@ -352,3 +352,5 @@ Reminder: **do not create, edit, install or run anything.** Read, think, reply i
 ### Phase plan change (supersedes the phase list above)
 
 All remaining work is merged into three phases: 3 (complete backend), 4 (Farmer and Mitra portals), 5 (Admin portal and delivery). Old labels map as: 3a, 3b, 4a, 4b to Phase 3; 5 and 6 to Phase 4; 7a, 7b and 8 to Phase 5. See decisions entry 103.
+
+- **Phase 4 status.** Built: Farmer and Mitra portals on the real API, with the dev role switcher removed. Admin portal remains Phase 5. See decisions 119 to 129.

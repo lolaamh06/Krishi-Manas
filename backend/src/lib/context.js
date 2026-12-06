@@ -27,6 +27,7 @@ export function createContext({ db, clock = systemClock, config = {} }) {
     bcryptRounds: 10,
     uploadsDir: null,
     loginLimit: 10,
+    identifierLimit: 10,
     heartbeatMs: 25_000,
     ...config,
   };

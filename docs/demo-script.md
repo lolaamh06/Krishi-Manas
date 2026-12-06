@@ -31,3 +31,15 @@ Mitra 08 is off duty, Mitra 09 is pending approval (cannot sign in until an admi
 - This is not counselling or a crisis service. Tele-MANAS 14416 is the helpline, to be verified before launch.
 - Statistics are reported or recorded figures, never causes.
 - SMS is a logged stub; no message leaves the system.
+
+## Farmer and Mitra walkthrough (Phase 4)
+
+1. Open `/farmer/login`, sign in as `5550000001` with PIN `123456`. Show Home: score gauge, zone and trend, next check-in ring, Mitra card, SOS.
+2. Switch the language to Hindi and the theme to dark. Say the Hindi text is a draft that needs a human review.
+3. Open Check-in. Skip a question to show "based on partial answers". Show that the helpline appears next to the safety question.
+4. Open History and Schemes (sample definitions, "verify before real use"). Mention that Documents and Notifications update live.
+5. Press and hold the SOS button, or press Enter for the confirm dialog. Say a case opens at once and the Mitra is told.
+6. In another window sign in at `/mitra/login` as `mitra01@example.test`. Show the new case arrive without a reload (the Live indicator is on).
+7. Open the case: acknowledge, contact, then try to skip a step to show the note rule. Show the "Visible to you and admins only" panel and an internal message the farmer will not see.
+8. Open a farmer record, verify a fact and recompute. Show Tasks and visits and Analytics.
+9. State the limits aloud: synthetic data, unvalidated pilot heuristic, not a counselling or crisis service, Tele-MANAS 14416 is `TODO verify before launch`.

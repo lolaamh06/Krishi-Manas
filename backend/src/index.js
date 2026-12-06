@@ -11,6 +11,8 @@ const ctx = createContext({
   config: {
     jwtSecret: env.jwtSecret,
     cookieSecure: env.cookieSecure,
+    loginLimit: env.loginLimit,
+    identifierLimit: env.loginLimit,
     bcryptRounds: Number(process.env.BCRYPT_ROUNDS) || 10,
     uploadsDir: path.join(env.dataDir, 'uploads'),
   },

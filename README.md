@@ -23,7 +23,9 @@ npm run dev
 - Web app: http://localhost:5173
 - API: http://localhost:4000 (health check: `/api/health`)
 
-In development, open http://localhost:5173/design for the design lab (tokens, type, every component and chart, motion replays) and use the "Dev only" button to jump between portals. Neither exists in production builds.
+In development, open http://localhost:5173/design for the design lab (tokens, type, every component and chart, motion replays) and the design lab exists only in development.
+
+To use the portals, seed demo data and run both servers: `npm run seed`, then `npm run dev`. Open http://localhost:5173/farmer/login or /mitra/login. Demo logins are in `docs/demo-script.md` (farmer phone `5550000001`, PIN `123456`; Mitra `mitra01@example.test`, password `demo-password-1`). Stop any process on port 4000 before `npm run test:e2e`, which starts its own throwaway seeded backend.
 
 Optional: copy `.env.example` to `.env` to change settings.
 

@@ -36,8 +36,7 @@ export const env = Object.freeze({
   clientOrigin: process.env.CLIENT_ORIGIN || 'http://localhost:5173',
   jwtSecret,
   cookieSecure: boolean('COOKIE_SECURE', false),
+  loginLimit: positiveInteger('LOGIN_RATE_LIMIT', 10),
   dataDir: resolveDataDir(),
-  escalationWindowMinutes: positiveInteger('ESCALATION_WINDOW_MINUTES', 15),
-  sosEscalationWindowMinutes: positiveInteger('SOS_ESCALATION_WINDOW_MINUTES', 10),
   contactWindowMinutes: positiveInteger('CONTACT_WINDOW_MINUTES', 120),
 });

@@ -173,3 +173,13 @@ PHASE REPORT — Phase <N>: <name>
 - Wellbeing and safety answers live only in `checkin_answers`. Never log them, put them in audit metadata, farmer responses, errors, CSVs or analytics rows. Farmer-facing text and SMS go through `assertExternalSafe`.
 - Seed (`backend/src/db/seed`) uses the real services on a manual clock; synthetic names and 555 phones only. `reset-db` needs `--yes` and refuses in production. Admins come from `npm run create-admin`.
 - Tests: `backend/tests` is integration (supertest over `makeApp()`); unit tests sit beside code.
+
+## Frontend API and auth conventions (Phase 4)
+
+- All HTTP goes through `shared/api/client.js`; never call `fetch` in a page. Add hooks to `shared/api/hooks.js` and keys to `shared/api/keys.js`.
+- Gate portal routes with `RequireRole`. Never trust client state for the role.
+- Use `QueryBoundary` for loading, empty, error and offline states. Writes show failure with Retry.
+- Browser storage holds only theme and language. Nothing sensitive in URLs, storage or console.
+- Farmer screens never show internal reasons or wellbeing detail. Staff-only panels say "Visible to you and admins only".
+- The session check runs only on `/farmer` and `/mitra`; keep the landing page free of API calls.
+- `npx playwright test` starts a throwaway seeded backend; stop anything on port 4000 first. Screenshots go to a temp folder unless `UPDATE_SCREENSHOTS=1`.

@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { calculate, hideDevTools, prepare, scrollThrough, settle, ZONE_CASES } from './helpers.js';
+import { calculate, prepare, scrollThrough, settle, ZONE_CASES } from './helpers.js';
 
 const noWebGL = (page) =>
   page.addInitScript(() => {
@@ -17,12 +17,10 @@ for (const theme of ['light', 'dark']) {
       await page.setViewportSize({ width: 1280, height: 900 });
       await page.goto('/');
       await settle(page);
-      await hideDevTools(page);
       await scrollThrough(page);
       await page.waitForTimeout(1500);
       const { violations } = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-        .exclude('nav[aria-label="Dev only"]')
         .analyze();
       const blocking = violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
       expect(

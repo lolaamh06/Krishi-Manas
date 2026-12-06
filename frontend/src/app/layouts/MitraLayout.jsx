@@ -1,7 +1,17 @@
 import clsx from 'clsx';
-import { LayoutDashboard, ListChecks } from 'lucide-react';
+import {
+  Bell,
+  CalendarCheck,
+  ChartColumn,
+  LayoutDashboard,
+  ListChecks,
+  User,
+  Users,
+} from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { NavLink, Outlet, useLocation } from 'react-router';
+import { LiveBadge } from '../../shared/api/LiveBadge.jsx';
+import { useLiveEvents, useNotifications } from '../../shared/api/live.js';
 import { PageTransition } from '../../shared/motion/index.js';
 import { Icon } from '../../shared/ui/Icon.jsx';
 import { LanguageSwitch, ThemeToggle } from '../../shared/ui/menus.jsx';
@@ -11,6 +21,10 @@ import SkipLink from './SkipLink.jsx';
 const LINKS = [
   { to: '/mitra', end: true, icon: LayoutDashboard, key: 'mitra.nav.dashboard' },
   { to: '/mitra/cases', icon: ListChecks, key: 'mitra.nav.cases' },
+  { to: '/mitra/farmers', icon: Users, key: 'mitra.nav.farmers' },
+  { to: '/mitra/tasks', icon: CalendarCheck, key: 'mitra.nav.tasks' },
+  { to: '/mitra/analytics', icon: ChartColumn, key: 'mitra.nav.analytics' },
+  { to: '/mitra/profile', icon: User, key: 'mitra.nav.profile' },
 ];
 
 function Links({ vertical }) {
@@ -38,10 +52,13 @@ function Links({ vertical }) {
   );
 }
 
-/** Mitra layout: 1100 px content, a top bar, and a side rail from the large breakpoint up. */
+/** Mitra layout: 1100 px content, a top bar with live status and bell, and a side rail from the large breakpoint up. */
 export default function MitraLayout() {
   const { t } = useTranslation();
   const { pathname } = useLocation();
+  const live = useLiveEvents(true);
+  const notifications = useNotifications(live);
+  const unread = notifications.data?.unread ?? 0;
   return (
     <div className="min-h-screen">
       <SkipLink />
@@ -49,6 +66,22 @@ export default function MitraLayout() {
         <div className="mx-auto flex max-w-mitra items-center justify-between gap-2 px-4 py-2">
           <Brand />
           <div className="flex items-center">
+            <LiveBadge state={live} />
+            <NavLink
+              to="/mitra/notifications"
+              aria-label={t('notifications.bell', { count: unread })}
+              className="relative inline-flex min-h-touch min-w-touch items-center justify-center text-ink"
+            >
+              <Icon icon={Bell} />
+              {unread > 0 ? (
+                <span
+                  aria-hidden="true"
+                  className="absolute end-1 top-1 rounded-pill bg-crit px-1 text-caption text-on-fill"
+                >
+                  {unread}
+                </span>
+              ) : null}
+            </NavLink>
             <LanguageSwitch />
             <ThemeToggle />
           </div>

@@ -338,7 +338,9 @@
       "home": "Home",
       "checkIn": "Check-in",
       "history": "History",
-      "profile": "Profile"
+      "profile": "Profile",
+      "schemes": "Schemes",
+      "documents": "Documents"
     },
     "home": {
       "title": "Home",
@@ -349,7 +351,26 @@
       "streakSubtitle": "Last 14 days",
       "nextTitle": "Next check-in",
       "nextSubtitle": "Due every 14 days",
-      "nextCaption": "of the way there"
+      "nextCaption": "of the way there",
+      "noScoreTitle": "No result yet",
+      "noScoreBody": "Your result appears after your first check-in.",
+      "because": "This is mainly because of: {{reasons}}.",
+      "noReasons": "Nothing stands out in your answers right now.",
+      "sparkTitle": "Your results over time",
+      "plotTitle": "Your plots",
+      "plotSubtitle": "One plot for each of your recent check-ins",
+      "plotCaption": "Each plot is coloured by that check-in's result. Grey means no check-in yet.",
+      "dueTitle": "Time for your check-in",
+      "dueBody": "A few short questions help your Mitra support you.",
+      "dueCta": "Start check-in",
+      "mitraTitle": "Your Mitra",
+      "mitraSubtitle": "A village volunteer who can help",
+      "callMitra": "Call",
+      "messageMitra": "Messages",
+      "noMitraTitle": "No Mitra yet",
+      "noMitraBody": "We are finding a Mitra for your area. You will be told when one is assigned.",
+      "daysLeft": "{{count}} days to go",
+      "nextCaptionDays": "of 14 days"
     },
     "checkIn": {
       "title": "Check-in",
@@ -372,23 +393,131 @@
       "trendSubtitle": "Last 8 weeks, 0 to 100",
       "series": "Score",
       "reasonsTitle": "Main reasons",
-      "reasonsSubtitle": "What moved your score most"
+      "reasonsSubtitle": "What moved your score most",
+      "emptyTitle": "No check-ins yet",
+      "emptyBody": "Your history appears after your first check-in.",
+      "streakTitle": "Check-ins",
+      "streakSubtitle": "Your last check-ins, oldest first",
+      "pillarTitle": "What shaped your latest result",
+      "pillarSubtitle": "Higher means more pressure, out of 100",
+      "listTitle": "Past check-ins"
     },
     "profile": {
       "title": "Profile",
       "settings": "Settings",
       "taluk": "Taluk",
       "reminders": "Check-in reminders",
-      "newPin": "New 6-digit PIN",
+      "newPin": "New PIN",
       "savedTitle": "Saved",
-      "savedBody": "This is a sample. Nothing was changed."
+      "savedBody": "This is a sample. Nothing was changed.",
+      "preferences": "Language and theme",
+      "changePin": "Change PIN",
+      "currentPin": "Current PIN",
+      "pinChanged": "Your PIN was changed.",
+      "mustChange": "Please set a new PIN before you continue.",
+      "locationApprox": "Location is approximate and optional.",
+      "consentTitle": "What you agreed to",
+      "consentSummary": "You agreed that KrishiManas may store your answers and that your Mitra may contact you and see your details.",
+      "about": "About this app",
+      "aboutBody": "KrishiManas is a pilot. It is not a counselling or crisis service, and it gives no medical advice. If you need to talk to someone right now, call Tele-MANAS on 14416."
+    },
+    "login": {
+      "title": "Welcome back",
+      "subtitle": "Sign in with your phone number and PIN.",
+      "forgot": "Forgot your PIN? Ask your Mitra or the KrishiManas team to reset it for you.",
+      "noAccount": "New here?",
+      "register": "Create an account"
+    },
+    "register": {
+      "title": "Create your account",
+      "subtitle": "It takes about two minutes.",
+      "progress": "Registration progress",
+      "step": {
+        "details": "You",
+        "place": "Your farm",
+        "consent": "Consent",
+        "review": "Review"
+      },
+      "phoneHint": "10 digits. This is how you sign in.",
+      "choosePin": "Choose a 6-digit PIN",
+      "pinHint": "Do not share your PIN. Pick numbers that are hard to guess.",
+      "taluk": "Taluk",
+      "talukPlaceholder": "Choose your taluk",
+      "village": "Village",
+      "land": "Land in acres",
+      "landHint": "A rough number is fine.",
+      "locationHint": "Optional. We keep only an approximate location, rounded to about one kilometre, and never your exact spot.",
+      "locationUse": "Use my approximate location",
+      "locationSet": "Approximate location saved: {{lat}}, {{lng}}.",
+      "locationClear": "Remove",
+      "consentIntro": "Please read and agree to continue.",
+      "consentData": "I agree that KrishiManas may store the answers I give to understand how my farm is doing.",
+      "consentMitra": "I agree that my Mitra, a village volunteer, may contact me and see my details.",
+      "consentNote": "KrishiManas is a pilot. It is not a counselling or crisis service.",
+      "submit": "Create account",
+      "haveAccount": "I already have an account"
+    },
+    "case": {
+      "waiting": {
+        "title": "We are getting in touch",
+        "body": "Your Mitra has been asked to contact you soon."
+      },
+      "in_contact": {
+        "title": "Your Mitra is in touch",
+        "body": "Your Mitra is following up with you."
+      },
+      "visited": {
+        "title": "Your Mitra has visited",
+        "body": "Your Mitra is following up after the visit."
+      },
+      "closed": {
+        "title": "Follow-up completed",
+        "body": "Your Mitra has finished following up. You can still message or call anytime."
+      }
+    },
+    "schemes": {
+      "title": "Schemes",
+      "subtitle": "Support you might be able to ask about",
+      "eligible": "May suit you",
+      "notEligible": "May not suit you",
+      "interested": "I am interested",
+      "applied": "I have applied",
+      "emptyTitle": "No schemes to show",
+      "emptyBody": "Check again later."
+    },
+    "documents": {
+      "title": "Documents",
+      "subtitle": "Keep your papers in one place. Your Mitra can see them.",
+      "rules": "PDF, PNG or JPEG, up to 5 MB each. Up to 20 files.",
+      "type": "Type of document",
+      "choose": "Choose a file",
+      "uploading": "Uploading",
+      "delete": "Delete",
+      "emptyTitle": "No documents yet",
+      "emptyBody": "Upload land records or loan papers if you want your Mitra to see them.",
+      "types": {
+        "land_record": "Land record",
+        "loan_document": "Loan paper",
+        "crop_insurance": "Crop insurance",
+        "other": "Other"
+      }
+    },
+    "messages": {
+      "title": "Messages",
+      "subtitle": "Talk with your Mitra here.",
+      "noCaseTitle": "No conversation yet",
+      "noCaseBody": "When your Mitra follows up with you, messages appear here."
     }
   },
   "mitra": {
     "nav": {
       "label": "Mitra navigation",
       "dashboard": "Dashboard",
-      "cases": "Cases"
+      "cases": "Cases",
+      "farmers": "Farmers",
+      "tasks": "Tasks and visits",
+      "analytics": "Analytics",
+      "profile": "Profile"
     },
     "dashboard": {
       "title": "Dashboard",
@@ -404,19 +533,29 @@
       "colFarmer": "Farmer",
       "colScore": "Score",
       "colZone": "Zone",
-      "colDays": "Days since check-in"
+      "colDays": "Days since check-in",
+      "subtitle": "Who needs you first, and how your farmers are doing.",
+      "onDuty": "On duty",
+      "myFarmers": "My farmers",
+      "openCases": "Open cases",
+      "overdueCheckins": "Check-ins overdue",
+      "ackTime": "Typical time to acknowledge",
+      "minutes": "{{count}} min",
+      "none": "No data yet",
+      "zoneTitle": "Farmers by zone",
+      "zoneSubtitle": "Latest result for each of your farmers",
+      "trendTitle": "Zones over the last weeks",
+      "trendSubtitle": "Number of farmers in each zone, by week",
+      "queueTitle": "Your queue",
+      "queueSubtitle": "Critical first, then by how long they have waited",
+      "queueEmptyTitle": "No open cases",
+      "queueEmptyBody": "When a farmer needs follow-up, it appears here straight away."
     },
     "cases": {
       "title": "Cases",
       "progressTitle": "Case progress",
       "progressSubtitle": "Steps only move forward",
-      "state": {
-        "open": "Open",
-        "acknowledged": "Acknowledged",
-        "contacted": "Contacted",
-        "visited": "Visited",
-        "resolved": "Resolved"
-      },
+      "state": "State",
       "countdownTitle": "Time to acknowledge",
       "countdownSubtitle": "Escalates when it reaches zero",
       "countdownCaption": "left",
@@ -424,7 +563,177 @@
       "addNote": "Add a note",
       "noteHint": "Notes are saved with the case.",
       "noteLabel": "Note",
-      "noteSaved": "Note saved (sample)"
+      "noteSaved": "Note saved (sample)",
+      "subtitle": "Every case for your farmers.",
+      "priority": "Priority",
+      "search": "Search by name",
+      "any": "Any",
+      "emptyTitle": "No cases match",
+      "emptyBody": "Try a different filter."
+    },
+    "internalLabel": "Visible to you and admins only",
+    "login": {
+      "title": "Mitra sign in",
+      "subtitle": "Use your email and password.",
+      "noAccount": "Want to volunteer?",
+      "apply": "Apply to be a Mitra"
+    },
+    "pending": {
+      "title": "Waiting for approval",
+      "body": "Thank you. An admin will review your application. You can sign in once it is approved."
+    },
+    "register": {
+      "title": "Apply to be a Mitra",
+      "subtitle": "A Mitra is a village volunteer who supports farmers in their taluk.",
+      "passwordHint": "At least 10 characters.",
+      "phone": "Phone number (optional)",
+      "submit": "Send application",
+      "toLogin": "Back to sign in"
+    },
+    "priority": {
+      "critical": "Critical",
+      "high": "High",
+      "normal": "Normal"
+    },
+    "status": {
+      "open": "Open",
+      "acknowledged": "Acknowledged",
+      "contacted": "Contacted",
+      "visited": "Visited",
+      "resolved": "Resolved"
+    },
+    "case": {
+      "back": "All cases",
+      "overdue": "Overdue",
+      "dueIn": "Acknowledge within {{minutes}} min",
+      "escalated": "Escalated",
+      "stalled": "Stalled",
+      "needsReack": "Needs acknowledging again",
+      "actionsTitle": "Next step",
+      "actionsSubtitle": "Steps go forward only. Skipping a step needs a note.",
+      "action": {
+        "acknowledged": "Acknowledge",
+        "contacted": "Mark contacted",
+        "visited": "Mark visited",
+        "resolved": "Resolve"
+      },
+      "skipNote": "You are skipping a step. Please say why in the note.",
+      "noteRequired": "Note (required)",
+      "noteOptional": "Note (optional)",
+      "closed": "This case is closed.",
+      "openFarmer": "Open farmer record",
+      "callFarmer": "Call the farmer",
+      "timeline": "Timeline",
+      "internalTitle": "Score and answers",
+      "discrepancies": "Differences to check",
+      "discrepancyLine": "{{field}}: farmer said {{farmer}}, verified {{verified}}",
+      "answersTitle": "Latest answers",
+      "noAnswers": "No answers yet.",
+      "messages": "Messages",
+      "messagesHint": "The farmer sees these unless you mark them internal."
+    },
+    "event": {
+      "opened": "Case opened",
+      "raised": "Priority raised",
+      "sos": "SOS pressed",
+      "acknowledged": "Acknowledged",
+      "contacted": "Contacted",
+      "visited": "Visited",
+      "resolved": "Resolved",
+      "skipped_ahead": "Skipped ahead",
+      "escalated": "Escalated to admins",
+      "reminder": "Reminder sent",
+      "stalled": "Marked stalled",
+      "closed_by_admin": "Closed by an admin",
+      "reassigned": "Reassigned",
+      "reacknowledged": "Acknowledged again",
+      "mitra_unavailable": "Mitra unavailable"
+    },
+    "farmers": {
+      "title": "My farmers",
+      "subtitle": "Farmers assigned to you.",
+      "zone": "Zone",
+      "lastCheckin": "last check-in {{date}}",
+      "dueSoon": "Check-in due soon",
+      "openCase": "Open case",
+      "noScore": "No result yet",
+      "emptyTitle": "No farmers found",
+      "emptyBody": "Farmers appear here once they register in your taluk."
+    },
+    "farmer": {
+      "back": "All farmers",
+      "acres": "acres",
+      "historyTitle": "Result history",
+      "historySubtitle": "Score at each check-in",
+      "pillarTitle": "Pillars of the latest score",
+      "latest": "Latest score and reasons",
+      "noScore": "No score yet.",
+      "discrepancyCount": "{{count}} difference(s) between what the farmer said and what you verified.",
+      "verifyTitle": "Verify a fact",
+      "verifySubtitle": "Your verified fact is used for scoring until a newer one replaces it.",
+      "verifyField": "What did you check?",
+      "verifyValue": "Verified value",
+      "verifyNote": "Note (how you checked)",
+      "verify": "Save and recompute",
+      "recomputed": "Saved. The score is now {{score}}.",
+      "saved": "Saved."
+    },
+    "tasks": {
+      "title": "Tasks and visits",
+      "subtitle": "Plan your week and record your visits.",
+      "week": "Tasks due this week",
+      "listTitle": "Tasks",
+      "newTask": "New task",
+      "add": "Add",
+      "done": "Done",
+      "emptyTitle": "No tasks",
+      "emptyBody": "Add a task to remember a follow-up.",
+      "visitTitle": "Log a visit",
+      "visitSubtitle": "Tick what you covered and add a note.",
+      "farmer": "Farmer",
+      "outcome": "Outcome",
+      "checklist": "Checklist",
+      "notes": "Notes",
+      "log": "Save visit",
+      "recentVisits": "Recent visits",
+      "noVisitsTitle": "No visits yet",
+      "noVisitsBody": "Visits you save appear here.",
+      "outcomes": {
+        "met": "Met the farmer",
+        "not_available": "Farmer not available",
+        "follow_up_needed": "Follow-up needed",
+        "resolved_on_site": "Sorted out on site"
+      }
+    },
+    "analytics": {
+      "title": "Analytics",
+      "subtitle": "Numbers for your farmers only.",
+      "casesTitle": "Cases by state",
+      "casesSubtitle": "How many cases are at each step",
+      "funnelTitle": "From sign-up to check-ins",
+      "funnelSubtitle": "How many farmers reach each step",
+      "funnel": {
+        "registered": "Registered",
+        "assigned": "Has a Mitra",
+        "first_checkin": "First check-in",
+        "second_checkin": "Second check-in"
+      },
+      "histTitle": "Scores across your farmers",
+      "histSubtitle": "Number of farmers in each score band",
+      "responseTitle": "Response times",
+      "responseSubtitle": "Typical time from a case opening",
+      "minutes": "minutes",
+      "ackMedian": "To acknowledge",
+      "contactMedian": "To contact"
+    },
+    "profile": {
+      "title": "Profile",
+      "capacity": "{{farmers}} of {{capacity}} farmers assigned",
+      "preferences": "Language and theme",
+      "changePassword": "Change password",
+      "currentPassword": "Current password",
+      "newPassword": "New password",
+      "changed": "Your password was changed."
     }
   },
   "admin": {
@@ -598,6 +907,130 @@
     "market_inactive": "No market activity",
     "weather_flood": "Flood advisory in the area",
     "weather_drought": "Drought advisory in the area",
-    "severe_debt_failed_harvest": "Severe debt together with a failed harvest"
+    "severe_debt_failed_harvest": "Severe debt together with a failed harvest",
+    "wellbeing_concerns": "Several wellbeing answers were yes",
+    "safety_override": "Safety answer was yes"
+  },
+  "auth": {
+    "email": "Email",
+    "name": "Full name",
+    "password": "Password",
+    "phone": "Phone number",
+    "pin": "6-digit PIN",
+    "sessionExpired": "Your session ended. Please sign in again.",
+    "signIn": "Sign in",
+    "signOut": "Sign out"
+  },
+  "error": {
+    "network": "We could not reach the server. Check your connection and try again.",
+    "timeout": "This is taking too long. Please try again.",
+    "invalid_credentials": "The details do not match. Please check and try again.",
+    "too_many_attempts": "Too many tries. Please wait a few minutes and try again.",
+    "rate_limited": "Too many requests. Please wait a minute.",
+    "account_pending": "Your application is waiting for approval.",
+    "account_unavailable": "This account cannot sign in.",
+    "phone_taken": "This phone number is already registered.",
+    "email_taken": "This email is already registered.",
+    "validation_error": "Please check what you entered.",
+    "forbidden": "You do not have access to this.",
+    "not_found": "We could not find that.",
+    "case_resolved": "This case is already closed.",
+    "already_acknowledged": "This case is already acknowledged.",
+    "file_too_large": "The file is larger than 5 MB.",
+    "generic": "Something went wrong. Please try again."
+  },
+  "trend": {
+    "improving": "Improving since your last check-in",
+    "worsening": "Higher than your last check-in",
+    "steady": "About the same as your last check-in"
+  },
+  "pillar": {
+    "F": "Loans",
+    "P": "Harvest",
+    "M": "Market and weather",
+    "W": "Wellbeing answers"
+  },
+  "live": {
+    "live": "Live",
+    "reconnecting": "Reconnecting"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "bell": "Notifications, {{count}} unread",
+    "unread": "{{count}} unread",
+    "markAll": "Mark all read",
+    "markRead": "Mark read",
+    "open": "Open",
+    "emptyTitle": "No notifications yet",
+    "emptyBody": "New messages and updates will appear here."
+  },
+  "thread": {
+    "write": "Write a message",
+    "send": "Send",
+    "emptyTitle": "No messages yet",
+    "emptyBody": "Messages about this case will appear here.",
+    "internalOnly": "Internal note: the farmer will not see this",
+    "internalLabel": "Internal"
+  },
+  "sos": {
+    "title": "Need help now?",
+    "hint": "Press and hold the button for about a second and a half. Your Mitra and the team are told straight away.",
+    "keyboardHint": "With a keyboard or screen reader, press Enter or Space to open a confirmation.",
+    "buttonLabel": "SOS. Press and hold to ask for help",
+    "sending": "Sending your request",
+    "sentTitle": "Your request was sent",
+    "sentBody": "Your Mitra and the team have been told. Someone will contact you. You can also call the helpline below.",
+    "failed": "Your request was not sent.",
+    "callMitra": "Call my Mitra",
+    "confirmTitle": "Ask for help now?",
+    "confirmBody": "This tells your Mitra and the team that you need help.",
+    "confirmNote": "If it is an emergency, call the helpline as well.",
+    "confirmSend": "Send request"
+  },
+  "checkin": {
+    "title": "Check-in",
+    "subtitle": "A few short questions. You can skip any of them.",
+    "progress": "Check-in progress",
+    "questionOf": "Question {{n}} of {{total}}",
+    "questionN": "Question {{n}}",
+    "numberLabel": "Acres",
+    "yes": "Yes",
+    "no": "No",
+    "skip": "Skip",
+    "skipped": "Skipped",
+    "submit": "Submit check-in",
+    "reviewTitle": "Check your answers",
+    "partialNote": "Based on partial answers.",
+    "readAloud": "Read aloud",
+    "readAloudUnsupported": "This phone cannot read aloud. Please read the question on screen.",
+    "safetyHint": "Take your time. You can skip this question.",
+    "resultTitle": "Your result",
+    "resultSubtitle": "From your answers today",
+    "safetyFollowUp": "Thank you for answering. Your Mitra will be in touch with you soon. If you want to talk to someone right now, you can call Tele-MANAS on 14416.",
+    "urgentFollowUp": "Your Mitra has been asked to get in touch with you soon.",
+    "backHome": "Back to home",
+    "q": {
+      "loanOverdue": "How long has your loan payment been overdue?",
+      "harvest": "How was your last harvest?",
+      "landAcres": "How many acres of land do you farm?",
+      "market": "Can you sell your crop in the market?",
+      "wellbeing1": "Over the past two weeks, have you often felt very worried?",
+      "wellbeing2": "Have you had trouble sleeping?",
+      "wellbeing3": "Have you felt little interest in things you usually enjoy?",
+      "wellbeing4": "Have you felt alone or unsupported?",
+      "safety": "Have you had thoughts of harming yourself?"
+    },
+    "o": {
+      "none": "Not overdue",
+      "d1_30": "1 to 30 days",
+      "d31_90": "31 to 90 days",
+      "d90_plus": "More than 90 days",
+      "good": "Good",
+      "partial": "Partly damaged",
+      "failed": "Failed",
+      "active": "Yes, easily",
+      "low": "With difficulty",
+      "inactive": "No"
+    }
   }
 }

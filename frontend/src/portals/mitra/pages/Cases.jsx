@@ -1,100 +1,93 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { CountdownRing } from '../../../shared/charts/index.js';
-import {
-  Button,
-  Card,
-  Dialog,
-  SampleBadge,
-  Stepper,
-  TextArea,
-  Timeline,
-  useToast,
-} from '../../../shared/ui/index.js';
+import { Link } from 'react-router';
+import { useMitraCases } from '../../../shared/api/hooks.js';
+import { QueryBoundary } from '../../../shared/api/QueryBoundary.jsx';
+import { Card, EmptyState, Select, TextField } from '../../../shared/ui/index.js';
+import { AckCountdown, PriorityBadge, StatusBadge } from '../components/CaseBits.jsx';
 
+const ALL = 'all';
 const STATES = ['open', 'acknowledged', 'contacted', 'visited', 'resolved'];
+const PRIORITIES = ['critical', 'high', 'normal'];
 
 export default function Cases() {
-  const { t } = useTranslation();
-  const { toast } = useToast();
-  const [open, setOpen] = useState(false);
-  const [note, setNote] = useState('');
-
-  const events = STATES.slice(0, 3).map((state, index) => ({
-    id: state,
-    title: t(`mitra.cases.state.${state}`),
-    time: `0${index + 9}:${index * 12 + 10}`,
-    tone: index === 2 ? 'ok' : 'neutral',
-  }));
-
+  const { t, i18n } = useTranslation();
+  const [status, setStatus] = useState(ALL);
+  const [priority, setPriority] = useState(ALL);
+  const [search, setSearch] = useState('');
+  const query = useMitraCases({
+    limit: 100,
+    status: status === ALL ? undefined : status,
+    priority: priority === ALL ? undefined : priority,
+  });
+  const date = new Intl.DateTimeFormat(i18n.language, { dateStyle: 'medium', timeStyle: 'short' });
+  const opts = (list, ns) => [
+    { value: ALL, label: t('mitra.cases.any') },
+    ...list.map((v) => ({ value: v, label: t(`${ns}.${v}`) })),
+  ];
   return (
     <>
-      <header className="flex flex-wrap items-center gap-3">
+      <header>
         <h1 className="font-display text-h1 text-ink">{t('mitra.cases.title')}</h1>
-        <SampleBadge />
+        <p className="text-body text-muted">{t('mitra.cases.subtitle')}</p>
       </header>
-      <Card>
-        <Card.Header
-          title={t('mitra.cases.progressTitle')}
-          subtitle={t('mitra.cases.progressSubtitle')}
-          action={<SampleBadge />}
+      <div className="grid gap-3 sm:grid-cols-3">
+        <Select
+          label={t('mitra.cases.state')}
+          value={status}
+          onValueChange={setStatus}
+          options={opts(STATES, 'mitra.status')}
         />
-        <Card.Body>
-          <Stepper
-            label={t('mitra.cases.progressTitle')}
-            current={2}
-            steps={STATES.map((state) => ({ label: t(`mitra.cases.state.${state}`) }))}
-          />
-        </Card.Body>
-      </Card>
-      <div className="grid gap-6 md:grid-cols-2">
-        <CountdownRing
-          remainingSeconds={540}
-          totalSeconds={900}
-          title={t('mitra.cases.countdownTitle')}
-          subtitle={t('mitra.cases.countdownSubtitle')}
-          caption={t('mitra.cases.countdownCaption')}
-          action={<SampleBadge />}
+        <Select
+          label={t('mitra.cases.priority')}
+          value={priority}
+          onValueChange={setPriority}
+          options={opts(PRIORITIES, 'mitra.priority')}
         />
-        <Card>
-          <Card.Header title={t('mitra.cases.timelineTitle')} action={<SampleBadge />} />
-          <Card.Body>
-            <Timeline items={events} label={t('mitra.cases.timelineTitle')} />
-          </Card.Body>
-          <Card.Footer>
-            <Dialog
-              open={open}
-              onOpenChange={setOpen}
-              trigger={<Button variant="secondary">{t('mitra.cases.addNote')}</Button>}
-              title={t('mitra.cases.addNote')}
-              description={t('mitra.cases.noteHint')}
-              footer={
-                <>
-                  <Button variant="ghost" onClick={() => setOpen(false)}>
-                    {t('common.cancel')}
-                  </Button>
-                  <Button
-                    disabled={!note.trim()}
-                    onClick={() => {
-                      setOpen(false);
-                      setNote('');
-                      toast({ title: t('mitra.cases.noteSaved'), tone: 'ok' });
-                    }}
-                  >
-                    {t('common.save')}
-                  </Button>
-                </>
-              }
-            >
-              <TextArea
-                label={t('mitra.cases.noteLabel')}
-                value={note}
-                onChange={(event) => setNote(event.target.value)}
-              />
-            </Dialog>
-          </Card.Footer>
-        </Card>
+        <TextField
+          label={t('mitra.cases.search')}
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
       </div>
+      <QueryBoundary query={query}>
+        {({ items }) => {
+          const rows = items.filter((c) =>
+            c.farmerName.toLowerCase().includes(search.trim().toLowerCase()),
+          );
+          return rows.length ? (
+            <ul className="flex flex-col gap-3">
+              {rows.map((c) => (
+                <li key={c.id}>
+                  <Card interactive edge={c.priority === 'critical' ? 'crit' : undefined}>
+                    <Link
+                      to={`/mitra/cases/${c.id}`}
+                      className="flex flex-wrap items-center justify-between gap-2 p-4"
+                    >
+                      <span>
+                        <span className="block font-medium text-ink">{c.farmerName}</span>
+                        <span className="block text-body-sm text-muted">
+                          {c.taluk} ·{' '}
+                          <time dateTime={c.openedAt}>{date.format(new Date(c.openedAt))}</time>
+                        </span>
+                      </span>
+                      <span className="flex flex-wrap items-center gap-2">
+                        <PriorityBadge priority={c.priority} />
+                        <StatusBadge status={c.status} />
+                        {c.status === 'open' || c.needsReack ? (
+                          <AckCountdown deadline={c.ackDeadline} />
+                        ) : null}
+                      </span>
+                    </Link>
+                  </Card>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <EmptyState title={t('mitra.cases.emptyTitle')} body={t('mitra.cases.emptyBody')} />
+          );
+        }}
+      </QueryBoundary>
     </>
   );
 }

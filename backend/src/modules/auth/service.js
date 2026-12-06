@@ -7,7 +7,6 @@ import { notifyAdmins } from '../notifications/service.js';
 
 export const MAX_FAILED = 5;
 export const LOCK_MINUTES = 15;
-const IDENTIFIER_LIMIT = 10;
 const WINDOW_MINUTES = 15;
 
 // A real hash to compare against when the account does not exist, so both paths cost the same.
@@ -136,7 +135,7 @@ export function login(ctx, rawIdentifier, secret) {
       .prepare('INSERT INTO login_attempts (identifier, at, ok) VALUES (?, ?, ?)')
       .run(identifier, ctx.now(), ok ? 1 : 0);
   if (
-    recentAttempts(ctx, identifier) >= IDENTIFIER_LIMIT ||
+    recentAttempts(ctx, identifier) >= ctx.config.identifierLimit ||
     recentFailures(ctx, identifier) >= MAX_FAILED
   ) {
     record(false);

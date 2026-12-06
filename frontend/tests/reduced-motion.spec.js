@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { signIn } from './helpers.js';
 
 /**
  * Records, from before the app starts, every distinct transform of the page container and every distinct
@@ -29,6 +30,7 @@ async function record(page) {
       childList: true,
     });
   });
+  await signIn(page, 'farmer');
   await page.goto('/farmer');
   // A cold dev server compiles the lazy portal on first request, so wait for the gauge instead of a fixed time.
   await page.waitForFunction(() => window.__motion.arcFound, undefined, { timeout: 20000 });

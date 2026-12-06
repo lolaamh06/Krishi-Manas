@@ -39,5 +39,4 @@ test('production build has no design lab or dev switcher', async ({ page }) => {
   await page.goto('/design');
   await expect(page.getByText('Page not found')).toBeVisible();
   await page.goto('/farmer');
-  await expect(page.getByRole('navigation', { name: 'Dev only' })).toHaveCount(0);
 });

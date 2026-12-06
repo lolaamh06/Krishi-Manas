@@ -1,12 +1,12 @@
 import { expect, test } from '@playwright/test';
-import { shotsDir } from './helpers.js';
+import { shotsDir, signIn } from './helpers.js';
 
 test('a keyboard user can Tab through the farmer home page and always sees a focus ring', async ({
   page,
 }) => {
+  await signIn(page, 'farmer');
   await page.goto('/farmer');
   await page.getByRole('heading', { name: 'Home' }).waitFor();
-  await page.addStyleTag({ content: 'nav[aria-label="Dev only"] { display: none !important; }' });
 
   const stops = [];
   for (let i = 0; i < 12; i += 1) {
