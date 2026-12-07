@@ -36,10 +36,10 @@ export function HorizontalBars({ data, title, subtitle, unit, loading, className
         {data?.map((row, index) => (
           <Tooltip key={row.label} content={`${row.label}: ${row.value}${unit ? ` ${unit}` : ''}`}>
             <li
-              className="grid grid-cols-[minmax(80px,30%)_1fr_auto] items-center gap-3 text-body-sm"
+              className="grid grid-cols-[minmax(96px,42%)_1fr_auto] items-center gap-3 text-body-sm"
               style={{ height: rowHeight }}
             >
-              <span className="truncate text-ink">{row.label}</span>
+              <span className="break-words leading-tight text-ink">{row.label}</span>
               <span
                 className="h-3 overflow-hidden rounded-pill"
                 style={{ background: rgb(theme, 'ink', 0.1) }}

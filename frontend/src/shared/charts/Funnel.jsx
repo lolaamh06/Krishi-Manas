@@ -40,11 +40,11 @@ export function Funnel({ stages, title, subtitle, loading, className, action }) 
             content={`${stage.label}: ${stage.value} (${share(stage.value)})`}
           >
             <li
-              className="grid grid-cols-[minmax(80px,28%)_1fr_auto] items-center gap-3 text-body-sm"
+              className="grid grid-cols-[minmax(96px,42%)_1fr_auto] items-center gap-3 text-body-sm"
               style={{ height: rowHeight }}
             >
-              <span className="truncate text-ink">{stage.label}</span>
-              <span className="flex h-8 justify-center">
+              <span className="break-words leading-tight text-ink">{stage.label}</span>
+              <span className="flex min-h-8 justify-center">
                 <motion.span
                   className="block h-full rounded-ctl"
                   style={{

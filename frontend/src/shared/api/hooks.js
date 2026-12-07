@@ -137,3 +137,84 @@ export function useCaseAction(caseId) {
     },
   });
 }
+
+// Admin
+const qs = (params) => {
+  const search = new URLSearchParams();
+  for (const [key, value] of Object.entries(params ?? {})) {
+    if (value !== undefined && value !== null && value !== '') search.set(key, String(value));
+  }
+  const text = search.toString();
+  return text ? `?${text}` : '';
+};
+
+export const useAdminAnalytics = (filters) =>
+  useQuery({
+    queryKey: keys.admin.analytics(filters),
+    queryFn: get(`/api/admin/analytics${qs(filters)}`),
+  });
+export const useAdminTaluks = () =>
+  useQuery({ queryKey: keys.admin.taluks, queryFn: get('/api/admin/taluks') });
+export const useAdminFarmers = (filters) =>
+  useQuery({
+    queryKey: keys.admin.farmers(filters),
+    queryFn: get(`/api/admin/farmers${qs(filters)}`),
+    placeholderData: (previous) => previous,
+  });
+export const useAdminFarmer = (id) =>
+  useQuery({ queryKey: keys.admin.farmer(id), queryFn: get(`/api/admin/farmers/${id}`) });
+export const useAdminWellbeing = (id) =>
+  useQuery({
+    queryKey: keys.admin.wellbeing(id),
+    queryFn: get(`/api/admin/farmers/${id}/wellbeing`),
+  });
+export const useAdminFarmerDocuments = (id) =>
+  useQuery({ queryKey: keys.admin.documents(id), queryFn: get(`/api/farmers/${id}/documents`) });
+export const useAdminMitras = (filters) =>
+  useQuery({
+    queryKey: keys.admin.mitras(filters),
+    queryFn: get(`/api/admin/mitras${qs(filters)}`),
+  });
+export const useAdminMitra = (id) =>
+  useQuery({ queryKey: keys.admin.mitra(id), queryFn: get(`/api/admin/mitras/${id}`) });
+export const useAdminCases = (filters) =>
+  useQuery({
+    queryKey: keys.admin.cases(filters),
+    queryFn: get(`/api/cases${qs(filters)}`),
+    placeholderData: (previous) => previous,
+  });
+export const useAdminCase = (id) =>
+  useQuery({ queryKey: keys.admin.caseDetail(id), queryFn: get(`/api/cases/${id}`) });
+export const useReassignments = (status) =>
+  useQuery({
+    queryKey: keys.admin.reassignments(status),
+    queryFn: get(`/api/admin/reassignments${qs({ status })}`),
+  });
+export const useAdminSettings = () =>
+  useQuery({ queryKey: keys.admin.settings, queryFn: get('/api/admin/settings') });
+export const useAudit = (filters) =>
+  useQuery({
+    queryKey: keys.admin.audit(filters),
+    queryFn: get(`/api/admin/audit${qs(filters)}`),
+    placeholderData: (previous) => previous,
+  });
+export const useBroadcasts = () =>
+  useQuery({ queryKey: keys.admin.broadcasts, queryFn: get('/api/admin/broadcasts') });
+export const useReports = () =>
+  useQuery({ queryKey: keys.admin.reports, queryFn: get('/api/admin/reports') });
+
+/**
+ * A write that refreshes every admin list it can change. Pass the request as `request(variables)`.
+ * Admin data is small, so refreshing the whole admin tree keeps screens honest without per-key bookkeeping.
+ */
+export function useAdminMutation(request, { also = [] } = {}) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: request,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['admin'] });
+      queryClient.invalidateQueries({ queryKey: ['messages'] });
+      for (const key of also) queryClient.invalidateQueries({ queryKey: key });
+    },
+  });
+}

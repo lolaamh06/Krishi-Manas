@@ -1,7 +1,6 @@
 import i18next from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import en from './en.json';
-import hi from './hi.json';
 import { DEFAULT_LANGUAGE, enabledLanguages, LANGUAGE_STORAGE_KEY } from './languages.js';
 
 function storedLanguage() {
@@ -13,12 +12,34 @@ function storedLanguage() {
   }
 }
 
+// English ships in the entry chunk. Other languages load on demand, so a first visit downloads one language.
+const loaders = { hi: () => import('./hi.json') };
+
+async function loadLanguage(code) {
+  if (!loaders[code] || i18next.hasResourceBundle(code, 'translation')) return;
+  const module = await loaders[code]();
+  i18next.addResourceBundle(code, 'translation', module.default);
+}
+
+const initial = storedLanguage();
 i18next.use(initReactI18next).init({
-  resources: { en: { translation: en }, hi: { translation: hi } },
-  lng: storedLanguage(),
+  resources: { en: { translation: en } },
+  lng: DEFAULT_LANGUAGE,
   fallbackLng: DEFAULT_LANGUAGE,
   interpolation: { escapeValue: false },
 });
+
+const changeLanguage = i18next.changeLanguage.bind(i18next);
+i18next.changeLanguage = async (code, callback) => {
+  if (code) await loadLanguage(code);
+  return changeLanguage(code, callback);
+};
+
+/** Resolves once the stored language is loaded and active. Await it before the first render. */
+export const i18nReady =
+  initial === DEFAULT_LANGUAGE
+    ? Promise.resolve()
+    : i18next.changeLanguage(initial).catch(() => undefined);
 
 i18next.on('languageChanged', (code) => {
   document.documentElement.lang = code;
@@ -28,6 +49,5 @@ i18next.on('languageChanged', (code) => {
     /* storage unavailable: the choice lasts for this visit only */
   }
 });
-document.documentElement.lang = i18next.language;
 
 export default i18next;

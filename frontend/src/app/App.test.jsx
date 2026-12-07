@@ -38,10 +38,8 @@ describe('App', () => {
     window.history.pushState({}, '', '/admin');
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')));
     render(<App />);
-    // The sidebar and the small-screen bar both carry this label; CSS shows one of them.
-    expect(
-      (await screen.findAllByRole('navigation', { name: 'Admin navigation' }, SLOW)).length,
-    ).toBe(2);
+    // Signed out, the admin guard sends the visitor to the admin sign-in page.
+    expect(await screen.findByText('Admin sign in', {}, SLOW)).toBeTruthy();
     expect(document.documentElement.dataset.portal).toBe('admin');
     expect(document.documentElement.dataset.theme).toBe('dark');
   });

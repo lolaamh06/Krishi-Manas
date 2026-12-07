@@ -8,9 +8,16 @@ import { buildAnalytics } from './analytics.js';
 import {
   advisoryApplySchema,
   advisorySchema,
+  analyticsQuery,
+  approveMitraSchema,
   approveReassignmentSchema,
+  auditQuery,
+  broadcastPreviewSchema,
   broadcastSchema,
+  capacitySchema,
+  directReassignSchema,
   reassignmentQuery,
+  rejectMitraSchema,
   rejectReassignmentSchema,
   settingsSchema,
 } from './schema.js';
@@ -18,11 +25,16 @@ import {
   approveReassignment,
   createBroadcast,
   exportCsv,
+  getMitraDetail,
   getSettings,
+  listAudit,
   listBroadcasts,
   listReassignments,
   rejectReassignment,
+  previewBroadcast,
+  reassignFarmerDirect,
   reportSummary,
+  updateMitraCapacity,
   updateSettings,
 } from './service.js';
 
@@ -33,9 +45,10 @@ function mitraDecision(approval) {
     method: 'post',
     path: `/api/admin/mitras/:id/${approval === 'approved' ? 'approve' : 'reject'}`,
     roles: admin,
+    body: approval === 'approved' ? approveMitraSchema : rejectMitraSchema,
     handler: (req, res) => {
       const id = idParam(req);
-      setMitraApproval(req.ctx, req.user.id, id, approval);
+      setMitraApproval(req.ctx, req.user.id, id, approval, req.body.note);
       if (approval === 'approved') {
         notify(req.ctx, id, {
           kind: 'mitra_approved',
@@ -125,7 +138,8 @@ export function adminRoutes() {
       method: 'get',
       path: '/api/admin/analytics',
       roles: admin,
-      handler: (req, res) => res.json(buildAnalytics(req.ctx, req.user)),
+      query: analyticsQuery,
+      handler: (req, res) => res.json(buildAnalytics(req.ctx, req.user, req.parsedQuery)),
     }),
     route({
       method: 'post',
@@ -133,6 +147,44 @@ export function adminRoutes() {
       roles: admin,
       body: broadcastSchema,
       handler: (req, res) => res.status(201).json(createBroadcast(req.ctx, req.user, req.body)),
+    }),
+    route({
+      method: 'post',
+      path: '/api/admin/broadcasts/preview',
+      roles: admin,
+      body: broadcastPreviewSchema,
+      handler: (req, res) => res.json(previewBroadcast(req.ctx, req.body)),
+    }),
+    route({
+      method: 'get',
+      path: '/api/admin/audit',
+      roles: admin,
+      query: auditQuery,
+      handler: (req, res) => res.json(listAudit(req.ctx, req.parsedQuery)),
+    }),
+    route({
+      method: 'get',
+      path: '/api/admin/mitras/:id',
+      roles: admin,
+      handler: (req, res) => res.json(getMitraDetail(req.ctx, idParam(req))),
+    }),
+    route({
+      method: 'patch',
+      path: '/api/admin/mitras/:id',
+      roles: admin,
+      body: capacitySchema,
+      handler: (req, res) =>
+        res.json({
+          mitra: updateMitraCapacity(req.ctx, req.user, idParam(req), req.body.capacity),
+        }),
+    }),
+    route({
+      method: 'post',
+      path: '/api/admin/farmers/:id/reassign',
+      roles: admin,
+      body: directReassignSchema,
+      handler: (req, res) =>
+        res.json(reassignFarmerDirect(req.ctx, req.user, idParam(req), req.body)),
     }),
     route({
       method: 'get',

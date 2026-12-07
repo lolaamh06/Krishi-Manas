@@ -9,6 +9,7 @@ const target = (name) =>
 export const shotsDir = target('phase-1');
 export const phase2Dir = target('phase-2');
 export const phase4Dir = target('phase-4');
+export const phase5Dir = target('phase-5');
 
 /** Start a page with a stored theme and language, before any script runs. */
 export async function prepare(page, { theme, lang = 'en' }) {
@@ -28,6 +29,7 @@ export async function prepare(page, { theme, lang = 'en' }) {
 export const DEMO = {
   farmer: { identifier: '5550000001', secret: '123456' },
   mitra: { identifier: 'mitra01@example.test', secret: 'demo-password-1' },
+  admin: { identifier: 'admin@example.test', secret: 'demo-password-1' },
 };
 
 /** Signs in through the real API. The browser context keeps the cookies, so the next page load is signed in. */

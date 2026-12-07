@@ -1,5 +1,6 @@
 import { audit } from '../../lib/audit.js';
 import { forbidden, notFound } from '../../lib/http.js';
+import { addDays } from '../../lib/time.js';
 import { WELLBEING_IDS } from '../../config/checkin-questions.js';
 import { latestScore, staffScoreView } from '../checkins/service.js';
 import { assertAssigned } from '../checkins/service.js';
@@ -82,6 +83,25 @@ export function requestReassignment(ctx, farmerId, reason) {
   return { created: true, id: Number(id) };
 }
 
+/** A Mitra asks admins to move one of their farmers. Admins decide; the farmer is not told the reason. */
+export function requestReassignmentByMitra(ctx, mitraId, farmerId, reason) {
+  assertAssigned(ctx, mitraId, farmerId);
+  const pending = ctx.db
+    .prepare("SELECT 1 FROM reassignment_requests WHERE farmer_id = ? AND status = 'pending'")
+    .get(farmerId);
+  if (pending) return { created: false };
+  const id = ctx.db
+    .prepare('INSERT INTO reassignment_requests (farmer_id, reason, created_at) VALUES (?, ?, ?)')
+    .run(farmerId, `Requested by the Mitra: ${reason}`, ctx.now()).lastInsertRowid;
+  notifyAdmins(ctx, {
+    kind: 'reassignment_request',
+    title: 'Mitra change requested',
+    body: 'A Mitra asked to hand over a farmer.',
+  });
+  audit(ctx, mitraId, 'reassignment.requested', 'reassignment', Number(id));
+  return { created: true, id: Number(id) };
+}
+
 const FARMER_LIST_SQL = `
   SELECT u.id, u.name, f.phone, f.village, f.land_acres AS landAcres, t.id AS talukId, t.name AS taluk,
     f.onboarding_complete AS onboardingComplete, a.mitra_id AS mitraId, mu.name AS mitraName, a.out_of_taluk AS outOfTaluk,
@@ -130,6 +150,12 @@ export function listFarmers(ctx, user, filters) {
     params.mitraId = filters.mitraId;
   }
   if (filters.unassigned) where.push('a.mitra_id IS NULL');
+  if (filters.overdue) {
+    where.push(
+      'onboardingComplete = 1 AND (lastCheckinAt IS NULL OR lastCheckinAt < @overdueBefore)',
+    );
+    params.overdueBefore = addDays(ctx.now(), -14);
+  }
   if (filters.search) {
     where.push('u.name LIKE @search');
     params.search = `%${filters.search}%`;
@@ -159,8 +185,29 @@ export function getFarmerDetail(ctx, user, farmerId) {
        FROM mitra_verifications v JOIN users u ON u.id = v.mitra_id WHERE v.farmer_id = ? ORDER BY v.id DESC`,
     )
     .all(farmerId);
+  const adminOnly =
+    user.role === 'admin'
+      ? {
+          cases: ctx.db
+            .prepare(
+              `SELECT id, status, priority, opened_at AS openedAt, resolved_at AS resolvedAt,
+                 closed_by_admin AS closedByAdmin FROM cases WHERE farmer_id = ? ORDER BY id DESC`,
+            )
+            .all(farmerId)
+            .map((c) => ({ ...c, closedByAdmin: Boolean(c.closedByAdmin) })),
+          mitraHistory: ctx.db
+            .prepare(
+              `SELECT a.id, u.name AS mitraName, a.mitra_id AS mitraId, a.reason, a.out_of_taluk AS outOfTaluk,
+                 a.started_at AS startedAt, a.ended_at AS endedAt
+               FROM assignments a JOIN users u ON u.id = a.mitra_id WHERE a.farmer_id = ? ORDER BY a.id DESC`,
+            )
+            .all(farmerId)
+            .map((a) => ({ ...a, outOfTaluk: Boolean(a.outOfTaluk) })),
+        }
+      : {};
   return {
     ...farmerRow(row),
+    ...adminOnly,
     latestScore: scores[0] ?? null,
     scores,
     discrepancies,
@@ -244,7 +291,7 @@ export function updateMitraSelf(ctx, mitraId, patch) {
   return getMitraSelf(ctx, mitraId);
 }
 
-export function setMitraApproval(ctx, adminId, mitraId, approval) {
+export function setMitraApproval(ctx, adminId, mitraId, approval, note = null) {
   const row = ctx.db.prepare('SELECT approval FROM mitras WHERE user_id = ?').get(mitraId);
   if (!row) throw notFound();
   ctx.db.transaction(() => {
@@ -252,7 +299,7 @@ export function setMitraApproval(ctx, adminId, mitraId, approval) {
     ctx.db
       .prepare('UPDATE users SET status = ? WHERE id = ?')
       .run(approval === 'approved' ? 'active' : 'rejected', mitraId);
-    audit(ctx, adminId, `mitra.${approval}`, 'user', mitraId);
+    audit(ctx, adminId, `mitra.${approval}`, 'user', mitraId, note ? { note } : null);
   })();
 }
 

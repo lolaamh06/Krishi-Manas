@@ -2,6 +2,7 @@ export { Avatar } from './Avatar.jsx';
 export { Badge } from './Badge.jsx';
 export { Button, buttonClasses } from './Button.jsx';
 export { Card } from './Card.jsx';
+export { DeadlineRing } from './DeadlineRing.jsx';
 export { Dialog, Drawer } from './Dialog.jsx';
 export { Checkbox, Field, RadioGroup, Select, Switch, TextArea, TextField } from './fields.jsx';
 export { Icon } from './Icon.jsx';

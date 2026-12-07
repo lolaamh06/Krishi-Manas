@@ -22,6 +22,7 @@ export const farmerListQuery = pageQuery.extend({
   mitraId: optionalId,
   zone: z.enum(['safe', 'watch', 'urgent']).optional(),
   unassigned: flag,
+  overdue: flag,
   search: z.string().trim().min(1).max(60).optional(),
 });
 

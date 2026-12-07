@@ -549,7 +549,13 @@
       "queueTitle": "Your queue",
       "queueSubtitle": "Critical first, then by how long they have waited",
       "queueEmptyTitle": "No open cases",
-      "queueEmptyBody": "When a farmer needs follow-up, it appears here straight away."
+      "queueEmptyBody": "When a farmer needs follow-up, it appears here straight away.",
+      "urgentSpark": "Farmers in the Urgent zone",
+      "watchSpark": "Farmers in the Watch zone",
+      "complianceTitle": "Check-ins on time",
+      "complianceSubtitle": "Farmers who checked in within 14 days",
+      "onTime": "On time",
+      "overdue": "Overdue"
     },
     "cases": {
       "title": "Cases",
@@ -740,47 +746,451 @@
     "nav": {
       "label": "Admin navigation",
       "command": "Command centre",
-      "analytics": "Analytics"
+      "analytics": "Analytics",
+      "farmers": "Farmers",
+      "mitras": "Mitras",
+      "cases": "Cases",
+      "reassignments": "Mitra changes",
+      "schemes": "Scheme uptake",
+      "broadcasts": "Broadcasts",
+      "reports": "Reports",
+      "settings": "Settings",
+      "profile": "Profile"
     },
     "sidebar": {
       "expand": "Expand sidebar",
       "collapse": "Collapse sidebar"
     },
     "search": {
-      "label": "Search",
-      "placeholder": "Search (not available yet)"
+      "label": "Find a farmer",
+      "placeholder": "Find a farmer by name"
     },
-    "bell": "Notifications (not available yet)",
     "command": {
       "title": "Command centre",
       "tile": {
         "farmers": "Farmers",
-        "urgent": "In the Urgent zone",
-        "open": "Open cases",
-        "overdue": "Unacknowledged cases"
+        "activeCases": "Active cases",
+        "criticalCases": "Critical cases",
+        "unassigned": "Farmers without a Mitra",
+        "compliance": "Check-ins on time",
+        "ackTime": "Typical time to acknowledge"
       },
-      "delta": {
-        "up": "Up on last week",
-        "down": "Down on last week",
-        "flat": "No change"
+      "subtitle": "What needs attention now, across the district.",
+      "unit": {
+        "farmers": "farmers",
+        "activeCases": "cases",
+        "criticalCases": "cases",
+        "unassigned": "farmers",
+        "compliance": "percent",
+        "ackTime": "minutes"
       },
-      "zonesTitle": "Zones over time",
-      "zonesSubtitle": "Farmers per zone, weekly",
-      "shareTitle": "Zone share",
-      "shareSubtitle": "Current split",
-      "funnelTitle": "Case funnel",
-      "funnelSubtitle": "From open to resolved",
-      "radarTitle": "Profile by area",
-      "radarSubtitle": "Five sample areas"
+      "minutes": "{{count}} min",
+      "boardTitle": "Escalation board",
+      "boardSubtitle": "Cases that are waiting, late or without an owner. Live.",
+      "board": {
+        "unacknowledged": "Waiting to be acknowledged",
+        "escalated": "Escalated",
+        "stalled": "Stalled",
+        "needsReack": "Needs acknowledging again",
+        "noMitra": "No Mitra on the case"
+      },
+      "boardEmpty": "Nothing here.",
+      "noMitra": "No Mitra",
+      "zoneTitle": "Farmers by zone",
+      "zoneSubtitle": "Latest result for each farmer",
+      "trendTitle": "Zones over the weeks",
+      "trendSubtitle": "Farmers in each zone, by week",
+      "mapTitle": "Beed district map",
+      "mapSubtitle": "Taluk markers at approximate positions",
+      "districtTitle3d": "District blocks",
+      "schematic": "Schematic, not to scale",
+      "schematicNote": "Schematic, not to scale. Height is the number of farmers; colour is the worst zone in that taluk. Not a map.",
+      "toggle3d": "3D district view",
+      "activityTitle": "Recent activity",
+      "activitySubtitle": "Latest recorded actions",
+      "activityEmpty": "No activity yet"
     },
     "analytics": {
       "title": "Analytics",
-      "heatTitle": "Cases by taluk and week",
-      "heatSubtitle": "Count of opened cases",
-      "histTitle": "Score distribution",
-      "histSubtitle": "Farmers per score band",
-      "barsTitle": "Farmers by taluk",
-      "barsSubtitle": "Registered so far"
+      "heatTitle": "Urgent farmers by taluk and week",
+      "subtitle": "District numbers, filtered by taluk and by how many weeks to show.",
+      "range": "Weeks shown",
+      "weeks": "Last {{count}} weeks",
+      "allTaluks": "All taluks",
+      "cases": "cases",
+      "casesState": "Cases by state",
+      "casesPriority": "Cases by priority",
+      "casesPrioritySub": "How urgent each case was marked",
+      "escalationsTitle": "Escalations",
+      "escalationsSub": "Cases that were not acknowledged in time",
+      "escalated": "Escalated cases",
+      "reminders": "Reminders sent",
+      "stalled": "Stalled cases",
+      "complianceTitle": "Check-ins on time",
+      "complianceSub": "{{onTime}} of {{total}} farmers are up to date",
+      "complianceCaption": "of farmers",
+      "talukTitle": "Farmers by taluk",
+      "talukSub": "Registered farmers in each taluk",
+      "loadTitle": "Mitra load",
+      "loadSub": "Farmers assigned to each Mitra",
+      "heatSub": "Farmers in the Urgent zone, last 8 weeks",
+      "radarTitle": "Average pillars by taluk",
+      "radarSub": "Pick a taluk",
+      "radarSeries": "Average, 0 to 100"
+    },
+    "login": {
+      "title": "Admin sign in",
+      "subtitle": "Use your admin email and password.",
+      "note": "Admin accounts are created by the project team. There is no sign up here."
+    },
+    "filters": {
+      "any": "Any",
+      "search": "Search by name",
+      "zone": "Zone",
+      "taluk": "Taluk",
+      "mitra": "Mitra",
+      "overdue": "Check-in overdue"
+    },
+    "pager": {
+      "label": "Pages",
+      "status": "Page {{page}} of {{last}}, {{total}} in all",
+      "previous": "Previous",
+      "next": "Next"
+    },
+    "map": {
+      "label": "Map of taluk markers. The table below has the same numbers.",
+      "approximate": "Positions are approximate, taken from each taluk's principal town. No boundaries are drawn.",
+      "fallback": "The map could not load, so a simple schematic is shown with the same counts.",
+      "noCentroidTitle": "Taluks without a map position",
+      "noCentroidBody": "No sourced position is stored for these taluks yet, so they are listed here instead of on the map.",
+      "tableCaption": "Farmers per taluk",
+      "taluk": "Taluk"
+    },
+    "farmers": {
+      "title": "Farmers",
+      "subtitle": "Every registered farmer. Filter, then open a record.",
+      "caption": "Farmers",
+      "name": "Name",
+      "result": "Result",
+      "lastCheckin": "Last check-in",
+      "never": "Never",
+      "case": "Case",
+      "unassigned": "No Mitra",
+      "emptyTitle": "No farmers match",
+      "emptyBody": "Try clearing a filter."
+    },
+    "farmer": {
+      "acres": "acres",
+      "mitra": "Mitra",
+      "score": "Score",
+      "noScore": "No result yet.",
+      "outOf100": "out of 100",
+      "outOfTaluk": "outside their taluk",
+      "historyTitle": "Result history",
+      "historySubtitle": "Score at each check-in or recompute",
+      "pillarsTitle": "Pillars of the latest score",
+      "pillar": {
+        "F": "Loans",
+        "P": "Harvest",
+        "M": "Market and weather",
+        "W": "Wellbeing answers"
+      },
+      "reasonsTitle": "Reasons and answers",
+      "casesTitle": "Case history",
+      "noCases": "No cases",
+      "mitraHistoryTitle": "Mitra history",
+      "documentsTitle": "Documents",
+      "noDocuments": "No documents",
+      "auditTitle": "Audit entries about this farmer",
+      "auditSubtitle": "Who did what, and when",
+      "noAudit": "No entries",
+      "resetPin": "Reset PIN",
+      "resetPinTitle": "Reset this farmer's PIN",
+      "resetPinBody": "A temporary PIN is set and the farmer must change it at the next sign in. Share it with them yourself.",
+      "resetPinConfirm": "Reset PIN",
+      "resetPinDone": "The PIN was reset.",
+      "tempPin": "Temporary PIN",
+      "tempPinOnce": "It is shown only now. Close this window and it cannot be shown again.",
+      "reassign": "Change Mitra",
+      "reassignTitle": "Move this farmer to another Mitra",
+      "reassignBody": "Open cases restart with the new Mitra. The old Mitra loses access at once. History is kept.",
+      "newMitra": "New Mitra",
+      "chooseMitra": "Choose a Mitra",
+      "reassignNote": "Reason (required)"
+    },
+    "assignReason": {
+      "registration": "Assigned at registration",
+      "reassignment": "Reassigned",
+      "mitra_off_duty": "Mitra went off duty",
+      "waiting": "Assigned when a Mitra became available"
+    },
+    "mitras": {
+      "title": "Mitras",
+      "subtitle": "Volunteers, their load and applications waiting for a decision.",
+      "caption": "Approved Mitras",
+      "name": "Name",
+      "load": "Load",
+      "loadLabel": "{{farmers}} of {{capacity}} farmers",
+      "openCases": "Open cases",
+      "status": "Status",
+      "onDuty": "On duty",
+      "offDuty": "Off duty",
+      "inactive": "Inactive",
+      "emptyTitle": "No approved Mitras",
+      "emptyBody": "Approve an application to add one.",
+      "pendingTitle": "Applications waiting",
+      "pendingSubtitle": "A Mitra cannot sign in until you approve.",
+      "noPending": "No applications waiting",
+      "approve": "Approve",
+      "reject": "Reject",
+      "approveTitle": "Approve {{name}}?",
+      "rejectTitle": "Reject {{name}}?",
+      "approveBody": "They can sign in and receive farmers.",
+      "rejectBody": "They cannot sign in. Your note is kept in the audit log.",
+      "noteOptional": "Note (optional)",
+      "noteRequired": "Note (required)",
+      "approval": {
+        "approved": "Approved",
+        "pending": "Pending",
+        "rejected": "Rejected"
+      }
+    },
+    "mitra": {
+      "editCapacity": "Edit capacity",
+      "capacityTitle": "Mitra capacity",
+      "capacityBody": "The most farmers this Mitra can be assigned. The default is 25.",
+      "capacity": "Capacity (1 to 100)",
+      "zonesTitle": "Their farmers by zone",
+      "zonesSubtitle": "Latest result per farmer",
+      "performanceTitle": "Case performance",
+      "performanceSubtitle": "Counts and median response in minutes",
+      "performanceUnit": "cases or minutes",
+      "casesTotal": "Cases",
+      "casesResolved": "Resolved",
+      "ackMedian": "Median minutes to acknowledge",
+      "contactMedian": "Median minutes to contact",
+      "farmersCaption": "Farmers of this Mitra",
+      "noFarmers": "No farmers assigned"
+    },
+    "cases": {
+      "title": "Cases",
+      "subtitle": "Every case, by state or as a table.",
+      "view": "View",
+      "board": "Board",
+      "table": "Table",
+      "caption": "Cases",
+      "opened": "Opened",
+      "flags": "Flags",
+      "onlyEscalated": "Escalated only",
+      "onlyStalled": "Stalled only",
+      "emptyTitle": "No cases match",
+      "emptyBody": "Try clearing a filter.",
+      "moreInTable": "{{count}} more. Switch to the table to see all."
+    },
+    "case": {
+      "statusTitle": "Status and escalation",
+      "statusSubtitle": "Visible to admins and the assigned Mitra only",
+      "zone": "Result",
+      "deadline": "Time to acknowledge",
+      "escalation": "Escalation",
+      "escalatedAt": "Escalated {{date}}",
+      "notEscalated": "Not escalated",
+      "reminders": "Reminders sent",
+      "flags": "Flags",
+      "acknowledge": "Acknowledge",
+      "close": "Close with a note",
+      "closeTitle": "Close this case",
+      "closeBody": "The case is marked resolved and closed by an admin. Your note goes on the timeline.",
+      "closedByAdmin": "Closed by an admin"
+    },
+    "reassign": {
+      "title": "Mitra changes",
+      "subtitle": "Requests from farmers and Mitras to change who looks after a farmer.",
+      "pendingTitle": "Waiting for a decision",
+      "historyTitle": "Recent decisions",
+      "noneTitle": "No requests waiting",
+      "noneBody": "New requests appear here.",
+      "noHistory": "No decisions yet",
+      "currentMitra": "Current Mitra: {{name}}",
+      "approve": "Approve",
+      "reject": "Reject",
+      "approveTitle": "Approve the change for {{name}}",
+      "rejectTitle": "Reject the request for {{name}}",
+      "approveBody": "The old Mitra loses access at once and open cases restart with the new Mitra.",
+      "rejectBody": "The farmer is told their Mitra stays the same for now.",
+      "newMitra": "New Mitra",
+      "auto": "Choose automatically",
+      "effect": "Effect on load",
+      "before": "{{name}}: {{farmers}} farmers now, {{after}} after",
+      "noCurrent": "The farmer has no current Mitra.",
+      "after": "{{name}}: {{farmers}} farmers now, {{after}} after (capacity {{capacity}})",
+      "afterAuto": "The system picks the least loaded available Mitra.",
+      "status": {
+        "approved": "Approved",
+        "rejected": "Rejected",
+        "pending": "Pending"
+      }
+    },
+    "schemes": {
+      "title": "Scheme uptake",
+      "subtitle": "How many farmers said they are interested in, or have applied for, each sample scheme.",
+      "verify": "These are sample scheme definitions. Verify before real use. KrishiManas does not talk to any government service.",
+      "interestedTitle": "Interested, by scheme",
+      "interestedSub": "Farmers who marked \"I am interested\"",
+      "appliedTitle": "Applied, by scheme",
+      "appliedSub": "Farmers who marked \"I have applied\"",
+      "talukInterestedTitle": "Interested, by taluk and scheme",
+      "talukAppliedTitle": "Applied, by taluk and scheme",
+      "talukSub": "Number of farmers"
+    },
+    "broadcasts": {
+      "title": "Broadcasts",
+      "subtitle": "Send a message to farmers. They get it in the app and as a logged text stub.",
+      "composeTitle": "New message",
+      "wording": "Keep it plain. Do not mention wellbeing or safety.",
+      "audience": "Send to",
+      "all": "All farmers",
+      "oneTaluk": "One taluk",
+      "chooseTaluk": "Choose a taluk",
+      "message": "Message",
+      "count": "{{count}} of {{max}} characters",
+      "recipients": "{{count}} farmers will receive this",
+      "recipientsPending": "Choose who to send to and the number of farmers appears here.",
+      "review": "Review and send",
+      "confirmTitle": "Send this message?",
+      "confirmBody": "It goes to {{count}} farmers at once and cannot be recalled.",
+      "send": "Send now",
+      "historyTitle": "Sent messages",
+      "emptyTitle": "No messages sent yet",
+      "emptyBody": "Sent messages are listed here."
+    },
+    "reports": {
+      "title": "Reports",
+      "subtitle": "Summary numbers and CSV downloads.",
+      "generated": "Generated {{date}}",
+      "tile": {
+        "farmers": "Farmers",
+        "mitras": "Approved Mitras",
+        "pendingMitras": "Applications waiting",
+        "openCases": "Open cases",
+        "resolvedCases": "Resolved cases",
+        "checkins": "Check-ins",
+        "unassignedFarmers": "Farmers without a Mitra"
+      },
+      "kind": {
+        "farmers": "Farmers",
+        "cases": "Cases",
+        "mitras": "Mitras"
+      },
+      "kindHint": {
+        "farmers": "One row per farmer",
+        "cases": "One row per case",
+        "mitras": "One row per Mitra"
+      },
+      "excluded": "Wellbeing and safety fields are not included in any export.",
+      "download": "Download CSV"
+    },
+    "settings": {
+      "title": "Settings",
+      "subtitle": "Scoring, escalation timing, the helpline and weather. Every change is written to the audit log.",
+      "saved": "Saved",
+      "scoringTitle": "Scoring",
+      "scoringNote": "Changes apply from each farmer's next score. Past scores do not change. The score is an unvalidated pilot heuristic.",
+      "weights": "Weights (must add up to 100)",
+      "weightsTotal": "Total: {{total}}",
+      "zones": "Zone limits",
+      "safeBelow": "Safe below",
+      "urgentFrom": "Urgent from",
+      "escalationTitle": "Escalation timing",
+      "escalationNote": "Applies to new cases and the next reminder.",
+      "escalation": {
+        "ackMinutes": "Minutes to acknowledge",
+        "sosAckMinutes": "Minutes to acknowledge (SOS and safety)",
+        "contactWindowMinutes": "Minutes to first contact",
+        "maxReminders": "Most reminders"
+      },
+      "helplineTitle": "Helpline",
+      "helplineNote": "Shown to farmers on the safety screen and in footers.",
+      "helplineName": "Name",
+      "helplineNumber": "Number",
+      "todoVerify": "This number is not yet verified",
+      "todoBadge": "TODO verify before launch",
+      "weatherTitle": "Weather advisory",
+      "weatherNote": "An advisory changes the market and weather pillar for every scored farmer in the taluk. Preview it first.",
+      "advisory": "Advisory",
+      "advisoryOption": {
+        "none": "None",
+        "flood": "Flood",
+        "drought": "Drought"
+      },
+      "previewAdvisory": "Preview the effect",
+      "previewTitle": "{{name}}: {{from}} to {{to}}",
+      "previewFarmers": "{{count}} scored farmers are affected",
+      "previewZones": "{{count}} would change zone",
+      "previewCases": "{{count}} new cases would open",
+      "applyAdvisory": "Apply and recompute",
+      "confirmAdvisoryTitle": "Apply this advisory?",
+      "confirmAdvisoryBody": "{{zones}} farmers change zone and {{cases}} cases open. Everyone affected gets one grouped notification.",
+      "applied": "Done. {{recomputed}} farmers recomputed, {{opened}} cases opened."
+    },
+    "audit": {
+      "title": "Audit log",
+      "subtitle": "A record of what staff and the system did. It never holds answers to questions.",
+      "actionFilter": "Action starts with",
+      "actionHint": "For example case or settings",
+      "entityFilter": "Kind of record",
+      "entity": {
+        "all": "All",
+        "user": "People",
+        "case": "Cases",
+        "settings": "Settings",
+        "broadcast": "Broadcasts",
+        "reassignment": "Mitra changes",
+        "document": "Documents"
+      },
+      "caption": "Audit log",
+      "when": "When",
+      "what": "What",
+      "who": "Who",
+      "target": "Record",
+      "system": "System",
+      "emptyTitle": "No entries match",
+      "action": {
+        "case": {
+          "acknowledged": "Case acknowledged",
+          "contacted": "Case contacted",
+          "visited": "Case visited",
+          "resolved": "Case resolved",
+          "closed_by_admin": "Case closed by an admin"
+        },
+        "farmer": {
+          "assigned": "Farmer assigned to a Mitra",
+          "reassigned": "Farmer moved to another Mitra"
+        },
+        "pin": {
+          "reset": "PIN reset"
+        },
+        "settings": {
+          "updated": "Settings changed"
+        },
+        "broadcast": {
+          "sent": "Broadcast sent"
+        },
+        "reassignment": {
+          "approved": "Mitra change approved",
+          "rejected": "Mitra change rejected",
+          "requested": "Mitra change requested"
+        },
+        "mitra": {
+          "approved": "Mitra approved",
+          "rejected": "Mitra rejected",
+          "capacity": "Mitra capacity changed",
+          "updated": "Mitra updated their details"
+        }
+      }
+    },
+    "profile": {
+      "title": "Profile"
     }
   },
   "design": {
@@ -1032,5 +1442,14 @@
       "low": "With difficulty",
       "inactive": "No"
     }
+  },
+  "ring": {
+    "overdue": "Overdue",
+    "minutesLeft": "{{count}} min left"
+  },
+  "limits": {
+    "entryTitle": "About and limits",
+    "entryBody": "What this pilot is, and what it cannot do.",
+    "entryLink": "Read the limits"
   }
 }

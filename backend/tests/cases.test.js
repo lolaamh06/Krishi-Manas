@@ -459,7 +459,13 @@ describe('reassignment and Mitra approval', () => {
     const approvedClient = await mitraClient(env.app, pending);
     expect((await approvedClient.get('/api/mitras/me')).body.mitra.approval).toBe('approved');
     const rejected = addMitra(env.ctx, 'ashti', { approved: false });
-    expect((await admin.post(`/api/admin/mitras/${rejected.id}/reject`)).status).toBe(204);
+    expect(
+      (
+        await admin.post(`/api/admin/mitras/${rejected.id}/reject`, {
+          note: 'Incomplete application',
+        })
+      ).status,
+    ).toBe(204);
     expect((await (await client(env.app)).login(rejected.email, rejected.password)).status).toBe(
       403,
     );

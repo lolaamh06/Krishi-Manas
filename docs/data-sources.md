@@ -33,3 +33,11 @@ Five sample definitions with rule-based eligibility. They are examples, labelled
 ## Helpline
 
 Tele-MANAS 14416, marked `TODO verify before launch` in settings and in the app.
+
+## Map tiles (Phase 5)
+
+- Source: OpenStreetMap standard tiles, `https://tile.openstreetmap.org/{z}/{x}/{y}.png`. Attribution "© OpenStreetMap contributors" is shown on the map and links to https://www.openstreetmap.org/copyright.
+- Why not CARTO: its raster tile URLs returned "API KEY REQUIRED" watermarks when tested in Phase 5, so they were dropped.
+- Terms: the OpenStreetMap tile usage policy (https://operations.osmfoundation.org/policies/tiles/) allows light use with attribution and forbids heavy or bulk use. A pilot with a handful of admins is light use. TODO verify the current policy and consider a hosted tile provider with a key before a wider launch. Not verified by the author of this file.
+- Dark mode reuses the same tiles with a CSS filter. Tiles are requested by the admin's browser only on the Admin command centre, never on the landing, Farmer or Mitra portals.
+- If tiles fail to load, the map shows a schematic grid and the list alternative. The map draws taluk markers at stored centroids and no boundaries.

@@ -39,3 +39,7 @@ export const visitSchema = z
     caseId: z.number().int().positive().optional(),
   })
   .strict();
+
+export const mitraReassignmentSchema = z
+  .object({ reason: z.string().trim().min(3).max(300) })
+  .strict();

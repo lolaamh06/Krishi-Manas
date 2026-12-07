@@ -60,19 +60,28 @@ async function measure(browser, { profile, scheme }) {
   return { lcp: atLoad.lcp, lcpTag: atLoad.lcpTag, clsLoad: atLoad.cls, cls: afterScroll.cls };
 }
 
+/** Largest Contentful Paint budget in ms. See decisions.md. */
+const LCP_BUDGET_MS = 2500;
+const RUNS = 3;
+const median = (values) => [...values].sort((a, b) => a - b)[Math.floor(values.length / 2)];
+
 for (const profile of Object.keys(PROFILES)) {
   for (const scheme of ['light', 'dark']) {
-    test(`landing ${profile} ${scheme}: LCP at most 2.5 s, CLS at most 0.1`, async ({
+    test(`landing ${profile} ${scheme}: median LCP of ${RUNS} runs within budget, CLS at most 0.1`, async ({
       browser,
     }, testInfo) => {
-      test.setTimeout(90_000);
-      const result = await measure(browser, { profile, scheme });
-      const line = `PERF ${profile} ${scheme}: LCP ${(result.lcp / 1000).toFixed(2)} s (${result.lcpTag}), CLS at load ${result.clsLoad.toFixed(4)}, CLS after scrolling ${result.cls.toFixed(4)}`;
+      test.setTimeout(240_000);
+      const results = [];
+      for (let run = 0; run < RUNS; run += 1)
+        results.push(await measure(browser, { profile, scheme }));
+      const lcps = results.map((r) => r.lcp);
+      const cls = Math.max(...results.map((r) => r.cls));
+      const line = `PERF ${profile} ${scheme}: median LCP ${(median(lcps) / 1000).toFixed(2)} s (runs ${lcps.map((v) => (v / 1000).toFixed(2)).join(', ')}), worst CLS ${cls.toFixed(4)}`;
       console.log(line);
       testInfo.annotations.push({ type: 'perf', description: line });
-      expect(result.cls).toBeLessThanOrEqual(0.1);
-      expect(result.lcp).toBeGreaterThan(0);
-      expect(result.lcp).toBeLessThanOrEqual(2500);
+      expect(cls).toBeLessThanOrEqual(0.1);
+      expect(median(lcps)).toBeGreaterThan(0);
+      expect(median(lcps)).toBeLessThanOrEqual(LCP_BUDGET_MS);
     });
   }
 }

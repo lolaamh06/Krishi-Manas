@@ -64,3 +64,39 @@ export const broadcastSchema = z
 export const reassignmentQuery = z.object({
   status: z.enum(['pending', 'approved', 'rejected']).optional(),
 });
+
+export const auditQuery = z.object({
+  action: z.string().trim().min(1).max(40).optional(),
+  entity: z.string().trim().min(1).max(40).optional(),
+  entityId: z.coerce.number().int().positive().optional(),
+  actorId: z.coerce.number().int().positive().optional(),
+  page: z.coerce.number().int().min(1).default(1),
+  limit: z.coerce.number().int().min(1).max(100).default(25),
+});
+
+export const capacitySchema = z.object({ capacity: z.number().int().min(1).max(100) }).strict();
+
+export const directReassignSchema = z
+  .object({
+    mitraId: z.number().int().positive().optional(),
+    note: z.string().trim().min(3).max(300),
+  })
+  .strict();
+
+export const broadcastPreviewSchema = z
+  .object({
+    audience: z.enum(['all', 'taluk']),
+    talukId: z.number().int().positive().optional(),
+  })
+  .strict();
+
+export const analyticsQuery = z.object({
+  talukId: z.coerce.number().int().positive().optional(),
+  weeks: z.coerce.number().int().min(4).max(26).default(12),
+});
+
+export const approveMitraSchema = z
+  .object({ note: z.string().trim().max(300).optional() })
+  .strict();
+
+export const rejectMitraSchema = z.object({ note: z.string().trim().min(3).max(300) }).strict();

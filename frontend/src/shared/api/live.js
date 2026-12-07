@@ -9,7 +9,7 @@ const BACKOFF_MS = [1000, 2000, 5000, 10_000, 30_000];
 /** Which cached data a notification makes stale. */
 export function keysForNotification(notification) {
   const affected = [keys.notifications, keys.farmer.case, keys.farmer.status, keys.farmer.scores];
-  affected.push(['mitra', 'cases'], ['mitra', 'farmers'], ['mitra', 'analytics']);
+  affected.push(['mitra', 'cases'], ['mitra', 'farmers'], ['mitra', 'analytics'], ['admin']);
   if (notification?.case_id) {
     affected.push(keys.mitra.caseDetail(notification.case_id), keys.messages(notification.case_id));
   }

@@ -8,9 +8,16 @@ import {
   getMitraSelf,
   getWellbeingDetail,
   listFarmers,
+  requestReassignmentByMitra,
   updateMitraSelf,
 } from '../farmers/service.js';
-import { taskCreateSchema, taskUpdateSchema, updateMitraSchema, visitSchema } from './schema.js';
+import {
+  mitraReassignmentSchema,
+  taskCreateSchema,
+  taskUpdateSchema,
+  updateMitraSchema,
+  visitSchema,
+} from './schema.js';
 import {
   createTask,
   listChecklist,
@@ -22,6 +29,21 @@ import {
 
 export function mitraRoutes() {
   return [
+    route({
+      method: 'post',
+      path: '/api/mitras/me/farmers/:id/reassignment-requests',
+      roles: ['mitra'],
+      body: mitraReassignmentSchema,
+      handler: (req, res) => {
+        const result = requestReassignmentByMitra(
+          req.ctx,
+          req.user.id,
+          idParam(req),
+          req.body.reason,
+        );
+        res.status(result.created ? 201 : 200).json(result);
+      },
+    }),
     route({
       method: 'get',
       path: '/api/mitras/me',

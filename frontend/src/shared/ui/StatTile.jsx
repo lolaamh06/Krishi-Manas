@@ -18,9 +18,9 @@ export function StatTile({ label, value, delta, spark, className }) {
   return (
     <Card className={clsx('p-4', className)}>
       <p className="text-body-sm text-muted">{label}</p>
-      <div className="mt-1 flex items-end justify-between gap-3">
+      <div className="mt-1 flex flex-wrap items-end justify-between gap-x-3 gap-y-2">
         <p className="font-display text-h1 text-ink">{value}</p>
-        {spark ? <div className="h-8 w-24 shrink-0">{spark}</div> : null}
+        {spark ? <div className="h-8 w-24 max-w-full overflow-hidden">{spark}</div> : null}
       </div>
       {delta ? (
         <p

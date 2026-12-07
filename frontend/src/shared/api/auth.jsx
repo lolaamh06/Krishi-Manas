@@ -5,7 +5,11 @@ import { api, onUnauthorized, setCsrfToken } from './client.js';
 
 const AuthContext = createContext(null);
 
-export const LOGIN_PATH = { farmer: '/farmer/login', mitra: '/mitra/login' };
+export const LOGIN_PATH = {
+  farmer: '/farmer/login',
+  mitra: '/mitra/login',
+  admin: '/admin/login',
+};
 
 /** Holds the signed-in user. The server is the only source of truth: the cookie decides, never local state. */
 export function AuthProvider({ children }) {
@@ -13,7 +17,7 @@ export function AuthProvider({ children }) {
   const [state, setState] = useState({ status: 'loading', user: null, expired: false });
   const { pathname } = useLocation();
   // The public landing page never needs a session, so it makes no request. Portals check once on entry.
-  const inPortal = /^\/(farmer|mitra)(\/|$)/.test(pathname);
+  const inPortal = /^\/(farmer|mitra|admin)(\/|$)/.test(pathname);
 
   const clear = useCallback(
     (expired) => {
@@ -96,7 +100,7 @@ export function RequireRole({ role, loading, children }) {
     );
   }
   if (auth.user.role !== role) {
-    return <Navigate to={auth.user.role === 'admin' ? '/' : `/${auth.user.role}`} replace />;
+    return <Navigate to={`/${auth.user.role}`} replace />;
   }
   return children;
 }
